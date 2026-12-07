@@ -2,6 +2,7 @@
 // released under MIT License
 // author: Kevin Laeufer <laeufer@cornell.edu>
 
+use crate::proto_methods;
 use patronus::expr::Context;
 use protocols::backends::{Reg, VerilogGen, monitor_pin_dir};
 use protocols::frontend::Module;
@@ -10,6 +11,22 @@ use protocols::frontend::symbol::SymbolTable;
 use protocols::ir::proto_graph::{Action, NodeId, ProtoGraph};
 
 const DUT_PREFIX: &str = "dut_";
+
+fn pin_comments(m: &Module, name: &str) -> Option<String> {
+    match name {
+        "clk" => Some("global clock".into()),
+        "reset" => Some("1-cycle active-high reset".into()),
+        "go" => Some("calyx standard control".into()),
+        "op" => {
+            let ops: Vec<_> = proto_methods(m)
+                .enumerate()
+                .map(|(i, p)| format!("{i}={}", p.name))
+                .collect();
+            Some(ops.join(", "))
+        }
+        _ => None,
+    }
+}
 
 #[allow(clippy::too_many_arguments)]
 pub fn to_verilog(
@@ -33,7 +50,7 @@ pub fn to_verilog(
         out,
         "// this file was generated from a protocol using calyx-bind"
     )?;
-    vgen.module_header(name, out)?;
+    vgen.module_header(name, &|name| pin_comments(m, name), out)?;
 
     // TODO: calyx control pins
     verilog_dut_instance(m, "  ", out)?;

@@ -11,6 +11,7 @@ use crate::ir::proto_graph::{Action, NodeId, Op, ProtoGraph};
 use baa::{BitVecOps, WidthInt};
 use patronus::expr::{Context, Expr, ExprRef, TypeCheck};
 use rustc_hash::{FxHashMap, FxHashSet};
+use std::borrow::Cow;
 
 pub fn monitor_to_verilog(
     ctx: &mut Context,
@@ -35,7 +36,7 @@ pub fn monitor_to_verilog(
         monitor_pin_dir,
     );
 
-    vgen.module_header(name, out)?;
+    vgen.module_header(name, &|_| None, out)?;
     vgen.registers(st, ctx, out)?;
     vgen.state_machine(st, ctx, out)?;
     writeln!(out, "endmodule")?;
@@ -173,18 +174,43 @@ impl VerilogGen {
         self.expr_names.insert(expr, name);
     }
 
-    pub fn module_header(&self, name: &str, out: &mut impl std::io::Write) -> std::io::Result<()> {
-        writeln!(out, "module {name} (")?;
-        writeln!(out, "  input logic clk,")?;
-        writeln!(out, "  input logic reset,")?;
-        for (pin_name, pin_dir, width) in &self.pins {
-            let direction = match pin_dir {
-                Dir::In => "input",
-                Dir::Out => "output",
-            };
-            writeln!(out, "  {direction} {} {pin_name},", Self::logic(*width))?;
+    fn write_pin(
+        is_last: bool,
+        name: &str,
+        dir: Dir,
+        width: WidthInt,
+        comment: &impl Fn(&str) -> Option<String>,
+        out: &mut impl std::io::Write,
+    ) -> std::io::Result<()> {
+        let direction = match dir {
+            Dir::In => "input",
+            Dir::Out => "output",
+        };
+        let comma = if is_last { "" } else { "," };
+        if let Some(comment) = comment(name) {
+            writeln!(
+                out,
+                "  {direction} {} {name}{comma} // {comment}",
+                Self::logic(width)
+            )
+        } else {
+            writeln!(out, "  {direction} {} {name}{comma}", Self::logic(width))
         }
-        writeln!(out, "  output logic bad")?;
+    }
+
+    pub fn module_header(
+        &self,
+        name: &str,
+        pin_comment: &impl Fn(&str) -> Option<String>,
+        out: &mut impl std::io::Write,
+    ) -> std::io::Result<()> {
+        writeln!(out, "module {name} (")?;
+        Self::write_pin(false, "clk", Dir::In, 1, pin_comment, out)?;
+        Self::write_pin(false, "reset", Dir::In, 1, pin_comment, out)?;
+        for (pin_name, pin_dir, width) in &self.pins {
+            Self::write_pin(false, pin_name, *pin_dir, *width, pin_comment, out)?;
+        }
+        Self::write_pin(true, "bad", Dir::Out, 1, pin_comment, out)?;
         writeln!(out, ");\n")
     }
 
