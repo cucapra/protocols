@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["bi", "interp", "protocols", "cli", "graph-interp", "calyx-bind"]
+members = ["bi", "interp", "protocols", "cli"]
 
 
 [workspace.package]
