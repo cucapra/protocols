@@ -6,12 +6,10 @@
 // author: Ernest Ng <eyn5@cornell.edu>
 
 pub mod ascii_waveform;
-pub mod backends;
 mod dut;
 pub mod errors;
 pub mod frontend;
 pub mod interpreter;
-pub mod ir;
 pub mod scheduler;
 pub mod transactions;
 mod value;
