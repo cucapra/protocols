@@ -5,8 +5,7 @@ set -euo pipefail
 
 OS="$(uname -s)"
 
-# Install package manager 
-# Homebrew if MacOS, or apt-get if on Linux (e.g. Gorgonzola/Havarti)
+# Install package manager (Homebrew for macOS/Darwin, apt-get for Linux)
 if [[ "$OS" == "Darwin" ]]; then
     if ! command -v brew &>/dev/null; then
         echo "Installing Homebrew..."
@@ -101,7 +100,7 @@ else
     echo "yosys already installed: $(yosys --version 2>&1 | head -1)"
 fi
 
-# Install Nikil's fork of Runt
+# Install custom fork of Runt (a snapshot testing tool)
 if ! command -v runt &>/dev/null; then
     echo "Installing our fork of runt..."
     cargo install --git https://github.com/Nikil-Shyamsunder/runt.git
