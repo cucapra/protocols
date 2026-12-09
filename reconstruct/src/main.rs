@@ -3,12 +3,12 @@
 // author: Ernest Ng <eyn5@cornell.edu>
 // author: Kevin Laeufer <laeufer@cornell.edu>
 
-mod bi;
 mod constraints;
 mod proto_trace;
+mod reconstruct;
 
-use crate::bi::*;
 use crate::proto_trace::*;
+use crate::reconstruct::*;
 use crate::signal_trace::*;
 use ::reconstruct::{Instance, signal_trace};
 use baa::BitVecOps;
@@ -98,7 +98,7 @@ struct Cli {
     status_only: bool,
 
     /// Sample the wall-clock time every N steps (clock cycles) and print all the `step,elapsed_us`
-    /// measurements to stderr once the BI finishes
+    /// measurements to stderr once the reconstructor finishes
     #[arg(long, value_name = "N", value_parser = clap::value_parser!(u32).range(1..))]
     print_time_every_n_cycles: Option<u32>,
 }
@@ -194,7 +194,7 @@ fn main() {
         .enumerate()
         .zip(bi_protos.iter())
         .map(|((inst_id, inst), protos)| {
-            BackwardsInterpreter::new(&st, protos, inst_id as u32, cli.include_in_progress)
+            Reconstructor::new(&st, protos, inst_id as u32, cli.include_in_progress)
         })
         .collect();
 
@@ -326,7 +326,7 @@ fn main() {
 }
 
 fn run_bis(
-    bis: &mut [BackwardsInterpreter],
+    bis: &mut [Reconstructor],
     trace: &mut impl SignalTrace,
     print_time_every_n_cycles: Option<u32>,
 ) -> Result<StepToTime, String> {
@@ -336,7 +336,7 @@ fn run_bis(
         eprintln!("step,elapsed_us");
     }
     trace.stream_steps(|step_id, values| {
-        // step all backwards interpreters that have not failed
+        // step all reconstructors that have not failed
         let mut r = CallbackResult::Stop;
         for bi in bis.iter_mut() {
             if !bi.has_failed() {

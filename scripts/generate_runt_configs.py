@@ -72,7 +72,7 @@ def replace_non_alphanumerics(value: object) -> str:
 
 
 def case_stem(case: dict) -> str:
-    # Antmicro, Brave New World & APB test cases for the BI share the same
+    # Antmicro, Brave New World & APB test cases for the reconstructor share the same
     # `.prot` file but have multiple waveforms, so we use the waveform files'
     # names to identify a particular test, otherwise we use the `.prot` file's stem
     # to identify a test
@@ -84,7 +84,7 @@ def case_stem(case: dict) -> str:
         or "apb" in wave
     ):
         return Path(wave).stem
-    # for all the .wave bi benchmarks, we use the id
+    # for all the .wave reconstructor benchmarks, we use the id
     if wave and (wave.endswith(".wave") or "litex" in wave or "wb_stream" in wave):
         return case["id"]
     stem = Path(case["paths"][0]).stem
@@ -171,7 +171,7 @@ def interp_runt_command(case: dict) -> list[tuple[str, str]]:
 
 
 def reconstructor_runt_command(case: dict) -> list[tuple[str, str]]:
-    # We pass in `--color never` to BI to suppress color in error messages
+    # We pass in `--color never` to the reconstructor to suppress color in error messages
     # (so that the .expect files only display plaintext)
     cmd = [*binary_prefix("reconstruct"), "--color", "never"]
     for p in case["paths"]:
@@ -182,7 +182,7 @@ def reconstructor_runt_command(case: dict) -> list[tuple[str, str]]:
         cmd += ["--instances", *case["instances"]]
     cmd += case["extra_args"]
     # We redirect stderr to stdout so that the expected output files
-    # contain error messages if BI fails
+    # contain error messages if the reconstructor fails
     return [("", repo_root_command(cmd, stderr="stdout"))]
 
 

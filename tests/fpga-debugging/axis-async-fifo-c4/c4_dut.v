@@ -1,5 +1,5 @@
 // This file is used to rename ports so that the interpreter can drive the design.
-// The signals in waveforms used by the BI (obtained directly from the Brave New World artifact) 
+// The signals in waveforms used by the reconstructor (obtained directly from the Brave New World artifact) 
 // uses names such as `axis_reg_inst.s_axis_tdata`, but the Verilog DUT (in `c4_buggy.v` / `c4_fixed.v`)
 // uses names such as `input_axis_tdata`, so this file renames them.
 

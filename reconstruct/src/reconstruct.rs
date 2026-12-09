@@ -11,7 +11,7 @@ use protocols::frontend::serialize::serialize_expr;
 use protocols::frontend::symbol::{Arg, SymbolId, SymbolTable};
 use rustc_hash::{FxHashMap, FxHashSet};
 
-pub struct BackwardsInterpreter {
+pub struct Reconstructor {
     protos: Vec<ProtoInfo>,
     instance_id: u32,
     include_in_progress: bool,
@@ -20,7 +20,7 @@ pub struct BackwardsInterpreter {
     next: Vec<Path>,
     failed: Vec<Path>,
     traces: Traces,
-    state: BIState,
+    state: ReconstructorState,
 }
 
 pub type Failures = Vec<(TraceId, Vec<Failure>)>;
@@ -32,14 +32,14 @@ enum BIResult {
     Fail(Failures),
 }
 #[derive(Debug, Clone, PartialEq)]
-pub enum BIState {
+pub enum ReconstructorState {
     Ready,
     AtEndOfStep,
     Finished,
     Failed(Failures),
 }
 
-impl BackwardsInterpreter {
+impl Reconstructor {
     pub fn new(
         sym: &SymbolTable,
         protos: &[Protocol],
@@ -79,7 +79,7 @@ impl BackwardsInterpreter {
             next: vec![],
             failed: vec![],
             traces,
-            state: BIState::Ready,
+            state: ReconstructorState::Ready,
         }
     }
 
@@ -92,7 +92,7 @@ impl BackwardsInterpreter {
     }
 
     pub fn failures(&self) -> Option<&Failures> {
-        if let BIState::Failed(f) = &self.state {
+        if let ReconstructorState::Failed(f) = &self.state {
             Some(f)
         } else {
             None
@@ -101,16 +101,16 @@ impl BackwardsInterpreter {
 
     pub fn exec_step(&mut self, values: SignalValues) -> std::result::Result<(), Failures> {
         match self.state.clone() {
-            BIState::Ready => {}
-            BIState::AtEndOfStep => {
+            ReconstructorState::Ready => {}
+            ReconstructorState::AtEndOfStep => {
                 self.active.append(&mut self.next);
                 self.step += 1;
-                self.state = BIState::Ready;
+                self.state = ReconstructorState::Ready;
             }
-            BIState::Finished => {
+            ReconstructorState::Finished => {
                 unreachable!("Should never call exec_step on a finished BI!")
             }
-            BIState::Failed(f) => {
+            ReconstructorState::Failed(f) => {
                 return Err(f);
             }
         }
@@ -119,11 +119,11 @@ impl BackwardsInterpreter {
             match self.exec_stmt(values.clone()) {
                 BIResult::Ok => {}
                 BIResult::Step => {
-                    self.state = BIState::AtEndOfStep;
+                    self.state = ReconstructorState::AtEndOfStep;
                     return Ok(());
                 }
                 BIResult::Fail(f) => {
-                    self.state = BIState::Failed(f.clone());
+                    self.state = ReconstructorState::Failed(f.clone());
                     return Err(f);
                 }
             }
@@ -246,7 +246,7 @@ impl BackwardsInterpreter {
 
     /// Called after the last step.
     pub fn finish(&mut self) {
-        debug_assert!(matches!(self.state, BIState::AtEndOfStep));
+        debug_assert!(matches!(self.state, ReconstructorState::AtEndOfStep));
         if self.include_in_progress {
             // at the end of the trace, we add unfinished transactions to the trace
             for path in self.next.iter() {
@@ -258,7 +258,7 @@ impl BackwardsInterpreter {
                 }
             }
         }
-        self.state = BIState::Finished;
+        self.state = ReconstructorState::Finished;
     }
 }
 
