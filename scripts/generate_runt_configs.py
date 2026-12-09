@@ -22,32 +22,6 @@ import test_catalog
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RUNT_VERSION = "0.4.1"
 
-# don't satisfy one reachable fork node and a straight-line post-phase
-JOINT_DRIVER_UNSUPPORTED = {
-    "tests/brave_new_world/signal_asynchrony/signal_async.prot",
-    "tests/identities/identity_d0/identity_d0.prot",
-    "tests/multi/multi_data/multi_data.prot",
-}
-
-GRAPH_INTERP_UNSUPPORTED = {"for_in_loop", "repeat_loop", "tuples"}
-
-# Bounded lowering is prohibitively expensive
-# TODO: maybe this should become a dynamically determined
-# TODO: property based on trace length/ # of prootocols.
-BOUNDED_DRIVER_EXCLUDED = {
-    "examples/apb/ch_apb_actual.tx",
-    "examples/apb/ip_apb.tx",
-    "examples/picorv32/unsigned_mul.tx",
-    "examples/wishbone/joint_read_write_long.tx",
-    "tests/adders/adder_d1/joint_add_d1_long.tx",
-    "tests/adders/adder_d2/joint_add_d2_long.tx",
-    "tests/alus/joint_alu_d1_long.tx",
-    "tests/alus/joint_alu_d2_long.tx",
-    "tests/fpga-debugging/axis-async-fifo-c4/c4_fixed.tx",
-    "tests/fpga-debugging/axis-adapter-s3/s3_fixed.tx",
-    "tests/multipliers/mult_d2/joint_mul_d2_long.tx",
-}
-
 
 def load_tx_cases() -> list[dict]:
     """Expand the compact catalog rows into the internal field shape.
@@ -198,26 +172,6 @@ def interp_runt_command(case: dict) -> list[tuple[str, str]]:
     return [("", repo_root_command(cmd, stderr="stdout"))]
 
 
-def graph_interp_runt_command(case: dict) -> list[tuple[str, str]]:
-    cmd = [*binary_prefix("graph-interp"), "--transactions", " ".join(case["paths"])]
-    _tx_tail(cmd, case, with_max_steps=False)
-
-    # These flows lower every protocol in the file, not only the trace's calls.
-    if (
-        GRAPH_INTERP_UNSUPPORTED & protocol_constructs(case["protocol_path"])
-        # Wishbone and FIFO require whole-trace fork semantics.
-        or case["paths"][0].startswith("tests/fifo/")
-        or case["paths"][0].startswith("tests/wishbone/")
-    ):
-        flows = [("trace_graph", ["--flow", "trace-graph"])]
-    else:
-        flows = [
-            ("sequential", ["--flow", "sequential"]),
-            ("trace_graph", ["--flow", "trace-graph"]),
-        ]
-    return [(suffix, repo_root_command(cmd + flags)) for suffix, flags in flows]
-
-
 def bi_runt_command(case: dict) -> list[tuple[str, str]]:
     # We pass in `--color never` to BI to suppress color in error messages
     # (so that the .expect files only display plaintext)
@@ -253,18 +207,6 @@ def monitor_status_runt_command(case: dict) -> list[tuple[str, str]]:
                 [*binary_prefix("bi"), "--status-only", *common], stderr="inherit"
             ),
         ),
-        (
-            "system",
-            repo_root_command(
-                [
-                    *binary_prefix("graph-interp"),
-                    "--flow",
-                    "unbounded-monitor",
-                    *common,
-                ],
-                stderr="inherit",
-            ),
-        ),
     ]
 
 
@@ -279,114 +221,16 @@ def waveform_runt_command(case: dict) -> list[tuple[str, str]]:
     ]
     _tx_tail(ast_cmd, case, with_max_steps=True)
 
-    graph_cmd = [
-        *binary_prefix("graph-interp"),
-        "--transactions",
-        " ".join(case["paths"]),
-        "--flow",
-        "trace-graph",
-        "--ascii-waveform",
-    ]
-    _tx_tail(graph_cmd, case, with_max_steps=False)
-
-    ts_cmd = [
-        *binary_prefix("graph-interp"),
-        "--transactions",
-        " ".join(case["paths"]),
-        "--flow",
-        "trace-system",
-        "--ascii-waveform",
-    ]
-    _tx_tail(ts_cmd, case, with_max_steps=False)
-
-    bounded_cmd = [
-        *binary_prefix("graph-interp"),
-        "--transactions",
-        case["paths"][0],
-        "--flow",
-        "bounded-driver",
-        "--bound",
-        str(tx_max_trace_protocols(case["paths"][0])),
-        "--ascii-waveform",
-    ]
-    _tx_tail(bounded_cmd, case, with_max_steps=False)
-
-    unbounded_cmd = [
-        *binary_prefix("graph-interp"),
-        "--transactions",
-        " ".join(case["paths"]),
-        "--flow",
-        "unbounded-driver",
-        "--ascii-waveform",
-    ]
-    _tx_tail(unbounded_cmd, case, with_max_steps=False)
-
-    variants: list[tuple[str, str]] = [
-        ("ast", repo_root_command(ast_cmd, stderr="discard")),
-        ("graph", repo_root_command(graph_cmd, stderr="discard")),
-        ("ts", repo_root_command(ts_cmd, stderr="discard")),
-    ]
-    if case["protocol_path"] not in JOINT_DRIVER_UNSUPPORTED:
-        variants.append(("joint", repo_root_command(unbounded_cmd, stderr="discard")))
-
-    # Expensive or unsupported bounded cases are centralized in the generator.
-    if case["paths"][0] not in BOUNDED_DRIVER_EXCLUDED:
-        variants.append(("bmc", repo_root_command(bounded_cmd, stderr="discard")))
-
-    return variants
-
-
-def fail_runt_command(case: dict) -> list[tuple[str, str]]:
-    graph_cmd = [
-        *binary_prefix("graph-interp"),
-        "--transactions",
-        " ".join(case["paths"]),
-        "--flow",
-        "trace-graph",
-        "--brief-graph-errors",
-    ]
-    _tx_tail(graph_cmd, case, with_max_steps=False)
-
-    ts_cmd = [
-        *binary_prefix("graph-interp"),
-        "--transactions",
-        " ".join(case["paths"]),
-        "--flow",
-        "trace-system",
-    ]
-    _tx_tail(ts_cmd, case, with_max_steps=False)
-
     return [
-        ("graph", repo_root_command(graph_cmd, stderr="discard")),
-        ("ts", repo_root_command(ts_cmd, stderr="discard")),
+        ("ast", repo_root_command(ast_cmd, stderr="discard")),
     ]
-
-
-@lru_cache(maxsize=None)
-def tx_max_trace_protocols(path: str) -> int | None:
-    tx_path = REPO_ROOT / path
-    if not tx_path.exists():
-        return None
-
-    content = tx_path.read_text()
-    max_protocols = 0
-    for block in re.findall(r"trace\s*{([^}]*)}", content, re.DOTALL):
-        protocols = [
-            line.strip()
-            for line in block.splitlines()
-            if line.strip() and not line.strip().startswith("//")
-        ]
-        max_protocols = max(max_protocols, len(protocols))
-    return max_protocols or None
 
 
 RUNT_BUILDERS = {
     "interp": interp_runt_command,
-    "graph_interp": graph_interp_runt_command,
     "bi": bi_runt_command,
     "monitor_status": monitor_status_runt_command,
     "waveform": waveform_runt_command,
-    "fail": fail_runt_command,
 }
 
 
@@ -429,22 +273,6 @@ def protocol_constructs(
     return frozenset(used)
 
 
-def graph_interp_cases(cases: list[dict]) -> list[dict]:
-    """Passing tx cases whose protocol uses no for-in or repeat loop."""
-    selected = [
-        c
-        for c in cases
-        if c["expected"] == "pass"
-        and not GRAPH_INTERP_UNSUPPORTED
-        & protocol_constructs(c["protocol_path"], c["paths"][0])
-    ]
-    # exclude s3 from graph_interp cases
-    # TODO: re-include
-    selected = [c for c in selected if not c["protocol_path"].endswith("s3.prot")]
-
-    return sorted(selected, key=lambda c: c["paths"][0])
-
-
 def monitor_status_cases(cases: list[dict]) -> list[dict]:
     """Exclude unsupported loops, argument guards, and guarded-fork composition."""
     return [
@@ -458,40 +286,6 @@ def monitor_status_cases(cases: list[dict]) -> list[dict]:
             for path in case["paths"]
         )
     ]
-
-
-def waveform_cases(cases: list[dict]) -> list[dict]:
-    """Graph-interpreter cases suitable for cycle-exact comparison."""
-    # these cases are correct, but our ASCII diffing isn't good enough
-    # for us to know they are the same
-    xfailed = [
-        # "examples/serv/serv_regfile.tx",
-        "tests/adders/adder_d1/wait_and_add_correct.tx",
-        "tests/identities/identity_d2/two_assignments_same_value.tx",
-        # "tests/fifo/fifo.tx",
-        # "tests/fifo/push_pop_identity_ok.tx",
-        "tests/wishbone/wishbone.tx",
-        "tests/brave_new_world/failure_to_update/ftu_sha_fix.tx",
-    ]
-
-    return [
-        case for case in graph_interp_cases(cases) if case["paths"][0] not in xfailed
-    ]
-
-
-def fail_cases(cases: list[dict]) -> list[dict]:
-    """Runtime-failing tx cases whose graph and transition-system waveforms should match."""
-    # Stuff like max steps and combinational dependency errors aren't enforced right now.
-    runtime_failures = {"assertion_mismatch", "assignment_conflict"}
-    graph_interp_unsupported = {"for_in_loop", "repeat_loop"}
-
-    selected = [
-        c
-        for c in cases
-        if c["expected"] in runtime_failures
-        and not graph_interp_unsupported & protocol_constructs(c["protocol_path"])
-    ]
-    return sorted(selected, key=lambda c: c["paths"][0])
 
 
 def runt_case_suites(suite_name: str, runner: str, cases: list[dict]):
@@ -538,9 +332,6 @@ def generate_runt_configs() -> None:
         "interp": ("interp", tx),
         "bi": ("bi", bi),
         "monitor_status": ("monitor_status", monitor_status_cases(bi)),
-        "graph_interp": ("graph_interp", graph_interp_cases(tx)),
-        "waveform": ("waveform", waveform_cases(tx)),
-        "fail": ("fail", fail_cases(tx)),
     }
 
     # A golden may be shared by several flows of the same test, but two
