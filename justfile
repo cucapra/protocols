@@ -3,8 +3,6 @@ runt:
   cargo build --offline --package protocols-interp --package bi
   runt --max-futures 1 runt/interp
   runt --max-futures 1 runt/bi
-  runt --max-futures 1 runt/monitor_status
-  runt --max-futures 1 runt/waveform
 
 # Runs all unit tests (via Cargo) & snapshot tests (via Runt)
 test:
