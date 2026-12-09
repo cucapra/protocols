@@ -35,7 +35,7 @@
         ],
         "extensions": [
           ".tx",
-          ".bi.expect"
+          ".reconstruct.expect"
         ],
         "configuration": "./transactions-configuration.json"
       }
