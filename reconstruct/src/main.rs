@@ -10,7 +10,7 @@ mod proto_trace;
 use crate::bi::*;
 use crate::proto_trace::*;
 use crate::signal_trace::*;
-use ::bi::{Instance, signal_trace};
+use ::reconstruct::{Instance, signal_trace};
 use baa::BitVecOps;
 use clap::{ColorChoice, Parser};
 use clap_verbosity_flag::{Verbosity, WarnLevel};
@@ -62,7 +62,7 @@ struct Cli {
     #[arg(long)]
     show_steps: bool,
 
-    /// This flag will make the bi append any in-progress transactions to the trace.
+    /// This flag will make the reconstructor append any in-progress transactions to the trace.
     #[arg(long)]
     include_in_progress: bool,
 

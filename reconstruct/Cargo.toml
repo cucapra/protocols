@@ -1,5 +1,5 @@
 [package]
-name = "bi"
+name = "reconstruct"
 version = "0.1.0"
 description = "analyze signal traces to extract transactions"
 edition.workspace = true

@@ -685,14 +685,14 @@ BI_CASES = {
         "instances": ("add_d1:Adder",),
         "expect": "pass",
     },
-    "tests.alus.alu_d1.bi": {
-        "protocol": "tests/alus/alu_d1.bi.prot",
+    "tests.alus.alu_d1": {
+        "protocol": "tests/alus/alu_d1.reconstruct.prot",
         "wave": "tests/alus/alu_d1.fst",
         "instances": ("alu_d1:ALU",),
         "expect": "pass",
     },
-    "tests.alus.alu_d2.bi": {
-        "protocol": "tests/alus/alu_d2.bi.prot",
+    "tests.alus.alu_d2": {
+        "protocol": "tests/alus/alu_d2.reconstruct.prot",
         "wave": "tests/alus/alu_d2.fst",
         "instances": ("alu_d2:ALU",),
         "expect": "pass",
@@ -751,8 +751,8 @@ BI_CASES = {
             "ns",
         ),
     },
-    "tests.fifo.fifo.bi": {
-        "protocol": "tests/fifo/fifo.bi.prot",
+    "tests.fifo.fifo": {
+        "protocol": "tests/fifo/fifo.reconstruct.prot",
         "wave": "tests/fifo/fifo.fst",
         "instances": ("fifo_wrapper:Fifo",),
         "expect": "pass",
@@ -1194,15 +1194,15 @@ BI_CASES = {
             "s",
         ),
     },
-    "tests.wishbone.wishbone.bi": {
-        "protocol": "tests/wishbone/wishbone.bi.prot",
+    "tests.wishbone.wishbone": {
+        "protocol": "tests/wishbone/wishbone.reconstruct.prot",
         "wave": "tests/wishbone/reqwalker.vcd",
         "instances": ("TOP.reqwalker:WBSubordinate",),
         "expect": "pass",
         "extra_args": ("--sample-posedge", "TOP.reqwalker.i_clk"),
     },
     # wishbone protocol on a shortened trace from ethmac
-    "examples.wishbone.ethmac_first_62us.bi": {
+    "examples.wishbone.ethmac_first_62us": {
         "protocols": [
             "examples/wishbone/wishbone.prot",
             "examples/wishbone/ethmac.prot",
@@ -1215,7 +1215,7 @@ BI_CASES = {
         "extra_args": ("--display-hex", "--show-steps"),
     },
     # wishbone protocol on a litex unittest that is wrong
-    "examples.wishbone.litex_test_sram_burst_wrap_continuous.bi": {
+    "examples.wishbone.litex_test_sram_burst_wrap_continuous": {
         "protocols": [
             "examples/wishbone/wishbone.prot",
             "examples/wishbone/litex_unittest.prot",
@@ -1226,7 +1226,7 @@ BI_CASES = {
         "extra_args": ("--display-hex", "--show-steps"),
     },
     # wishbone protocol on shortened wb_stream testbench
-    "examples.wishbone.wb_stream_reader.bi": {
+    "examples.wishbone.wb_stream_reader": {
         "protocols": [
             "examples/wishbone/wishbone.prot",
             "examples/wishbone/wb_stream.prot",
@@ -1240,7 +1240,7 @@ BI_CASES = {
         # note: we need the force-x-to-zero flag because of an X issue on STB/CYC right after reset for the control bus
         "extra_args": ("--display-hex", "--show-steps", "--force-x-to-zero"),
     },
-    "examples.wishbone.wb_stream_writer.bi": {
+    "examples.wishbone.wb_stream_writer": {
         "protocols": [
             "examples/wishbone/wishbone.prot",
             "examples/wishbone/wb_stream.prot",
@@ -1268,7 +1268,7 @@ BI_CASES = {
         "expect": "pass",
         "extra_args": ("--show-steps",),
     },
-    "examples.enginev.enginev_regfile.bi": {
+    "examples.enginev.enginev_regfile": {
         "protocol": "examples/enginev/enginev_regfile.prot",
         "wave": "examples/enginev/enginev_regfile.fst",
         "instances": ("dut:Mf8RegFile",),

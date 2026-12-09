@@ -154,30 +154,30 @@ expect_name = "examples_wishbone_4_8_constant_address_burst_no_stb_rate_limit.re
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol examples/wishbone/wishbone.prot --wave examples/wishbone/4.8_constant_address_burst_no_stb_rate_limit.wave --instances :Wishbone --display-hex --show-steps 2>&1"
 
 [[tests]]
-name = "reconstruct.examples_wishbone_wishbone.examples_wishbone_litex_test_sram_burst_wrap_continuous_bi_reconstruct"
+name = "reconstruct.examples_wishbone_wishbone.examples_wishbone_litex_test_sram_burst_wrap_continuous_reconstruct"
 paths = [
   "../../examples/wishbone/wishbone.prot",
 ]
 expect_dir = "../../examples/wishbone/expects"
-expect_name = "examples_wishbone_litex_test_sram_burst_wrap_continuous_bi.reconstruct.expect"
+expect_name = "examples_wishbone_litex_test_sram_burst_wrap_continuous.reconstruct.expect"
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol examples/wishbone/wishbone.prot --protocol examples/wishbone/litex_unittest.prot --wave examples/wishbone/litex_test_sram_burst_wrap_continuous.vcd --instances :LitexWishbone --display-hex --show-steps 2>&1"
 
 [[tests]]
-name = "reconstruct.examples_wishbone_wishbone.examples_wishbone_wb_stream_reader_bi_reconstruct"
+name = "reconstruct.examples_wishbone_wishbone.examples_wishbone_wb_stream_reader_reconstruct"
 paths = [
   "../../examples/wishbone/wishbone.prot",
 ]
 expect_dir = "../../examples/wishbone/expects"
-expect_name = "examples_wishbone_wb_stream_reader_bi.reconstruct.expect"
+expect_name = "examples_wishbone_wb_stream_reader.reconstruct.expect"
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol examples/wishbone/wishbone.prot --protocol examples/wishbone/wb_stream.prot --wave examples/wishbone/wb_stream_reader_tb_shortened.fst --instances wb_stream_reader_tb.dut:WishboneData wb_stream_reader_tb.dut:WishboneControl --display-hex --show-steps --force-x-to-zero 2>&1"
 
 [[tests]]
-name = "reconstruct.examples_wishbone_wishbone.examples_wishbone_wb_stream_writer_bi_reconstruct"
+name = "reconstruct.examples_wishbone_wishbone.examples_wishbone_wb_stream_writer_reconstruct"
 paths = [
   "../../examples/wishbone/wishbone.prot",
 ]
 expect_dir = "../../examples/wishbone/expects"
-expect_name = "examples_wishbone_wb_stream_writer_bi.reconstruct.expect"
+expect_name = "examples_wishbone_wb_stream_writer.reconstruct.expect"
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol examples/wishbone/wishbone.prot --protocol examples/wishbone/wb_stream.prot --wave examples/wishbone/wb_stream_writer_tb_shortened.fst --instances wb_stream_writer_tb.dut:WishboneData wb_stream_writer_tb.dut:WishboneControl --display-hex --show-steps --force-x-to-zero 2>&1"
 
 [[tests]]
@@ -1297,22 +1297,22 @@ expect_name = "add_var_cyc.reconstruct.expect"
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/adders/add_var_cyc.prot --wave tests/adders/loop_with_assigns.fst --instances add_d1:Adder 2>&1"
 
 [[tests]]
-name = "reconstruct.tests_alus_alu_d1_bi.alu_d1_reconstruct"
+name = "reconstruct.tests_alus_alu_d1_reconstruct.alu_d1_reconstruct"
 paths = [
-  "../../tests/alus/alu_d1.bi.prot",
+  "../../tests/alus/alu_d1.reconstruct.prot",
 ]
 expect_dir = "../../tests/alus/expects"
 expect_name = "alu_d1.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/alus/alu_d1.bi.prot --wave tests/alus/alu_d1.fst --instances alu_d1:ALU 2>&1"
+cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/alus/alu_d1.reconstruct.prot --wave tests/alus/alu_d1.fst --instances alu_d1:ALU 2>&1"
 
 [[tests]]
-name = "reconstruct.tests_alus_alu_d2_bi.alu_d2_reconstruct"
+name = "reconstruct.tests_alus_alu_d2_reconstruct.alu_d2_reconstruct"
 paths = [
-  "../../tests/alus/alu_d2.bi.prot",
+  "../../tests/alus/alu_d2.reconstruct.prot",
 ]
 expect_dir = "../../tests/alus/expects"
 expect_name = "alu_d2.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/alus/alu_d2.bi.prot --wave tests/alus/alu_d2.fst --instances alu_d2:ALU 2>&1"
+cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/alus/alu_d2.reconstruct.prot --wave tests/alus/alu_d2.fst --instances alu_d2:ALU 2>&1"
 
 [[tests]]
 name = "reconstruct.tests_antmicro_wishbone_subordinate.test_fifo_classic_1_reconstruct"
@@ -2422,13 +2422,13 @@ expect_name = "ethmac_wishbone_subordinate.reconstruct.expect"
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/ethmac/ethmac_wishbone_subordinate.prot --instances tb_ethernet:WBSubordinate --sample-posedge tb_ethernet.wb_clk --show-waveform-time --time-unit ns 2>&1"
 
 [[tests]]
-name = "reconstruct.tests_fifo_fifo_bi.fifo_reconstruct"
+name = "reconstruct.tests_fifo_fifo_reconstruct.fifo_reconstruct"
 paths = [
-  "../../tests/fifo/fifo.bi.prot",
+  "../../tests/fifo/fifo.reconstruct.prot",
 ]
 expect_dir = "../../tests/fifo/expects"
 expect_name = "fifo.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fifo/fifo.bi.prot --wave tests/fifo/fifo.fst --instances fifo_wrapper:Fifo 2>&1"
+cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fifo/fifo.reconstruct.prot --wave tests/fifo/fifo.fst --instances fifo_wrapper:Fifo 2>&1"
 
 [[tests]]
 name = "reconstruct.tests_fifo_push_pop_identity.push_pop_identity_reconstruct"
@@ -2773,10 +2773,10 @@ expect_name = "wb_cdc.reconstruct.expect"
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/wb_intercon/wb_cdc.prot --wave tests/wb_intercon/wb_cdc.fst --instances wb_intercon_tb.wb_cdc_tb.dut:WBSubordinate --sample-posedge wb_intercon_tb.wb_cdc_tb.dut.wbm_clk --show-waveform-time --time-unit s 2>&1"
 
 [[tests]]
-name = "reconstruct.tests_wishbone_wishbone_bi.wishbone_reconstruct"
+name = "reconstruct.tests_wishbone_wishbone_reconstruct.wishbone_reconstruct"
 paths = [
-  "../../tests/wishbone/wishbone.bi.prot",
+  "../../tests/wishbone/wishbone.reconstruct.prot",
 ]
 expect_dir = "../../tests/wishbone/expects"
 expect_name = "wishbone.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/wishbone/wishbone.bi.prot --wave tests/wishbone/reqwalker.vcd --instances TOP.reqwalker:WBSubordinate --sample-posedge TOP.reqwalker.i_clk 2>&1"
+cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/wishbone/wishbone.reconstruct.prot --wave tests/wishbone/reqwalker.vcd --instances TOP.reqwalker:WBSubordinate --sample-posedge TOP.reqwalker.i_clk 2>&1"

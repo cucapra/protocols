@@ -1,8 +1,8 @@
 # Runs the Runt snapshot suites that together cover every test
 runt:
-  cargo build --offline --package protocols-interp --package bi
+  cargo build --offline --package protocols-interp --package reconstruct
   runt --max-futures 1 runt/interp
-  runt --max-futures 1 runt/bi
+  runt --max-futures 1 runt/reconstruct
 
 # Runs all unit tests (via Cargo) & snapshot tests (via Runt)
 test:

@@ -41,8 +41,8 @@ def load_tx_cases() -> list[dict]:
     return out
 
 
-def load_bi_cases() -> list[dict]:
-    """Same idea as load_tx_cases but for the bi cases"""
+def load_reconstructor_cases() -> list[dict]:
+    """Same idea as load_tx_cases but for the reconstructor cases"""
     out = []
     for case_id, c in test_catalog.BI_CASES.items():
         case = {
@@ -88,7 +88,7 @@ def case_stem(case: dict) -> str:
     if wave and (wave.endswith(".wave") or "litex" in wave or "wb_stream" in wave):
         return case["id"]
     stem = Path(case["paths"][0]).stem
-    return stem.removesuffix(".bi")
+    return stem.removesuffix(".reconstruct")
 
 
 def expect_name(case: dict, runner: str) -> str:
@@ -127,7 +127,7 @@ def repo_root_command(cmd: list[str], stderr: str = "discard") -> str:
 
 def timeout_cmd(timeout_secs: int, cmd: list[str]) -> list[str]:
     # Runt doesn't support expected timeouts, so we have to have this wrapper
-    # on the interp/bi commands
+    # on the interp/reconstructor commands
     # Run in a new process group and kill the whole group (cargo's child binary
     # included) on expiry, exiting 124 to match coreutils.
     script = (
@@ -170,10 +170,10 @@ def interp_runt_command(case: dict) -> list[tuple[str, str]]:
     return [("", repo_root_command(cmd, stderr="stdout"))]
 
 
-def bi_runt_command(case: dict) -> list[tuple[str, str]]:
+def reconstructor_runt_command(case: dict) -> list[tuple[str, str]]:
     # We pass in `--color never` to BI to suppress color in error messages
     # (so that the .expect files only display plaintext)
-    cmd = [*binary_prefix("bi"), "--color", "never"]
+    cmd = [*binary_prefix("reconstruct"), "--color", "never"]
     for p in case["paths"]:
         cmd += ["--protocol", p]
     if case["wave"]:
@@ -188,7 +188,7 @@ def bi_runt_command(case: dict) -> list[tuple[str, str]]:
 
 RUNT_BUILDERS = {
     "interp": interp_runt_command,
-    "bi": bi_runt_command,
+    "reconstruct": reconstructor_runt_command,
 }
 
 # config generation
@@ -231,12 +231,12 @@ def write_runt_toml(output_dir: Path, suites) -> None:
 
 def generate_runt_configs() -> None:
     tx = load_tx_cases()
-    bi = load_bi_cases()
+    reconstructor_cases = load_reconstructor_cases()
     # Each suite maps a name to (runner, cases). interp + graph_interp
     # together cover every test.
     suite_specs = {
         "interp": ("interp", tx),
-        "bi": ("bi", bi),
+        "reconstruct": ("reconstruct", reconstructor_cases),
     }
 
     # A golden may be shared by several flows of the same test, but two

@@ -32,8 +32,8 @@ jobs:
       run: cargo test --verbose
     - name: Run Runt tests for interpreter
       run: runt runt/interp
-    - name: Run Runt tests for bi
-      run: runt runt/bi
+    - name: Run Runt tests for reconstructor
+      run: runt runt/reconstruct
     
   test-freshness:
     name: Check Generated Runt Configs are Fresh

@@ -11,9 +11,9 @@ A protocol is described using an `prot` definition containing a sequence of stat
 
 This repository contains:
 - An *interpreter* for the DSL
-- A *backwards interpreter* (BI) tool, which given a specification of a hardware module's communication behavior (written in our DSL)
+- A *reconstructor* tool, which given a specification of a hardware module's communication behavior (written in our DSL)
   and a `.fst` waveform file, infers a transaction-level trace that is consistent with the waveform data 
-- Common infrastructure shared between the interpreter & the BI, such as a parser, type-checker and pretty-printer for our DSL
+- Common infrastructure shared between the interpreter & the reconstructor, such as a parser, type-checker and pretty-printer for our DSL
 These tools are all implemented in Rust, with some auxiliary benchmarking scripts written in Python.
 
 ## Installation + Build Instructions
@@ -41,13 +41,13 @@ Note: the instructions below assume a macOS environment.
 - Run `just test` to execute all unit tests (`cargo test`) + snapshot tests (via Runt)
 - To generate HTML documentation, run `just doc` (this opens Cargo-generated docs in your browser)
 
-## Backwards Interpreter CLI
-The CLI for the BI can be used as follows:
+## Reconstructor CLI
+The CLI for the reconstructor can be used as follows:
 ```bash 
-$ cargo bi --help
+$ cargo reconstruct --help
 analyze signal traces to extract transactions
 
-Usage: bi [OPTIONS] --wave <WAVE_FILE>
+Usage: reconstruct [OPTIONS] --wave <WAVE_FILE>
 
 Options:
   -p, --protocol <PROTOCOLS_FILE>
@@ -67,7 +67,7 @@ Options:
       --show-steps
           If enabled, displays the start & end step for each inferred transaction
       --include-in-progress
-          This flag will make the bi append any in-progress transactions to the trace
+          This flag will make the reconstructor append any in-progress transactions to the trace
       --show-waveform-time
 
       --time-unit <TIME_UNIT>
@@ -78,8 +78,14 @@ Options:
           To suppress colors in error messages, pass in `--color never`. Otherwise, by default, error messages are displayed with colors [default: auto] [possible values: auto, always, never]
   -d, --display-hex
           If enabled, displays integer literals using hexadecimal notation
-  -r, --rename <RENAME>...
-          Rename pins of the DUT. &{field name in the struct} = ${verilog name}
+      --force-x-to-zero
+          Instead of randomizing x/z signals, just use zero
+      --allow-branch-on-arg
+          Allow arguments to appear in while/if conditions
+      --status-only
+          Print only Pass or Fail instead of inferred transactions and diagnostics
+      --print-time-every-n-cycles <N>
+          Sample the wall-clock time every N steps (clock cycles) and print all the `step,elapsed_us` measurements to stderr once the reconstructor finishes
   -h, --help
           Print help
 ```
@@ -87,7 +93,7 @@ Options:
 Example usage:
 ```bash
 $ cd tests
-$ cargo bi -p adders/add_d1.prot --wave adders/add_d1.fst --instances add_d1:Adder
+$ cargo reconstruct -p adders/add_d1.prot --wave adders/add_d1.fst --instances add_d1:Adder
 ```
 
 ## Interpreter CLI
