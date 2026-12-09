@@ -185,12 +185,14 @@ def bi_runt_command(case: dict) -> list[tuple[str, str]]:
     # contain error messages if BI fails
     return [("", repo_root_command(cmd, stderr="stdout"))]
 
+
 RUNT_BUILDERS = {
     "interp": interp_runt_command,
     "bi": bi_runt_command,
 }
 
 # config generation
+
 
 def runt_case_suites(suite_name: str, runner: str, cases: list[dict]):
     build = RUNT_BUILDERS[runner]
