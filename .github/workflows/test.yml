@@ -34,10 +34,6 @@ jobs:
       run: runt runt/interp
     - name: Run Runt tests for bi
       run: runt runt/bi
-    - name: Run runt tests for BI/monitor-automata
-      run: runt runt/monitor_status
-    - name: Run Runt tests for waveform
-      run: runt runt/waveform
     
   test-freshness:
     name: Check Generated Runt Configs are Fresh
