@@ -22,6 +22,14 @@ These tools are all implemented in Rust, with some auxiliary benchmarking script
 Run `./install.sh` to install all dependencies required for macOS / Linux.
 If you want, you can also manually install dependencies, as described below.
 
+**Obtaining `.fst` waveform files**:
+To obtain the `.fst` waveform files in this repo, first install Git LFS, then `pull` using `git lfs`:
+```sh
+$ brew install git-lfs
+$ git lfs install
+$ git lfs pull  # Downloads the actual FST trace files
+```
+
 **Manually installing dependencies**:
 Note: the instructions below assume a macOS environment.
 - Ensure you have Homebrew and `uv` installed
