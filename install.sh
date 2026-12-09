@@ -40,6 +40,8 @@ else
     echo "Git LFS already installed: $(git lfs version)"
 fi
 git lfs install
+# Only do `git lfs pull` if we are currently inside a git checkout 
+# (Note: this assumes that the large waveform files are available locally otherwise, e.g. if the artifact is distributed as a zip file)
 if git rev-parse --is-inside-work-tree &>/dev/null; then
     echo "Obtaining .fst waveform files using Git LFS..."
     git lfs pull
