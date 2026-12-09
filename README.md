@@ -1,5 +1,5 @@
-# Protocols
-**Protocols** is a DSL for specifying & testing hardware communication protocols at the cycle-level register-transfer level (RTL).
+# Paso ASPLOS '27 Paper Artifact
+**Paso** is a DSL for specifying & testing hardware communication protocols at the cycle-level register-transfer level (RTL).
 A protocol is described using an `prot` definition containing a sequence of statements:
 - `symbol := RHS` assigns the value of the `RHS` expression to the DUT input port `symbol`. The right-hand side expression may be an arbitrary value, represented by `X` ("don't care").
 - `step(n)`  advances the clock by `n` cycles (`n > 0`)
