@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["bi", "interp", "protocols", "cli"]
+members = ["bi", "interp", "protocols"]
 
 
 [workspace.package]

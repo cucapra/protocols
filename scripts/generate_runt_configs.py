@@ -13,8 +13,6 @@ from __future__ import annotations
 import json
 import re
 import shlex
-import subprocess
-from functools import lru_cache
 from pathlib import Path
 
 import test_catalog
@@ -193,43 +191,6 @@ RUNT_BUILDERS = {
 }
 
 # config generation
-
-
-@lru_cache(maxsize=None)
-def protocol_constructs(
-    protocol_path: str, transaction_path: str | None = None
-) -> frozenset[str]:
-    """
-    Constructs used anywhere in a .prot file, via `protocols-cli constructs`.
-    """
-    command = [
-        "cargo",
-        "run",
-        "-q",
-        "--bin",
-        "protocols-cli",
-        "--",
-        "--allow-branch-on-arg",
-        "-p",
-        protocol_path,
-        "constructs",
-    ]
-    if transaction_path is not None:
-        command.extend(["--transactions", transaction_path])
-    result = subprocess.run(
-        command,
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    used: set[str] = set()
-    for line in result.stdout.splitlines():
-        if ":" in line:
-            _, constructs = line.split(":", 1)
-            used.update(c.strip() for c in constructs.split(",") if c.strip())
-    return frozenset(used)
-
 
 def runt_case_suites(suite_name: str, runner: str, cases: list[dict]):
     build = RUNT_BUILDERS[runner]
