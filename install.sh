@@ -29,6 +29,23 @@ else
     exit 1
 fi
 
+# Install Git LFS (needed to obtain large .fst waveform files)
+if ! command -v git-lfs &>/dev/null; then
+    echo "Installing Git LFS (needed to obtain large waveform files)..."
+    if [[ "$OS" == "Darwin" ]]; then
+        brew install git-lfs
+    else
+        sudo apt-get install -y git-lfs
+    fi
+else
+    echo "Git LFS already installed: $(git lfs version)"
+fi
+git lfs install
+if git rev-parse --is-inside-work-tree &>/dev/null; then
+    echo "Obtaining .fst waveform files using Git LFS..."
+    git lfs pull
+fi
+
 # Install Rust via Rustup
 if ! command -v cargo &>/dev/null; then
     echo "Installing Rust via rustup..."
