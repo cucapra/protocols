@@ -8,6 +8,8 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
     "ruff>=0.15.1",
     "ty>=0.0.17",
 ]
