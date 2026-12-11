@@ -1,20 +1,14 @@
-# Paso ASPLOS '27 Paper Artifact
-**Paso** is a DSL for specifying & testing hardware communication protocols at the cycle-level register-transfer level (RTL).
-A protocol is described using an `prot` definition containing a sequence of statements:
-- `symbol := RHS` assigns the value of the `RHS` expression to the DUT input port `symbol`. The right-hand side expression may be an arbitrary value, represented by `X` ("don't care").
-- `step(n)`  advances the clock by `n` cycles (`n > 0`)
-- `fork()`  allows for concurrent protocol execution.
-- `assert_eq(e1, e2)` tests equality between `e1` and `e2`.
-- `while` and `if/else` blocks allow for control flow
-- `repeat num_iters iterations { ... }` is a loop that executes for `num_iters` iterations exactly, where `num_iters` must be 
-  an input parameter supplied to the `prot`
+# Paso: Specifying RTL Communication as Programs 
 
-This repository contains:
-- An *interpreter* for the DSL
-- A *reconstructor* tool, which given a specification of a hardware module's communication behavior (written in our DSL)
-  and a `.fst` waveform file, infers a transaction-level trace that is consistent with the waveform data 
-- Common infrastructure shared between the interpreter & the reconstructor, such as a parser, type-checker and pretty-printer for our DSL
-These tools are all implemented in Rust, with some auxiliary benchmarking scripts written in Python.
+This repository contains the artifact for ASPLOS '27 paper #921 (September cycle). 
+The artifact includes:
+- The Rust implemenetation of the Paso language and toolchain, including the interpreter and reconstructor tools described in the paper. 
+- Waveform (signal trace) files obtained from the artifact for "Debugging in the Brave New World of Reconfigurable Hardware" (Ma et al. ASPLOS '22)
+- Waveform files obtained from open-source Wishbone implementations on GitHub 
+- Benchmarking scripts in Bash and Python
+
+
+**TODO**: add Kick The Tires instructions
 
 ## Installation + Build Instructions
 
@@ -145,7 +139,7 @@ $ cargo interp --verilog tests/adders/adder_d1/add_d1.v \
         --verbose
 ```
 
-## Syntax highlighting
+## Syntax Highlighting (Optional)
 This repository contains a TextMate Bundle, which provides syntax highlighting for `.prot` and `.tx` files 
 (the `.tx` file format is used to supply a list of transactions to be executed for the interpreter).
 
