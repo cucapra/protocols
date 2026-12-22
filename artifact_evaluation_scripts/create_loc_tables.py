@@ -204,7 +204,9 @@ def main():
     table1 = create_loc_table(["DUT Description", "LoC", "# prot"], table1_rows)
     write_to_file(working_dir / "table1_loc.txt", render_table(table1))
 
-    table3 = create_loc_table(["Bug ID from Ma et al.", "LoC", "No. of prot"], table3_rows)
+    table3 = create_loc_table(
+        ["Bug ID from Ma et al.", "LoC", "No. of prot"], table3_rows
+    )
     write_to_file(working_dir / "table3_loc.txt", render_table(table3))
 
     print(f"Wrote to tables in {working_dir}")
