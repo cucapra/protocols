@@ -27,6 +27,7 @@ We have tested this artifact with the following versions of these dependencies:
 - Yosys 0.66
 - Just 1.55.1
 - Runt 0.4.1
+- Hyperfine 1.20.0
 
 ### Automatic Installation 
 To automatically install all required dependencies, run the [`./install.sh`](./install.sh) Bash script from the root of this repository 
@@ -123,7 +124,7 @@ If everything works, this command should print `Exit code: 0` at the very end.
 $ just test; echo "Exit code: $?"
 ```
 
-### Example usage 
+## Example usage 
 
 **TODO**: clean up this section 
 
@@ -146,8 +147,8 @@ $ cargo interp --verilog tests/adders/adder_d1/add_d1.v \
 ## Optional instructions
 
 ### Syntax Highlighting (Optional)
-This repository contains a TextMate Bundle, which provides syntax highlighting for `.prot` and `.tx` files 
-(the `.tx` file format is used to supply a list of transactions to be executed for the interpreter).
+In this repository, we also include extensions (TextMate Bundles) for the VS Code and RustRover editors that provide syntax highlighting 
+for the `.prot` and `.tx` files used in the Paso language (the `.tx` file format is used to supply a list of transactions to be executed for the interpreter).
 
 **VS Code Installation**:
 Add a link to the Protocols VS Code extension directory to your VS Code extensions directory as follows:
