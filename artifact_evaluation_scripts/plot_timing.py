@@ -4,7 +4,6 @@ import sys
 from typing import Any
 
 import matplotlib
-import matplotlib.font_manager
 import matplotlib.pyplot as plt
 
 matplotlib.use("Agg")
@@ -20,9 +19,6 @@ Note: the CSVs used by this script were first produced using `summarize_runs.py`
 DATA_DIR = "artifact_evaluation_scripts/timing_data"
 IMG_DIR = "artifact_evaluation_scripts/plots"
 STEM = "bi_timing"
-
-# Font used in paper template
-FONT = "Linux Libertine"
 
 BLUE = "#2E86C1"
 GREEN = "#27AE60"
@@ -124,17 +120,14 @@ def load(name):
 
 def set_style():
     """Sets styling settings for Matplotlib"""
-    if FONT not in {f.name for f in matplotlib.font_manager.fontManager.ttflist}:
-        sys.exit(f"font {FONT!r} not available for matplotlib")
     plt.rcParams.update(
         {
-            "font.family": FONT,
             "font.size": 7,
             "axes.labelsize": 7,
             "axes.titlesize": 7.5,
             "xtick.labelsize": 6.5,
             "ytick.labelsize": 6.5,
-            "legend.fontsize": 6,
+            "legend.fontsize": 5.3,
             "pdf.fonttype": 42,
             "ps.fonttype": 42,
             "svg.fonttype": "path",
@@ -186,9 +179,9 @@ def draw(ax, panel, data):
         loc="upper left",
         frameon=False,
         ncol=panel["legend_cols"],
-        handlelength=2.0,
-        handletextpad=0.5,
-        columnspacing=1.0,
+        handlelength=1.8,
+        handletextpad=0.4,
+        columnspacing=0.6,
         labelspacing=0.25,
         borderaxespad=0.2,
     )
