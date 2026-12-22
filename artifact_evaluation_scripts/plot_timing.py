@@ -17,8 +17,8 @@ Note: the CSVs used by this script were first produced using `summarize_runs.py`
 """
 
 # Replace directories as appropriate
-DATA_DIR = "wishbone_case_study/timing_data"
-IMG_DIR = "wishbone_case_study/plots"
+DATA_DIR = "artifact_evaluation_scripts/timing_data"
+IMG_DIR = "artifact_evaluation_scripts/plots"
 STEM = "bi_timing"
 
 # Font used in apper template

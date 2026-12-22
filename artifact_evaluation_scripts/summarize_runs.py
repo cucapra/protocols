@@ -12,8 +12,8 @@ for the BI on long waveforms on Gorgonzola.
 """
 
 # Replace output directory as appropriate
-DEST_DIR = "wishbone_case_study/timing_data"
-TIMING_RUNS_DIR = "wishbone_case_study/timing_runs"
+DEST_DIR = "artifact_evaluation_scripts/timing_data"
+TIMING_RUNS_DIR = "artifact_evaluation_scripts/timing_runs"
 
 
 # Different configurations of the long Wishbone waveforms

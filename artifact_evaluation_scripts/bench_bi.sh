@@ -6,8 +6,8 @@
 set -uo pipefail   # Set exit code to non-zero if any command fails
 
 # Use first argument (if provided) as the output directory in which to save the benchmark results
-# If not provided, default to `wishbone_case_study/bi_bench_output`
-OUTDIR="${1:-wishbone_case_study/bi_bench_output}"
+# If not provided, default to `artifact_evaluation_scripts/bi_bench_output`
+OUTDIR="${1:-artifact_evaluation_scripts/bi_bench_output}"
 mkdir -p "$OUTDIR"
 
 names=(
