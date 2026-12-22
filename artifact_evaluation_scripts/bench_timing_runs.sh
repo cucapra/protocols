@@ -8,6 +8,13 @@
 set -uo pipefail   
 
 RECONSTRUCTOR=./target/release/reconstruct
+
+# Check that `cargo build` was previously ran with the `--release` flag
+if [ ! -x "$RECONSTRUCTOR" ]; then
+  echo "$RECONSTRUCTOR not found, run cargo build --release first"
+  exit 1
+fi
+
 NUM_TRIALS=10
 OUTDIR="${1:-artifact_evaluation_scripts/timing_runs}"
 AE_SCRIPTS=artifact_evaluation_scripts
