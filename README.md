@@ -225,8 +225,28 @@ Secondly, we should see that the reconstructor runtime scales proportionally (ro
 ### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Qualitative)
 **TODO**
 
-### Inspect Reconstructor Output for Wishbone Bug (Qualitative)
-**TODO**
+### Inspect Reconstructor Output for Wishbone Bug (Reproduce Figure 8)
+
+Run the following command from the root of the repository:
+
+```sh
+$ ./target/release/reconstruct -p examples/wishbone/wishbone.prot -p examples/wishbone/antmicro_litex.prot \
+  --wave tests/antmicro/sram_incrementing/test_sram_incrementing_16_0_2.fst \
+  --instances tb.dut:LitexWishbone --display-hex
+```
+
+In the reconstructor output (printed to stdout), we should see the following:
+
+```
+error: [read_burst_increment_wrap_8@41] executing step 9 of the transaction: 04000008 != 04000000
+    ┌─ examples/wishbone/wishbone.prot:489:9
+    │
+489 │         self.ADR := start_addr[31:5] ## (start_addr[4:2] + iter_count::<u3>()) ## start_addr[1:0];
+    │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [read_burst_increment_wrap_8@41] executing step 9 of the transaction: 04000008 != 04000000
+```
+
+Compare this error message with what is depicted in Figure 8 in the paper: the Figure in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), but the reconstructor fails at the same line in the protocol definition with the same signal values.  
+
 
 ## (Optional) Using the Paso toolchain
 **TODO**
