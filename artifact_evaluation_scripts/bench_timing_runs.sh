@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
-set -u
+
+# This shell script collects the data required for Figure 7 in the paper, which plots 
+# the reconstructor's wall-clock time against the no. of waveform clock cycles processed,
+# for various long Wishbone waveforms. Measurements are averaged over 10 runs.
+
+set -uo pipefail   # Set exit code to non-zero if any command fails
 
 RECONSTRUCT="${RECONSTRUCT:-./target/release/reconstruct}"
 RUNS="${RUNS:-10}"
