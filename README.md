@@ -28,15 +28,17 @@ We have tested this artifact with the following versions of these dependencies:
 - Just 1.55.1
 - Runt 0.4.1
 - Hyperfine 1.20.0
+- Bash (pre-installed on macOS and most major Linux distributions)
 
 ### Automatic Installation 
-To automatically install all required dependencies, run the [`./install.sh`](./install.sh) Bash script from the root of this repository 
-(we have tested this script on macOS and Linux). This script also creates a Python virtual environment using `uv`. 
+To automatically install all required dependencies, run the [`./install.sh`](./install.sh) Bash script from the root of this repository. 
+We have tested this script on macOS and CentOS Linux. This script also creates a Python virtual environment using `uv`. 
+
+(Note: this assumes your operating system has Bash pre-installed. If not, install Bash using `apt-get install bash` or another package manager.)
 
 ### Manual Installation
 Note: the instructions below assume a macOS environment with the Homebrew package manager installed. 
 On other operating systems, please install these dependencies using an appropriate package manager (e.g., `apt-get` for Linux).
-
 
 #### 1. Package manager
 
