@@ -1,10 +1,11 @@
 # Paso: Specifying RTL Communication as Programs 
 
 This repository contains the artifact for our ASPLOS 2027 paper. The artifact includes:
-- The Rust implementation of the Paso language, along with the interpreter and reconstructor tools described in the paper
-- Waveform (signal trace) files correpsonding to fixed/buggy AXI-Stream Verilog implementations, obtained from the [artifact for "Debugging in the Brave New World of Reconfigurable Hardware" (Ma et al. ASPLOS 2022)](https://github.com/efeslab/hardware-bugbase/tree/7702e478f4ffdca477273d5a395992ecf006d70f)
-- Waveform files corresponding to open-source Wishbone implementations on GitHub 
-- Benchmarking scripts in Bash and Python
+- The Rust implementation of the Paso language ([`protocols`](./protocols/)), along with the interpreter ([`interp`](./interp/)) and reconstructor ([`reconstruct`](./reconstruct/)) tools described in the paper 
+- Waveform (signal trace) files correpsonding to fixed/buggy AXI-Stream Verilog implementations, obtained from the [artifact for "Debugging in the Brave New World of Reconfigurable Hardware" (Ma et al. ASPLOS 2022)](https://github.com/efeslab/hardware-bugbase/tree/7702e478f4ffdca477273d5a395992ecf006d70f), along with their corresponding Paso protocols ([`tests/fpga_debugging`](./tests/fpga-debugging/), see the READMEs in each individual sub-folder for further details)
+- Waveform files corresponding to open-source Wishbone implementations on GitHub, along with their corresponding Paso protocols ([`examples/wishbone`](./examples/wishbone/))
+- Other Paso protocols for various hardware designs, along with their corresponding Verilog implementations ([`examples`](./examples/))
+- Benchmarking scripts in Bash and Python for artifact evaluation purposes ([`artifact_evaluation_scripts`](./artifact_evaluation_scripts/))
 
 ## Kick the Tyres
 To quickly test that the artifact works on your machine, we recommend going through the following steps:
