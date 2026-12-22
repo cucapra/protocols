@@ -38,3 +38,6 @@ scripts/__pycache__/
 
 /*.fst
 !.gitattributes
+
+# Include Surfer screenshot (needed for artifact evaluation instructions)
+!surfer_add_d1_waveform_screenshot.png

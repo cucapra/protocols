@@ -324,30 +324,168 @@ Thus, we see that the reconstructor reports a protocol violation error on the bu
 and succesfully infers a transaction trace from the fixed waveform (corresponding to Figure 9b). 
 
 
-## (Optional) Using the Paso toolchain
-**TODO**
+## (Optional) Example: editing Paso protocols and using the Paso interpreter and reconstructor
 
+In this section, we will walk through an example Paso protocol, and demonstrate how changing the source Paso program 
+leads to different output from both the interpreter and reconstructor.
 
-## Example usage 
+As our running exmaple, we will use a Paso protocol for an adder. 
+There are two versions of the adder:
 
-**TODO**: clean up this section 
+| | Adder that produces its output after 1 cycle | Adder that produces its output after 2 cycles |
+|---|---|---|
+| Verilog (input to the interpreter) | `tests/adders/adder_d1/add_d1.v` | `tests/adders/adder_d2/add_d2.v` |
+| Waveform (input to the reconstructor) | `tests/adders/add_d1.fst` | `tests/adders/add_d2.fst` |
 
-Example reconstructor usage:
-```bash
-$ cd tests
-$ cargo reconstruct -p adders/add_d1.prot --wave adders/add_d1.fst --instances add_d1:Adder
+In addition, the interpreter also takes in a `.tx` file specifying the transactions that it ought 
+to execute on the Design under Test (DUT). For example purposes, we will use the tx file 
+`tests/adders/adder_d1/both_threads_pass.tx`, which contains these two transctions:
+
+```
+trace {
+    add(1, 2, 3);
+    add(4, 5, 9);
+}
 ```
 
-Example interpreter usage:
 
-```bash
-$ cargo interp --verilog tests/adders/adder_d1/add_d1.v \
-        --protocol tests/adders/adder_d1/add_d1.prot \
-        -t tests/adders/adder_d1/both_threads_pass.tx \
-        --verbose
+1. First, create a copy of the Paso protocol for the 1-cycle adder that you can edit -- we call this file `my_add.prot`
+
+```sh
+# Run this from the repository root
+$ cp tests/adders/add_d1.prot my_add.prot
 ```
 
+2a. Then, run the interpreter, feeding it the protocol specification, the Verilog file and the transaction file:
 
+```bash
+$ ./target/release/protocols-interp --protocol my_add.prot \
+    --verilog tests/adders/adder_d1/add_d1.v \
+    --transactions tests/adders/adder_d1/both_threads_pass.tx
+```
+
+You should see the following output:
+
+```sh
+Trace 0 executed successfully!
+```
+
+2b. Then, run the reconstructor on the waveform (`add_d1.fst`) for the adder, giving it the same protocol specification:
+
+```sh
+$ ./target/release/reconstruct --protocol my_add.prot \
+    --wave tests/adders/add_d1.fst --instances add_d1:Adder
+```
+
+You should see the following:
+
+```
+// trace 0
+trace {
+    add(1, 2, 3);
+    add(4, 5, 9);
+}
+```
+
+Note that the reconstructor succesfully inferred the same transactions as the ones that were given to the interpreter!
+
+3. Now, run the interpreter on the Verilog implementation for the 2-cycle adder, but still give it the protocol spec 
+for the 1-cycle adder :
+
+```sh
+$ ./target/release/protocols-interp --protocol my_add.prot \
+    --verilog tests/adders/adder_d2/add_d2.v \
+    --transactions tests/adders/adder_d1/both_threads_pass.tx
+```
+
+You should now see an error:
+
+```
+error: The two expressions did not evaluate to the same value (in transaction `add(1, 2, 3)`)
+   ┌─ my_add.prot:14:13
+   │
+14 │   assert_eq(s, DUT.s);
+   │             ^^^^^^^^ LHS Value: 3, RHS Value: 0
+```
+
+This error occurs, since the protocol specification in `my_add.prot` says that the output is available after one cycle,
+but the Verilog implementation only produces the output after two cycles! (After one cycle, the output port is still zero.)
+
+4. Now, edit `my_add.prot` by adding a new line containing `step();` between line 13 (`DUT.b := X;`) and line 14 (`assert_eq(s, DUT.s);`). The resultant protocol should look like this:
+
+```
+12    DUT.a := X;
+13    DUT.b := X;
+14 +  step();   // This is the new line that is added
+15    assert_eq(s, DUT.s);
+```
+
+Then, run the interpreter with this newly edited `my_add.prot` file on the 2-cycle adder implementation:
+
+```sh
+$ ./target/release/protocols-interp --protocol my_add.prot \
+    --verilog tests/adders/adder_d2/add_d2.v \
+    --transactions tests/adders/adder_d1/both_threads_pass.tx
+```
+
+The interpreter should now succeed, and you should see the following output:
+
+```
+Trace 0 executed successfully!
+```
+
+5. Next, we will see how edits to a Paso protocol specification can change the reconstructor output. 
+Make a copy of the original protocol and call it `always_add_zero.prot`:
+
+```sh
+$ cp tests/adders/add_d1.prot always_add_zero.prot
+```
+
+Edit this protocol so that it always adds zero to the input operand `a`, by removing the protocol argument `b` and 
+assigning `0` to `DUT.b` as follows:
+
+
+```
+prot add<DUT: Adder>(a: u32, s: u32) {
+  DUT.a := a;
+  DUT.b := 32'd0;
+  ... // Rest of the protocol left unchanged
+```
+
+Then, run the reconstructor with this edited protocol file on the waveform for the 1-cycle adder:
+
+```sh
+$ ./target/release/reconstruct --protocol always_add_zero.prot \
+    --wave tests/adders/add_d1.fst --instances add_d1:Adder
+```
+
+You should see an error message from the reconstructor like this:
+
+```
+// trace 0
+trace {
+}
+error: [add@0] executing step 0 of the transaction: 00000002 != 00000000
+   ┌─ my_add_const.prot:10:3
+   │
+10 │   DUT.b := 32'd0;
+   │   ^^^^^^^^^^^^^^^ [add@0] executing step 0 of the transaction: 00000002 != 00000000
+```
+
+To understand why this error occurs, it is helpful to inspect the waveform using a waveform viewer like Surfer.
+
+Open [https://app.surfer-project.org](https://app.surfer-project.org) in a web browser 
+to access the Surfer web UI, click `File -> Open File`, and upload the file 
+`tests/adders/add_d1.fst` from this repository.
+
+Next, click on the `add_d1` scope on top left hand side of the Surfer UI (underneath `Scope`), 
+then click on the signals `a`, `b`, and `s` underneath `Variables` on the bottom left hand side of the Surfer UI. The Surfer UI should look like this:
+
+<img src="surfer_add_d1_waveform_screenshot.png" alt="Screenshot from Surfer showing the first cycle of a waveform" width="700">
+
+Inspecting the waveform,
+we see that the signal `b` is 2 during the first cycle, but the protocol specification says `DUT.b` is 0, contradicting the waveform data.
+Thus, the reconstructor reports an error when it encounters the assignment of 0 to DUT.b.
 
 ## (Optional) Syntax Highlighting 
 In this repository, we also include extensions (TextMate Bundles) for the VS Code and RustRover editors that provide syntax highlighting 
