@@ -131,8 +131,27 @@ $ just test; echo "Exit code: $?"
 
 **TODO**: include time measurements for all the steps below
 
-### Measure Lines of Code (LoC) for Paso protocols for various hardware designs (Reproduce Table 1)
-**TODO**
+### Measure Lines of Code (LoC) for Paso protocols for various hardware designs (Reproduce Tables 1 and 3)
+(This should take 5-10 minutes.)
+
+Run the following script from the root of the repository:
+
+```sh
+$ uv run artifact_evaluation_scripts/create_loc_tables.py --working-dir=tables
+```
+This script reproduces tables 1 & 3 from the paper, storing them as `.txt` files in the `tables` directory. Concretely, this script measures the lines of code for Paso protocols using `cloc` and 
+counts the no. of protocols for each of the example hardware designs. 
+
+
+
+Then, compare the tables with Tables 1 & 3 from the paper by running the following commands. 
+The values in the `LoC` and `no. of protocols` columns for these two tables should match 
+the corresopnding versions in the paper:
+
+```sh
+$ cat tables/table1_loc.txt
+$ cat tables/table3_loc.txt 
+```
 
 ### Measure Reconstructor Wall-Clock Time on Wishbone Benchmarks (Reproduce Table 2)
 **TODO**
