@@ -79,13 +79,14 @@ $ uv sync
 Run the following (replace `brew` with another package manager if not on macOS):
 
 ```sh
-$ brew install hyperfine just yosys 
+$ brew install yosys hyperfine just cloc
 ```
 
 This command installs: 
+- [Yosys](https://yosyshq.readthedocs.io/projects/yosys/en/latest/)
 - [Hyperfine](https://github.com/sharkdp/hyperfine), a command-line benchmarking tool
 - [Just](https://github.com/casey/just), a command runner
-- [Yosys](https://yosyshq.readthedocs.io/projects/yosys/en/latest/)
+- [cloc](https://github.com/AlDanial/cloc), for counting lines of code
 
 #### 5. Runt 
 

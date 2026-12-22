@@ -128,6 +128,18 @@ else
     echo "Hyperfine already installed: $(hyperfine --version 2>&1 | head -1)"
 fi 
 
+# Install cloc (for counting lines of code)
+if ! command -v cloc &>/dev/null; then 
+    echo "Installing cloc..."
+    if [[ "$OS" == "Darwin" ]]; then
+        brew install cloc
+    else
+        sudo apt-get install -y cloc
+    fi 
+else
+    echo "cloc already installed: $(cloc --version 2>&1 | head -1)"
+fi 
+
 echo "Syncing Python dependencies..."
 uv sync
 
