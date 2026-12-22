@@ -130,8 +130,6 @@ $ just test; echo "Exit code: $?"
 
 ## Artifact Instructions
 
-**TODO**: include time measurements for all the steps below
-
 ### Measure Lines of Code (LoC) for Paso protocols for various hardware designs (Reproduce Tables 1 and 3)
 (This should take 5-10 minutes.)
 
@@ -223,6 +221,8 @@ Secondly, we should see that the reconstructor runtime scales proportionally (ro
 
 ### Inspect Reconstructor Output for Wishbone Bug (Reproduce Figure 8)
 
+(This should take around 10 minutes.)
+
 Run the following command from the root of the repository:
 
 ```sh
@@ -247,6 +247,8 @@ The key difference is that Figure 8 in the paper omits line numbers and represen
 
 
 ### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Reproduce Figure 9)
+
+(This should take around 10-15 minutes.)
 
 Figure 9 depicts the reconstructor output on the waveforms produced by buggy and fixed 
 versions of the same exmaple AXI-Stream implementation, taken from Ma et al.'s ASPLOS 2022 artifact (called `axi-stream-s2` in their artifact`). Here, we provide the instructions to reproduce Figure 9.
