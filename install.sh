@@ -13,6 +13,8 @@ if [[ "$OS" == "Darwin" ]]; then
         if [[ -f /opt/homebrew/bin/brew ]]; then
             eval "$(/opt/homebrew/bin/brew shellenv)"
         fi
+        # Check that Homebrew is installed
+        command -v brew
     else
         echo "Homebrew already installed: $(brew --version | head -1)"
     fi
@@ -53,6 +55,8 @@ if ! command -v cargo &>/dev/null; then
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
     # shellcheck source=/dev/null
     source "$HOME/.cargo/env"
+    # Check that Cargo is installed
+    command -v cargo
 else
     echo "Cargo already installed: $(cargo --version)"
 fi
@@ -74,6 +78,8 @@ if ! command -v uv &>/dev/null; then
         curl -LsSf https://astral.sh/uv/install.sh | sh
         export PATH="$HOME/.local/bin:$PATH"
     fi
+    # Check that uv is installed
+    command -v uv
 else
     echo "uv already installed: $(uv --version)"
 fi
