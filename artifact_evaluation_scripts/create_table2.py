@@ -43,7 +43,9 @@ def load_timing_measurements(path: Path) -> dict[str, float]:
     return timings
 
 
-def create_benchmark_column(bench_dir: Path, name: str, ns_per_cycle: int, mean: float) -> list[str]:
+def create_benchmark_column(
+    bench_dir: Path, name: str, ns_per_cycle: int, mean: float
+) -> list[str]:
     """Creates the values for a column in Table 2 (where each column corresponds to a different Wishbone benchmark)"""
     log = bench_dir / f"{name}.log"
     trace = parse_bi_output(log)
@@ -69,7 +71,9 @@ def main():
     parser = argparse.ArgumentParser(
         description="Reproduces the reconstructor benchmark table (Table 2) in the Paso paper"
     )
-    parser.add_argument("--working-dir", help="Output directory in which to save results", required=True)
+    parser.add_argument(
+        "--working-dir", help="Output directory in which to save results", required=True
+    )
     parser.add_argument(
         "--skip-bench",
         action="store_true",
@@ -93,12 +97,24 @@ def main():
 
     # Then, compute the mean reconstructor runtime
     timings = load_timing_measurements(bench_dir / "timings.json")
-    columns = [["Benchmark", "Mean Runtime", "Total Cycles", "WB Transactions", "Idle Cycles", "Mean Tx. Length"]]
+    columns = [
+        [
+            "Benchmark",
+            "Mean Runtime",
+            "Total Cycles",
+            "WB Transactions",
+            "Idle Cycles",
+            "Mean Tx. Length",
+        ]
+    ]
     for benchmark_name, column_label, ns_per_cycle in BENCHMARKS:
         if benchmark_name not in timings:
             sys.exit(f"Missing timing result for {benchmark_name}")
         columns.append(
-            [column_label] + create_benchmark_column(bench_dir, benchmark_name, ns_per_cycle, timings[benchmark_name])
+            [column_label]
+            + create_benchmark_column(
+                bench_dir, benchmark_name, ns_per_cycle, timings[benchmark_name]
+            )
         )
 
     # Render table
