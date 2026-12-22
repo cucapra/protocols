@@ -16,7 +16,7 @@ files in the directory specified via the required `--working-dir` CLI argument.
 
 REPO_ROOT = Path(__file__).parent.parent.resolve()
 
-# Regex for the `struct/interface` keyword (structs/interfaces considered when computing LoC for Paso protocols)
+# Regex for the `struct/interface` keywords (structs/interfaces not considered when computing LoC for Paso protocols)
 STRUCT_INTERFACE_DEFINITIONS = re.compile(r"^\s*(struct|interface)\b")
 
 # Regex for the `prot` keyword, along with the name of the protocol
@@ -201,11 +201,11 @@ def main():
     if not working_dir.exists():
         working_dir.mkdir(parents=True)
 
-    t1 = create_loc_table(["DUT Description", "LoC", "# prot"], table1_rows)
-    write_to_file(working_dir / "table1_loc.txt", render_table(t1))
+    table1 = create_loc_table(["DUT Description", "LoC", "# prot"], table1_rows)
+    write_to_file(working_dir / "table1_loc.txt", render_table(table1))
 
-    t3 = create_loc_table(["Bug ID from Ma et al.", "LoC", "No. of prot"], table3_rows)
-    write_to_file(working_dir / "table3_loc.txt", render_table(t3))
+    table3 = create_loc_table(["Bug ID from Ma et al.", "LoC", "No. of prot"], table3_rows)
+    write_to_file(working_dir / "table3_loc.txt", render_table(table3))
 
     print(f"Wrote to tables in {working_dir}")
 
