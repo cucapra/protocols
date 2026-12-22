@@ -124,6 +124,32 @@ If everything works, this command should print `Exit code: 0` at the very end.
 $ just test; echo "Exit code: $?"
 ```
 
+## Artifact Instructions
+
+**TODO**: include time measurements for all the steps below
+
+### Measure Lines of Code (LoC) for Paso protocols for various hardware designs (Reproduce Table 1)
+**TODO**
+
+### Measure Reconstructor Wall-Clock Time on Wishbone Benchmarks (Reproduce Table 2)
+**TODO**
+
+### Create Reconstructor Wall-Clock Time vs Waveform Clock Cycles Line Plot (Reproduce Figure 7)
+**TODO**
+
+### Measure LoC for Paso protocols for AXI-Stream Implementations from Ma et al.'s artifact (Reproduce Table 3)
+**TODO**
+
+### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Qualitative)
+**TODO**
+
+### Inspect Reconstructor Output for Wishbone Bug (Qualitative)
+**TODO**
+
+## (Optional) Using the Paso toolchain
+**TODO**
+
+
 ## Example usage 
 
 **TODO**: clean up this section 
@@ -144,9 +170,8 @@ $ cargo interp --verilog tests/adders/adder_d1/add_d1.v \
 ```
 
 
-## Optional instructions
 
-### Syntax Highlighting (Optional)
+## (Optional) Syntax Highlighting 
 In this repository, we also include extensions (TextMate Bundles) for the VS Code and RustRover editors that provide syntax highlighting 
 for the `.prot` and `.tx` files used in the Paso language (the `.tx` file format is used to supply a list of transactions to be executed for the interpreter).
 
