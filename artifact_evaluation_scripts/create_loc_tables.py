@@ -27,7 +27,7 @@ PROT_DEFINITION = re.compile(r"^\s*prot\s+\w+")
 @dataclass
 class TableRow:
     # The name of the DUT
-    name: str
+    dut_name: str
 
     # Filepaths to relevant `.prot` files
     protocol_files: list[str]
@@ -70,37 +70,24 @@ table3_rows = [
 ]
 
 
-# Config for the script
-@dataclass
-class Config:
-    # Output directory for the txt files containing the tables
-    working_dir: Path
-
-    # Where the local installation of `cloc` is located
-    cloc: str
-
-
-def parse_args() -> Config:
-    """Parses CLI args, returning a `Config` object"""
+def parse_args() -> Path:
+    """Parses CLI args, returning the filepath for the output directory in which to store the txt files containing the tables."""
     parser = argparse.ArgumentParser(
         description="Reproduces the tables containing lines of core measurements (Tables 1 and 3) in the Paso paper"
     )
     parser.add_argument("--working-dir", help="Output directory", required=True)
     args = parser.parse_args()
 
-    cloc = shutil.which("cloc")
-    if cloc is None:
-        sys.exit(
-            "Failed to find cloc (needed to count LoC). Please install cloc first."
-        )
-    config = Config(Path(args.working_dir), cloc)
+    working_dir = Path(args.working_dir)
 
-    for row in table1_rows + table3_rows:
-        for protocol in row.protocol_files:
-            protocol_file = REPO_ROOT / protocol
+    # Ensure that all the filepaths specified in `` actually exist
+    for table_row in table1_rows + table3_rows:
+        for protocol_filepath in table_row.protocol_files:
+            protocol_file = REPO_ROOT / protocol_filepath
             if not protocol_file.is_file():
-                sys.exit(f"Failed to find {row.name} at {protocol_file}")
-    return config
+                sys.exit(f"Failed to find {table_row.dut_name} at {protocol_file}")
+
+    return working_dir
 
 
 def remove_struct_definitions(file_contents: str) -> str:
@@ -125,15 +112,22 @@ def count_prots(file_contents: str) -> int:
     )
 
 
-def count_loc(config: Config, protocols: list[str]) -> int:
+def count_loc(protocols: list[str]) -> int:
     """Uses `cloc` to count the LoC for a protocol definition"""
+
+    cloc = shutil.which("cloc")
+    if cloc is None:
+        sys.exit(
+            "Failed to find cloc (needed to count LoC). Please install cloc first."
+        )
+
     with tempfile.TemporaryDirectory() as tmp:
         for idx, protocol in enumerate(protocols):
             source = (REPO_ROOT / protocol).read_text()
             (Path(tmp) / f"{idx}.prot").write_text(remove_struct_definitions(source))
         result = subprocess.run(
             [
-                config.cloc,
+                cloc,
                 "--force-lang=Rust,prot",
                 "--skip-uniqueness",
                 "--json",
@@ -147,18 +141,16 @@ def count_loc(config: Config, protocols: list[str]) -> int:
     return json.loads(result.stdout)["SUM"]["code"]
 
 
-def create_loc_table(
-    conf: Config, header_row: list[str], rows: list[TableRow]
-) -> list[list[str]]:
+def create_loc_table(header_row: list[str], rows: list[TableRow]) -> list[list[str]]:
     """Creates a table containing LoC measurements & the no. of protocol definitions"""
     output = [header_row]
     for row in rows:
-        loc = count_loc(conf, row.protocol_files)
+        loc = count_loc(row.protocol_files)
         num_protocol_definitions = sum(
             count_prots((REPO_ROOT / protocol).read_text())
             for protocol in row.protocol_files
         )
-        output.append([row.name, str(loc), str(num_protocol_definitions)])
+        output.append([row.dut_name, str(loc), str(num_protocol_definitions)])
     return output
 
 
@@ -204,20 +196,18 @@ def write_to_file(filename: Path, content: str):
 
 
 def main():
-    config = parse_args()
+    working_dir = parse_args()
 
-    if not config.working_dir.exists():
-        config.working_dir.mkdir(parents=True)
+    if not working_dir.exists():
+        working_dir.mkdir(parents=True)
 
-    t1 = create_loc_table(config, ["DUT Description", "LoC", "# prot"], table1_rows)
-    write_to_file(config.working_dir / "table1_loc.txt", render_table(t1))
+    t1 = create_loc_table(["DUT Description", "LoC", "# prot"], table1_rows)
+    write_to_file(working_dir / "table1_loc.txt", render_table(t1))
 
-    t3 = create_loc_table(
-        config, ["Bug ID from Ma et al.", "LoC", "No. of prot"], table3_rows
-    )
-    write_to_file(config.working_dir / "table3_loc.txt", render_table(t3))
+    t3 = create_loc_table(["Bug ID from Ma et al.", "LoC", "No. of prot"], table3_rows)
+    write_to_file(working_dir / "table3_loc.txt", render_table(t3))
 
-    print(f"Wrote to tables in {config.working_dir}")
+    print(f"Wrote to tables in {working_dir}")
 
 
 if __name__ == "__main__":

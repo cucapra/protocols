@@ -21,7 +21,7 @@ DATA_DIR = "artifact_evaluation_scripts/timing_data"
 IMG_DIR = "artifact_evaluation_scripts/plots"
 STEM = "bi_timing"
 
-# Font used in apper template
+# Font used in paper template
 FONT = "Linux Libertine"
 
 BLUE = "#2E86C1"
