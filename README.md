@@ -1,4 +1,8 @@
 # Protocols
+
+> [!NOTE]
+> If you're **evaluating the artifact** of the paper "Paso: Specifying RTL Communication as Programs", please check out the `asplos2027-artifact` branch: https://github.com/cucapra/protocols/tree/asplos27-artifact
+
 **Protocols** is a DSL for specifying & testing hardware communication protocols at the cycle-level register-transfer level (RTL).
 A protocol is described using an `prot` definition containing a sequence of statements:
 - `symbol := RHS` assigns the value of the `RHS` expression to the DUT input port `symbol`. The right-hand side expression may be an arbitrary value, represented by `X` ("don't care").
