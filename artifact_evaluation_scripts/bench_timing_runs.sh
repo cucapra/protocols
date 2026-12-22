@@ -4,7 +4,8 @@
 # the reconstructor's wall-clock time against the no. of waveform clock cycles processed,
 # for various long Wishbone waveforms. Measurements are averaged over 10 runs.
 
-set -uo pipefail   # Set exit code to non-zero if any command fails
+# Set exit code to non-zero if any command fails
+set -uo pipefail   
 
 RECONSTRUCTOR=./target/release/reconstruct
 NUM_TRIALS=10
@@ -60,7 +61,8 @@ for c in "${!wishbone_dut_names[@]}"; do
     echo "$dut_name warmup run failed with exit code $status"
   fi
 
-  # Run 10 trials
+  # Run reconstructor 10 times for each of the Wishbone benchmarks,
+  # saving the measurements in a separate CSV for each trial
   for i in $(seq -w 1 "$NUM_TRIALS"); do
     output_file="$OUTDIR/${dut_name}_run${i}.csv"
     echo "[$(date '+%H:%M:%S')] $dut_name run $i -> $output_file"
