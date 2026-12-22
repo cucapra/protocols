@@ -142,8 +142,6 @@ $ uv run artifact_evaluation_scripts/create_loc_tables.py --working-dir=tables
 This script reproduces tables 1 & 3 from the paper, storing them as `.txt` files in the `tables` directory. Concretely, this script measures the lines of code for Paso protocols using `cloc` and 
 counts the no. of protocols for each of the example hardware designs. 
 
-
-
 Then, compare the tables with Tables 1 & 3 from the paper by running the following commands. 
 The values in the `LoC` and `no. of protocols` columns for these two tables should match 
 the corresopnding versions in the paper:
@@ -154,13 +152,61 @@ $ cat tables/table3_loc.txt
 ```
 
 ### Measure Reconstructor Wall-Clock Time on Wishbone Benchmarks (Reproduce Table 2)
-**TODO**
+
+(This takes an estimated 2-3 hours)
+
+First, run the following script, which measures the reconstructor's wall-clock time on the 
+Wishbone benchmarks in Table 2 using Hyperfine . For each benchmark, it performs a warmup run, 
+then performs 10 runs, measuring the mean/min/max run-time across these 10 runs. 
+
+```sh
+$ ./artifact_evaluation_scripts/bench_bi.sh
+```
+
+Then, inspect the wall-clock time measurements recorded:
+
+```sh
+$ cat artifact_evaluation_scripts/bi_bench_output/timings.md
+```
+
+The **Mean** column in this printed table corresponds to the "Mean Runtime" column in Table 2 of the paper.
+**Note**: We expect there to be variation in wall-clock time measurements across different machines, so 
+these measurements will not match exactly. 
+
+**TODO**: finish instructions for reproducing table 2
+
 
 ### Create Reconstructor Wall-Clock Time vs Waveform Clock Cycles Line Plot (Reproduce Figure 7)
-**TODO**
 
-### Measure LoC for Paso protocols for AXI-Stream Implementations from Ma et al.'s artifact (Reproduce Table 3)
-**TODO**
+(This takes an estimated 2-3 hours, as we need to run the reconstructor 10 times on each Wishbone benchmark and average wall-clock time measurements.)
+
+Run the following script from the root of the repository. This script runs the reconstructor 
+
+```sh
+# Obtain 
+$ ./artifact_evaluation_scripts/bench_timing_runs.sh 
+```
+
+Then, run the following Python scripts (also from the repository root) to 
+recreate the line plots in Figure 7. The first script computes mean/min/max
+wall-clock time measurements across the 10 runs for each benchmark, while 
+the second script creates the actual line plot. 
+
+```sh
+$ uv run artifact_evaluation_scripts/summarize_runs.py
+$ uv run artifact_evaluation_scripts/plot_timing.py
+```
+
+**Interpreting the line plot**:
+We expect specific wall-clock time measurements to vary on different machines. However, we expect the following trends to be visible from the line plot. 
+
+Firstly, as we increase the number of protocol definitions in the input Paso files provided to the reconstuctor, it takes more time for the reconstructor to process the same portion of the waveform. Visually, this means that:
+- For **Wishbone Stream** (top line plot), each of the blue lines (representing the runs with all 17 Wishbone protocols supplied to the reocnstructor) should have steeper gradients than each of the corresponding green lines (representing the runs where only the 3 or 4 protocols that actually appear in the waveform are supplied)
+  + Note that the "Write Data" and "Write Control" waveforms are shorter (91,000 clock cycles) than the "Reader Control" and "Reader Data" waveforms (31 million clock cycles), so the "Write Data/Control" lines finish sooner than the "Reader Data/Control" ones.
+- For **OpenCores Ethernet** (bottom line plot), the line labelled "All 17 Wishbone Protocols" should have a steeper gradient than the line labelled "5 protocols".
+
+Secondly, we should see that the reconstructor runtime scales proportionally (roughly linearly) with the number of clock cycles in the waveform. 
+
 
 ### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Qualitative)
 **TODO**
