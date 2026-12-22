@@ -1,7 +1,7 @@
 # Protocols
 
 > [!NOTE]
-> If you're **evaluating the artifact** of the paper "Paso: Specifying RTL Communication as Programs", please check out the `asplos2027-artifact` branch: https://github.com/cucapra/protocols/tree/asplos27-artifact
+> If you're **evaluating the artifact** of the paper "Paso: Specifying RTL Communication as Programs", please check out the `asplos27-artifact` branch: https://github.com/cucapra/protocols/tree/asplos27-artifact
 
 **Protocols** is a DSL for specifying & testing hardware communication protocols at the cycle-level register-transfer level (RTL).
 A protocol is described using an `prot` definition containing a sequence of statements:
