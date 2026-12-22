@@ -111,7 +111,7 @@ else
 fi
 
 # Install Hyperfine 
-if ! command -v runt &>/dev/null; then 
+if ! command -v hyperfine &>/dev/null; then 
     echo "Installing Hyperfine..."
     if [[ "$OS" == "Darwin" ]]; then
         brew install hyperfine
