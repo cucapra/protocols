@@ -4,6 +4,10 @@
 # the reconstructor's wall-clock time against the no. of waveform clock cycles processed,
 # for various long Wishbone waveforms. Measurements are averaged over 10 runs.
 
+# Note: this script is different from `bench_bi.sh` in that it runs the reconstructor with 
+# the `--print-time-every-n-cycles` CLI flag, which causes it to print the elapsed wall-clock time
+# to stdout after it has processed every N cycles in the waveform. 
+
 # Set exit code to non-zero if any command fails
 set -uo pipefail   
 
