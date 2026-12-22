@@ -221,10 +221,6 @@ Firstly, as we increase the number of protocol definitions in the input Paso fil
 
 Secondly, we should see that the reconstructor runtime scales proportionally (roughly linearly) with the number of clock cycles in the waveform. 
 
-
-### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Qualitative)
-**TODO**
-
 ### Inspect Reconstructor Output for Wishbone Bug (Reproduce Figure 8)
 
 Run the following command from the root of the repository:
@@ -245,7 +241,85 @@ error: [read_burst_increment_wrap_8@41] executing step 9 of the transaction: 040
     │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [read_burst_increment_wrap_8@41] executing step 9 of the transaction: 04000008 != 04000000
 ```
 
-Compare this error message with what is depicted in Figure 8 in the paper: the Figure in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), but the reconstructor fails at the same line in the protocol definition with the same signal values.  
+Compare this error message with Figure 8 in the paper: they should look relatively similar. Crucially, in both error messages, the reconstructor fails at the same line in the protocol definition with the same signal values (04000000 vs 04000008).
+
+The key difference is that Figure 8 in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), whereas the artifact error message reports it using a more compact notation (`04000008 != 04000000`). Additionally, Figure 8 in the paper represents the timestamp in the waveform at which the reconstructor failed ("500ns"), whereas the artifact's error message represents the clock cycle within the transaction during which the error occured ("step 9"). 
+
+
+### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Reproduce Figure 9)
+
+Figure 9 depicts the reconstructor output on the waveforms produced by buggy and fixed 
+versions of the same exmaple AXI-Stream implementation, taken from Ma et al.'s ASPLOS 2022 artifact (called `axi-stream-s2` in their artifact`). Here, we provide the instructions to reproduce Figure 9.
+
+
+**Inspecting the Verilog files**:
+
+For context, we include the Verilog files corresponding to the buggy/fixed implementations at [`s2_buggy.v`](./tests/fpga-debugging/axi-stream-s2/s2_buggy.v) and [`s2_fixed.v`](./tests/fpga-debugging/axi-stream-s2/s2_fixed.v) in this repository (these Verilog files are taken from Ma et al.'s artifact). To see the diff between these two Verilog files,
+run the following command from the root of this repository:
+
+```sh
+$ diff tests/fpga-debugging/axi-stream-s2/s2_buggy.v tests/fpga-debugging/axi-stream-s2/s2_fixed.v
+```
+
+You should see the following output:
+
+```diff
+180c180,181
+<               axis_tlast_delay <= axis_tlast;
+---
+>               if (!axis_tvalid_delay || M_AXIS_TREADY)
+>                       axis_tlast_delay <= axis_tlast;
+```
+
+**Inspecting the reconstructor output on the buggy/fixed waveforms**:
+
+First, run the reconstructor on the buggy waveform (from the repository root):
+
+```bash
+$ ./target/release/reconstruct -p tests/fpga-debugging/axi-stream-s2/s2.prot --wave tests/fpga-debugging/axi-stream-s2/s2_buggy.fst \
+  --instances TOP.testbench.UUT:AXISManager --sample-posedge TOP.testbench.UUT.M_AXIS_ACLK --show-waveform-time --time-unit ns
+```
+
+In the reconstructor output (in stdout), you should see the following error message:
+
+```
+error: [recv@411?] executing step 1 of the transaction: 1 != 0
+   ┌─ tests/fpga-debugging/axi-stream-s2/s2.prot:50:7
+   │
+50 │       assert_eq(DUT.M_AXIS_TLAST, is_last);
+   │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [recv@411?] executing step 1 of the transaction: 1 != 0
+```
+
+Compare this error message with Figure 9a in the paper: they should look relatively similar. Crucially, in both error messages, the reconstructor fails at the same line in the protocol definition with the same signal values (1 vs 0).
+
+The key difference is that Figure 9a in the paper omits line numbers, uses simplified variable names, and represents the error using English ("expected DUT.tlast = 0 but got DUT.tlast = 1"), 
+whereas the artifact error message uses a more compact notation ("1 != 0"). Additionally, Figure 9a in the paper represents the timestamp in the waveform at which the reconstructor failed ("1037.5 ns"), whereas the artifact's error message represents the clock cycle within the transaction during which the error occured ("step 1").  
+
+
+Then, run the reconstructor on the fixed waveform (also from the repository root):
+
+```sh
+$ ./target/release/reconstruct -p tests/fpga-debugging/axi-stream-s2/s2.prot --wave tests/fpga-debugging/axi-stream-s2/s2_fixed.fst \
+  --instances TOP.testbench.UUT:AXISManager --sample-posedge TOP.testbench.UUT.M_AXIS_ACLK --show-waveform-time --time-unit ns
+```
+
+In the reconstructor output (in stdout), you should see a transaction trace being successfully inferred, matching Figure 9b in the paper:
+
+```
+// trace 0
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+    recv(1, 15, 0, 0);  // [time: 12.5ns -> 887.5ns]
+    recv(2, 15, 0, 0);  // [time: 887.5ns -> 912.5ns]
+    recv(3, 15, 0, 0);  // [time: 912.5ns -> 937.5ns]
+    recv(4, 15, 0, 0);  // [time: 937.5ns -> 962.5ns]
+    recv(5, 15, 0, 0);  // [time: 962.5ns -> 987.5ns]
+    recv(6, 15, 0, 0);  // [time: 987.5ns -> 1012.5ns]
+}
+```
+
+Thus, we see that the reconstructor reports a protocol violation error on the buggy waveform (corresponding to Figure 9a),
+and succesfully infers a transaction trace from the fixed waveform (corresponding to Figure 9b). 
 
 
 ## (Optional) Using the Paso toolchain
