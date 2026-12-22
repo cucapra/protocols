@@ -2,19 +2,27 @@
 
 This repository contains the artifact for ASPLOS '27 paper #921 (September cycle). 
 The artifact includes:
-- The Rust implemenetation of the Paso language and toolchain, including the interpreter and reconstructor tools described in the paper. 
+- The Rust implementation of the Paso language and toolchain, including the interpreter and reconstructor tools described in the paper. 
 - Waveform (signal trace) files obtained from the artifact for "Debugging in the Brave New World of Reconfigurable Hardware" (Ma et al. ASPLOS '22)
 - Waveform files obtained from open-source Wishbone implementations on GitHub 
 - Benchmarking scripts in Bash and Python
-
 
 **TODO**: add Kick The Tires instructions
 
 ## Installation + Build Instructions
 
 **Installation script:**
-Run `./install.sh` to install all dependencies required for macOS / Linux.
-If you want, you can also manually install dependencies, as described below.
+Run `./install.sh` to install all dependencies required for macOS / Linux. This script also creates a Python virtual environment using `uv`. 
+
+We have tested this artifact with the following versions of the dependencies:
+- Rust (Cargo 1.99.1)
+- Python (3.12)
+- uv (0.11.21)
+- Yosys (0.66)
+- Just (1.55.1)
+- Runt (0.4.1)
+
+If you want, you can also manually install the dependencies, as described in the "manually installing dependencies" section below.
 
 **Obtaining `.fst` waveform files**:
 To obtain the `.fst` waveform files in this repo, first install Git LFS, then `pull` using `git lfs`:
@@ -23,20 +31,6 @@ $ brew install git-lfs
 $ git lfs install
 $ git lfs pull  # Downloads the actual FST trace files
 ```
-
-**Manually installing dependencies**:
-Note: the instructions below assume a macOS environment.
-- Ensure you have Homebrew and `uv` installed
-  - If not, follow these instructions to install [Homebrew](https://brew.sh) and [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- (Optional) Run `brew install hyperfine` to install [Hyperfine](https://github.com/sharkdp/hyperfine), a command-line benchmarking tool 
-- Run `brew install just` to install [Just](https://github.com/casey/just), a command runner
-- Run `cargo install --git https://github.com/Nikil-Shyamsunder/runt.git` to install our fork of [Runt](https://github.com/rachitnigam/runt), a command-line tool we use for snapshot tests. Runt compares the output of our tools to expected outputs stored in dedicated files. 
-- Run `uv sync` to install the Python dependencies specified in `pyproject.toml` 
-- Some of the benchmarks correspond to real-world bugs taken from the [artifact for *Debugging in the Brave New World of Reconfigurable Hardware* (Ma et al. ASPLOS '22)](https://github.com/efeslab/asplos22-hardware-debugging-artifact) -- these can be found in the `tests/fpga-debugging` sub-directory 
-  (more details in the `README` of the sub-directories corresponding to each bug)
-
-**Interpreter-specific dependencies**:
-- Run `brew install yosys` to install [Yosys](https://yosyshq.readthedocs.io/projects/yosys/en/latest/)
 
 **Building the source code**:
 - Run `cargo build` to build the Rust code
@@ -139,7 +133,24 @@ $ cargo interp --verilog tests/adders/adder_d1/add_d1.v \
         --verbose
 ```
 
-## Syntax Highlighting (Optional)
+
+## Optional instructions
+
+### Manually installing dependencies
+Note: the instructions below assume a macOS environment.
+- Ensure you have Homebrew and `uv` installed
+  - If not, follow these instructions to install [Homebrew](https://brew.sh) and [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- (Optional) Run `brew install hyperfine` to install [Hyperfine](https://github.com/sharkdp/hyperfine), a command-line benchmarking tool 
+- Run `brew install just` to install [Just](https://github.com/casey/just), a command runner
+- Run `cargo install --git https://github.com/Nikil-Shyamsunder/runt.git` to install our fork of [Runt](https://github.com/rachitnigam/runt), a command-line tool we use for snapshot tests. Runt compares the output of our tools to expected outputs stored in dedicated files. 
+- Run `uv sync` to install the Python dependencies specified in `pyproject.toml` 
+- Some of the benchmarks correspond to real-world bugs taken from the [artifact for *Debugging in the Brave New World of Reconfigurable Hardware* (Ma et al. ASPLOS '22)](https://github.com/efeslab/asplos22-hardware-debugging-artifact) -- these can be found in the `tests/fpga-debugging` sub-directory 
+  (more details in the `README` of the sub-directories corresponding to each bug)
+
+**Interpreter-specific dependencies**:
+- Run `brew install yosys` to install [Yosys](https://yosyshq.readthedocs.io/projects/yosys/en/latest/)
+
+### Syntax Highlighting (Optional)
 This repository contains a TextMate Bundle, which provides syntax highlighting for `.prot` and `.tx` files 
 (the `.tx` file format is used to supply a list of transactions to be executed for the interpreter).
 
