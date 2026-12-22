@@ -19,7 +19,7 @@ TIMING_RUNS_DIR = "artifact_evaluation_scripts/timing_runs"
 # Different configurations of the long Wishbone waveforms
 def wb_series(tb):
     return {
-        f"{port}_{version}": f"{TIMING_RUNS_DIR}/wb_{tb}_{dut}_{version}_run*_100.csv"
+        f"{port}_{version}": f"{TIMING_RUNS_DIR}/wb_{tb}_{dut}_{version}_run*.csv"
         for port, dut in (("data", "WishboneData"), ("control", "WishboneControl"))
         for version in ("full", "reduced")
     }

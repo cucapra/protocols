@@ -6,21 +6,21 @@
 
 set -uo pipefail   # Set exit code to non-zero if any command fails
 
-RECONSTRUCT=./target/release/reconstruct
+RECONSTRUCTOR=./target/release/reconstruct
 NUM_TRIALS=10
 OUTDIR="${1:-artifact_evaluation_scripts/timing_runs}"
 AE_SCRIPTS=artifact_evaluation_scripts
 WB=examples/wishbone
 
 ETHMAC_INSTANCES=tb_ethernet.wb_master.wbm_low_level:Tb_ethernetWb_masterWbm_low_level
-ETHMAC_WAVE="$WB/ethmac.fst"
-READER_WAVE="$WB/wb_stream_reader_tb.fst"
-WRITER_WAVE="$WB/wb_stream_writer_tb.fst"
+ETHMAC_FST="$WB/ethmac.fst"
+READER_FST="$WB/wb_stream_reader_tb.fst"
+WRITER_FST="$WB/wb_stream_writer_tb.fst"
 
-ETHMAC_ARGS="-p $WB/ethmac.prot --instances $ETHMAC_INSTANCES --wave $ETHMAC_WAVE --print-time-every-n-cycles 10000"
+ETHMAC_ARGS="-p $WB/ethmac.prot --instances $ETHMAC_INSTANCES --wave $ETHMAC_FST --print-time-every-n-cycles 10000"
 WB_STREAM_ARGS="-p $WB/wb_stream.prot --print-time-every-n-cycles 100"
 
-names=(
+wishbone_dut_names=(
   "ethmac_full"
   "ethmac_reduced"
   "wb_reader_WishboneData_full"
@@ -33,53 +33,41 @@ names=(
   "wb_writer_WishboneControl_reduced"
 )
 
-suffixes=(
-  ""
-  ""
-  "_100"
-  "_100"
-  "_100"
-  "_100"
-  "_100"
-  "_100"
-  "_100"
-  "_100"
-)
-
 commands=(
   "-p $WB/wishbone.prot $ETHMAC_ARGS"
   "-p $AE_SCRIPTS/ethmac_wishbone_reduced.prot $ETHMAC_ARGS"
-  "-p $WB/wishbone.prot $WB_STREAM_ARGS --wave $READER_WAVE --instances wb_stream_reader_tb.dut:WishboneData"
-  "-p $WB/wishbone.prot $WB_STREAM_ARGS --wave $READER_WAVE --instances wb_stream_reader_tb.dut:WishboneControl --force-x-to-zero"
-  "-p $WB/wishbone.prot $WB_STREAM_ARGS --wave $WRITER_WAVE --instances wb_stream_writer_tb.dut:WishboneData"
-  "-p $WB/wishbone.prot $WB_STREAM_ARGS --wave $WRITER_WAVE --instances wb_stream_writer_tb.dut:WishboneControl --force-x-to-zero"
-  "-p $AE_SCRIPTS/wb_reader_data_reduced.prot $WB_STREAM_ARGS --wave $READER_WAVE --instances wb_stream_reader_tb.dut:WishboneData"
-  "-p $AE_SCRIPTS/wb_control_reduced.prot $WB_STREAM_ARGS --wave $READER_WAVE --instances wb_stream_reader_tb.dut:WishboneControl --force-x-to-zero"
-  "-p $AE_SCRIPTS/wb_writer_data_reduced.prot $WB_STREAM_ARGS --wave $WRITER_WAVE --instances wb_stream_writer_tb.dut:WishboneData"
-  "-p $AE_SCRIPTS/wb_control_reduced.prot $WB_STREAM_ARGS --wave $WRITER_WAVE --instances wb_stream_writer_tb.dut:WishboneControl --force-x-to-zero"
+  "-p $WB/wishbone.prot $WB_STREAM_ARGS --wave $READER_FST --instances wb_stream_reader_tb.dut:WishboneData"
+  "-p $WB/wishbone.prot $WB_STREAM_ARGS --wave $READER_FST --instances wb_stream_reader_tb.dut:WishboneControl --force-x-to-zero"
+  "-p $WB/wishbone.prot $WB_STREAM_ARGS --wave $WRITER_FST --instances wb_stream_writer_tb.dut:WishboneData"
+  "-p $WB/wishbone.prot $WB_STREAM_ARGS --wave $WRITER_FST --instances wb_stream_writer_tb.dut:WishboneControl --force-x-to-zero"
+  "-p $AE_SCRIPTS/wb_reader_data_reduced.prot $WB_STREAM_ARGS --wave $READER_FST --instances wb_stream_reader_tb.dut:WishboneData"
+  "-p $AE_SCRIPTS/wb_control_reduced.prot $WB_STREAM_ARGS --wave $READER_FST --instances wb_stream_reader_tb.dut:WishboneControl --force-x-to-zero"
+  "-p $AE_SCRIPTS/wb_writer_data_reduced.prot $WB_STREAM_ARGS --wave $WRITER_FST --instances wb_stream_writer_tb.dut:WishboneData"
+  "-p $AE_SCRIPTS/wb_control_reduced.prot $WB_STREAM_ARGS --wave $WRITER_FST --instances wb_stream_writer_tb.dut:WishboneControl --force-x-to-zero"
 )
 
 mkdir -p "$OUTDIR"
 
-for c in "${!names[@]}"; do
-  name="${names[$c]}"
-  suffix="${suffixes[$c]}"
+for c in "${!wishbone_dut_names[@]}"; do
+  dut_name="${wishbone_dut_names[$c]}"
   read -r -a args <<< "${commands[$c]}"
 
-  echo "[$(date '+%H:%M:%S')] $name warmup"
-  "$RECONSTRUCT" "${args[@]}" >/dev/null 2>&1
+  # Run reconstructor once for warmup
+  echo "[$(date '+%H:%M:%S')] $dut_name warmup"
+  "$RECONSTRUCTOR" "${args[@]}" >/dev/null 2>&1
   status=$?
   if [ $status -ne 0 ]; then
-    echo "$name warmup failed with exit code $status"
+    echo "$dut_name warmup run failed with exit code $status"
   fi
 
+  # Run 10 trials
   for i in $(seq -w 1 "$NUM_TRIALS"); do
-    out="$OUTDIR/${name}_run${i}${suffix}.csv"
-    echo "[$(date '+%H:%M:%S')] $name run $i -> $out"
-    "$RECONSTRUCT" "${args[@]}" >/dev/null 2>"$out"
+    output_file="$OUTDIR/${dut_name}_run${i}.csv"
+    echo "[$(date '+%H:%M:%S')] $dut_name run $i -> $output_file"
+    "$RECONSTRUCTOR" "${args[@]}" >/dev/null 2>"$output_file"
     status=$?
     if [ $status -ne 0 ]; then
-      echo "$name run $i failed with exit code $status"
+      echo "$dut_name run $i failed with exit code $status"
     fi
   done
 done
