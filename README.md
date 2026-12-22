@@ -122,7 +122,7 @@ $ cargo build --release
 Then, from the root of this repository, run the following command (this takes around 3 minutes). 
 This runs all unit tests and snapshot tests in our codebase, checking that your local copy of the artifact is working properly. 
 
-If everything works, this command should print `Exit code: 0` at the very end. 
+If everything works, the output from the testing harness should indicate all tests pass, and this command should print `Exit code: 0` at the very end. 
 
 ```sh
 $ just test; echo "Exit code: $?"
@@ -154,32 +154,45 @@ $ cat tables/table3_loc.txt
 
 ### Measure Reconstructor Wall-Clock Time on Wishbone Benchmarks (Reproduce Table 2)
 
-(This takes an estimated 2-3 hours)
+(This takes an estimated 2-3 hours, as we need to run the reconstructor 10 times on each Wishbone benchmark and average wall-clock time measurements.)  
 
-First, run the following script, which measures the reconstructor's wall-clock time on the 
-Wishbone benchmarks in Table 2 using Hyperfine . For each benchmark, it performs a warmup run, 
+Run the following script from the root of the repository, which reproduces table 2 end-to-end:
+
+```sh 
+$ uv run artifact_evaluation_scripts/create_table2.py --working-dir=tables
+```
+
+This script first measures the reconstructor's wall-clock time on the 
+Wishbone benchmarks in Table 2 using Hyperfine (it does this by invoking `artifact_evaluation_scripts/bench_bi.sh`). 
+For each benchmark, the script performs a warmup run, 
 then performs 10 runs, measuring the mean/min/max run-time across these 10 runs. 
+The transaction traces reported by the reconstructor on these Wishbone waveforms are recorded and then 
+analyzed in order to produce the remaining columns in Table 2. 
+
+Concretely, for each metric in Table 2, the script collects the following data:
+- "Mean Runtime": The mean reconstructor wall-clock time, averaged across 10 runs
+- "Total Cycles": The total no. of clock cycles in the waveform
+- "WB Transactions": The no. of transactions in the inferred transaction trace that are `read`s and `write`s (i.e., not `idle` and not `reset`)
+- "Idle Cycles": The percentage of all clock cycles in the waveform that correspond to `idle` transactions
+- "Mean Tx. Length": The mean no. of clock cycles per `read`/`write` transaction
+
+
+Then, after the aforementioned script has completed, view the reproduced table, and compare it with Table 2 in the paper:
 
 ```sh
-$ ./artifact_evaluation_scripts/bench_bi.sh
+$ cat tables/table2.txt
 ```
 
-Then, inspect the wall-clock time measurements recorded:
-
-```sh
-$ cat artifact_evaluation_scripts/bi_bench_output/timings.md
-```
-
-The **Mean** column in this printed table corresponds to the "Mean Runtime" column in Table 2 of the paper.
 **Note**: We expect there to be variation in wall-clock time measurements across different machines, so 
-these measurements will not match exactly. 
-
-**TODO**: finish instructions for reproducing table 2
-
+the values for "Mean Runtime" will not match what is presented in the paper. However, all other measurements 
+should match exactly what is in Table 2 in the paper.
 
 ### Create Reconstructor Wall-Clock Time vs Waveform Clock Cycles Line Plot (Reproduce Figure 7)
 
-(This takes an estimated 2-3 hours, as we need to run the reconstructor 10 times on each Wishbone benchmark and average wall-clock time measurements.)
+(This takes an estimated 2-3 hours, also because we need to run reconstructor 10 times on each Wishbone benchmark when measuring wall-clock time. Although we also measured the wall-clock time of the reconstructor when reproducing Table 2, 
+to reproduce Figure 7 specifically, we need to run the reconstructor with the `--print-time-every-n-cycles` CLI flag, 
+which causes it to print the elapsed wall-clock time to stdout after it has processed every N cycles in the waveform. 
+To obtain the most accurate wall-clock time measurements, we measure the execution time separately when reproducing Figure 7.)
 
 Run the following script from the root of the repository. This script runs the reconstructor 
 
