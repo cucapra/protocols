@@ -87,7 +87,7 @@ if ! command -v just &>/dev/null; then
         cargo install just
     fi
 else
-    echo "just already installed: $(just --version)"
+    echo "Just already installed: $(just --version)"
 fi
 
 # Install Yosys (for interpreter)
@@ -99,7 +99,7 @@ if ! command -v yosys &>/dev/null; then
         sudo apt-get install -y yosys
     fi
 else
-    echo "yosys already installed: $(yosys --version 2>&1 | head -1)"
+    echo "Yosys already installed: $(yosys --version 2>&1 | head -1)"
 fi
 
 # Install custom fork of Runt (a snapshot testing tool)
@@ -107,8 +107,20 @@ if ! command -v runt &>/dev/null; then
     echo "Installing our fork of runt..."
     cargo install --git https://github.com/Nikil-Shyamsunder/runt.git
 else
-    echo "runt already installed: $(runt --version 2>&1 | head -1)"
+    echo "Runt already installed: $(runt --version 2>&1 | head -1)"
 fi
+
+# Install Hyperfine 
+if ! command -v runt &>/dev/null; then 
+    echo "Installing Hyperfine..."
+    if [[ "$OS" == "Darwin" ]]; then
+        brew install hyperfine
+    else
+        sudo apt-get install -y hyperfine
+    fi 
+else
+    echo "Hyperfine already installed: $(hyperfine --version 2>&1 | head -1)"
+fi 
 
 echo "Syncing Python dependencies..."
 uv sync
