@@ -6,8 +6,8 @@
 
 set -uo pipefail   # Set exit code to non-zero if any command fails
 
-RECONSTRUCT="${RECONSTRUCT:-./target/release/reconstruct}"
-RUNS="${RUNS:-10}"
+RECONSTRUCT=./target/release/reconstruct
+NUM_TRIALS=10
 OUTDIR="${1:-artifact_evaluation_scripts/timing_runs}"
 AE_SCRIPTS=artifact_evaluation_scripts
 WB=examples/wishbone
@@ -73,7 +73,7 @@ for c in "${!names[@]}"; do
     echo "$name warmup failed with exit code $status"
   fi
 
-  for i in $(seq -w 1 "$RUNS"); do
+  for i in $(seq -w 1 "$NUM_TRIALS"); do
     out="$OUTDIR/${name}_run${i}${suffix}.csv"
     echo "[$(date '+%H:%M:%S')] $name run $i -> $out"
     "$RECONSTRUCT" "${args[@]}" >/dev/null 2>"$out"
