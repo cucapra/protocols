@@ -14,7 +14,7 @@ This repository contains the artifact for the aforementioned ASPLOS 2027 paper. 
 To automatically install all required dependencies, run the `./install.sh` script from the root of this repository 
 (we have tested this script on macOS and Linux). This script also creates a Python virtual environment using `uv`. 
 
-Alternatively, you may also wish to install these dependencies manually -- we include instructions for doing so below.
+Alternatively, you may also wish to install these dependencies manually -- we include instructions for doing so in the [(Optional) Manual Installation][] section below.
 
 We have tested this artifact with the following versions of these dependencies:
 - Rust (Cargo 1.99.1)
@@ -24,7 +24,7 @@ We have tested this artifact with the following versions of these dependencies:
 - Just (1.55.1)
 - Runt (0.4.1)
 
-### (Optional) Manual installation
+### (Optional) Manual Installation
 Note: the instructions below assume a macOS environment.
 - Ensure you have Homebrew and `uv` installed
   - If not, follow these instructions to install [Homebrew](https://brew.sh) and [uv](https://docs.astral.sh/uv/getting-started/installation/)
