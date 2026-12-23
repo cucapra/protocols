@@ -19,6 +19,7 @@ names=(
 )
 
 RECONSTRUCTOR=./target/release/reconstruct
+WB=examples/wishbone
 
 # Check that `cargo build` was previously ran with the `--release` flag
 if [ ! -x "$RECONSTRUCTOR" ]; then
@@ -26,12 +27,19 @@ if [ ! -x "$RECONSTRUCTOR" ]; then
   exit 1
 fi
 
+ETHMAC_FST="$WB/ethmac.fst"
+READER_FST="$WB/wb_stream_reader_tb.fst"
+WRITER_FST="$WB/wb_stream_writer_tb.fst"
+
+ETHMAC_ARGS="-p $WB/ethmac.prot --instances tb_ethernet.wb_master.wbm_low_level:Tb_ethernetWb_masterWbm_low_level --wave $ETHMAC_FST --display-hex --show-waveform-time --include-idle"
+WB_STREAM_ARGS="-p $WB/wb_stream.prot --show-waveform-time --include-idle"
+
 commands=(
-  "$RECONSTRUCTOR -p examples/wishbone/wishbone.prot -p examples/wishbone/wb_stream.prot --wave examples/wishbone/wb_stream_reader_tb.fst --instances wb_stream_reader_tb.dut:WishboneData --show-waveform-time --include-idle"
-  "$RECONSTRUCTOR -p examples/wishbone/wishbone.prot -p examples/wishbone/wb_stream.prot --wave examples/wishbone/wb_stream_reader_tb.fst --instances wb_stream_reader_tb.dut:WishboneControl --force-x-to-zero --show-waveform-time --include-idle"
-  "$RECONSTRUCTOR -p examples/wishbone/wishbone.prot -p examples/wishbone/wb_stream.prot --wave examples/wishbone/wb_stream_writer_tb.fst --instances wb_stream_writer_tb.dut:WishboneControl --force-x-to-zero --show-waveform-time --include-idle"
-  "$RECONSTRUCTOR -p examples/wishbone/wishbone.prot -p examples/wishbone/wb_stream.prot --wave examples/wishbone/wb_stream_writer_tb.fst --instances wb_stream_writer_tb.dut:WishboneData --show-waveform-time --include-idle"
-  "$RECONSTRUCTOR -p examples/wishbone/wishbone.prot -p examples/wishbone/ethmac.prot --instances tb_ethernet.wb_master.wbm_low_level:Tb_ethernetWb_masterWbm_low_level --display-hex --show-waveform-time --wave examples/wishbone/ethmac.fst --include-idle"
+  "$RECONSTRUCTOR -p $WB/wishbone.prot $WB_STREAM_ARGS --wave $READER_FST --instances wb_stream_reader_tb.dut:WishboneData"
+  "$RECONSTRUCTOR -p $WB/wishbone.prot $WB_STREAM_ARGS --wave $READER_FST --instances wb_stream_reader_tb.dut:WishboneControl --force-x-to-zero"
+  "$RECONSTRUCTOR -p $WB/wishbone.prot $WB_STREAM_ARGS --wave $WRITER_FST --instances wb_stream_writer_tb.dut:WishboneControl --force-x-to-zero"
+  "$RECONSTRUCTOR -p $WB/wishbone.prot $WB_STREAM_ARGS --wave $WRITER_FST --instances wb_stream_writer_tb.dut:WishboneData"
+  "$RECONSTRUCTOR -p $WB/wishbone.prot $ETHMAC_ARGS"
 )
 
 echo "Capturing output in $OUTDIR ..."
