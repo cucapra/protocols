@@ -36,7 +36,7 @@ We have tested this artifact with the following versions of these dependencies:
 To automatically install all required dependencies, run the [`./install.sh`](./install.sh) Bash script from the root of this repository. 
 
 Some notes about this script:
-- This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew/apt-get is not already installed. 
+- This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew / apt-get is not already installed. 
 - This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to avoid the script automatically installing Rust globally on artifact reviewers' machines).
 - This script creates a Python virtual environment using `uv`. 
 - The script assumes your operating system has Bash pre-installed. 
@@ -205,6 +205,8 @@ $ cat tables/table2.txt
 the values for "Mean Runtime" will not match what is presented in the paper. However, all other measurements 
 should match exactly what is in Table 2 in the paper.
 
+**TODO**: explain what trends in wall-clock time we still expect to see
+
 ### Create Reconstructor Wall-Clock Time vs Waveform Clock Cycles Line Plot (Reproduce Figure 7)
 
 (This takes an estimated 2-3 hours, also because we need to run reconstructor 10 times on each Wishbone benchmark when measuring wall-clock time. Although we also measured the wall-clock time of the reconstructor when reproducing Table 2, 
@@ -345,6 +347,8 @@ and succesfully infers a transaction trace from the fixed waveform (correspondin
 
 
 ## (Optional) Example: editing Paso protocols and using the Paso interpreter and reconstructor
+
+**TODO**: mention that the purpose of this section is to demonstrate how to **reuse** the Paso artifact for new stuff (to indicate that we’re going for the “reusable” badge)
 
 In this section, we will walk through an example Paso protocol, and demonstrate how changing the source Paso program 
 leads to different output from both the interpreter and reconstructor.
