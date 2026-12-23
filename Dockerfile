@@ -10,9 +10,6 @@ RUN apt-get -y update && apt-get install -y --no-install-recommends \
     git-lfs yosys hyperfine cloc curl
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Add uv to the PATH
-ENV PATH="/root/.local/bin:$PATH"
-
 # Add tools.
 COPY --from=tools /usr/local/cargo/bin/just /bin
 COPY --from=tools /usr/local/cargo/bin/runt /bin

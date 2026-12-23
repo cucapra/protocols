@@ -5,16 +5,12 @@ set -euo pipefail
 
 OS="$(uname -s)"
 
-# Install package manager (Homebrew for macOS/Darwin, apt-get for Linux)
+# Check whether a package manager is installed (Homebrew for macOs, apt-get for Linux)
+# Error and exit immediately if no package manager is found 
 if [[ "$OS" == "Darwin" ]]; then
     if ! command -v brew &>/dev/null; then
-        echo "Installing Homebrew..."
-        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-        if [[ -f /opt/homebrew/bin/brew ]]; then
-            eval "$(/opt/homebrew/bin/brew shellenv)"
-        fi
-        # Check that Homebrew is installed
-        command -v brew
+        echo "ERROR: Homebrew not found, please install Homebrew first." >&2
+        exit 1
     else
         echo "Homebrew already installed: $(brew --version | head -1)"
     fi
@@ -42,6 +38,7 @@ else
     echo "Git LFS already installed: $(git lfs version)"
 fi
 git lfs install
+
 # Only do `git lfs pull` if we are currently inside a git checkout 
 # (Note: this assumes that the large waveform files are available locally otherwise, e.g. if the artifact is distributed as a zip file)
 if git rev-parse --is-inside-work-tree &>/dev/null; then
