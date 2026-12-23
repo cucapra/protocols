@@ -47,7 +47,7 @@ To get started, run the following command from the root of the repository (this 
 
 ```sh
 # Remove --rm if you want the container to persist on exit
-$ docker run -i -t --rm ghcr.io/ngernest2/paso-artifact
+$ docker run -i -t --rm --pull always ngernest2/paso-artifact
 ```
 
 You will now have an interactive terminal open in the container! 
