@@ -360,10 +360,12 @@ and succesfully infers a transaction trace from the fixed waveform (correspondin
 
 ## (Optional) Example: editing Paso protocols and using the Paso interpreter and reconstructor
 
-**TODO**: mention that the purpose of this section is to demonstrate how to **reuse** the Paso artifact for new stuff (to indicate that we’re going for the “reusable” badge)
+
 
 In this section, we will walk through an example Paso protocol, and demonstrate how changing the source Paso program 
-leads to different output from both the interpreter and reconstructor.
+leads to different output from both the interpreter and reconstructor. 
+
+The purpose of this section is to demonstrate how one can reuse the Paso artifact and edit Paso programs. 
 
 As our running exmaple, we will use a Paso protocol for an adder. 
 There are two versions of the adder:
