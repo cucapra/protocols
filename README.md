@@ -118,6 +118,8 @@ $ git lfs install
 $ git lfs pull  # This downloads the actual waveform files
 ```
 
+**TODO**: figure out how to get these waveform files into the Docker container since its not a Git repo (git lfs doesn't work)
+
 ## Artifact Setup
 
 First, in the root of this repository, compile the Rust code:
@@ -147,6 +149,9 @@ If everything works, the output from the testing harness should indicate all tes
 > ```sh 
 > $ cargo build --release
 > ```
+> 
+> This command should complete successfully with no compilation errors.
+
 
 
 ### Measure Lines of Code (LoC) for Paso protocols for various hardware designs (Reproduce Tables 1 and 3)
