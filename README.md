@@ -266,6 +266,23 @@ $ uv run artifact_evaluation_scripts/summarize_runs.py
 $ uv run artifact_evaluation_scripts/plot_timing.py
 ```
 
+The first script will print out the mean/min/max wall-clock time measurements to stdout.
+When the second script finishes, you should see in stdout the following messages:
+
+```sh
+Wrote to artifact_evaluation_scripts/plots/reconstructor_timing.pdf
+Wrote to artifact_evaluation_scripts/plots/reconstructor_timing.svg
+```
+
+The resultant line plot is saved in PDF and SVG format at the two filepaths mentioned aabove.
+Open either the PDF/SVG for the line plot in a file viewer application, and compare it to Figure 7 in the paper. 
+
+Note that the PDF/SVGs in the artifact use the default Matplotlib font, 
+whereas the line plot for Figure 7 in the paper uses the Linux Libertine, the font in the ASPLOS paper template, 
+and uses a slightly different format for the legend due to space reasons. These differences are only cosmetic. 
+
+Now, we discuss how to interpret the line plots that you see.
+
 **Interpreting the line plot**:
 We expect specific wall-clock time measurements to vary on different machines. However, we expect the following trends to be visible from the line plot. 
 

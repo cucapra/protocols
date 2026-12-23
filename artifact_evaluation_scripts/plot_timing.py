@@ -18,7 +18,7 @@ Note: the CSVs used by this script were first produced using `summarize_runs.py`
 # Replace directories as appropriate
 DATA_DIR = "artifact_evaluation_scripts/timing_data"
 IMG_DIR = "artifact_evaluation_scripts/plots"
-STEM = "bi_timing"
+OUTPUT_PLOT_FILESTEM = "reconstructor_timing"
 
 BLUE = "#2E86C1"
 GREEN = "#27AE60"
@@ -207,7 +207,7 @@ def main():
 
     os.makedirs(IMG_DIR, exist_ok=True)
     for ext in ("pdf", "svg"):
-        path = f"{IMG_DIR}/{STEM}.{ext}"
+        path = f"{IMG_DIR}/{OUTPUT_PLOT_FILESTEM}.{ext}"
         fig.savefig(path)
         print(f"Wrote to {path}")
 
