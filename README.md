@@ -120,22 +120,34 @@ $ git lfs pull  # This downloads the actual waveform files
 
 ## Artifact Setup
 
-First, in the root of this repository, compile the Rust code with compiler optimizations enabled:
+First, in the root of this repository, compile the Rust code:
 
 ```sh
-$ cargo build --release
+$ cargo build 
 ```
+
+This command should succeed and there should be no compilation errors.
 
 Then, from the root of this repository, run the following command (this takes around 3 minutes). 
 This runs all unit tests and snapshot tests in our codebase, checking that your local copy of the artifact is working properly. 
-
-If everything works, the output from the testing harness should indicate all tests pass, and this command should print `Exit code: 0` at the very end. 
 
 ```sh
 $ just test; echo "Exit code: $?"
 ```
 
+(Note: `just test` runs `cargo test` under the hood: `cargo test` recompiles the Rust code as it also needs to compile testing code in addition. As a heads-up, later in the artifact instructions, we will need to recompile the Rust code again with compiler optimizations enabled prior to conducting performance measurements.)
+
+If everything works, the output from the testing harness should indicate all tests pass, and the `just test; echo "Exit code: $?"` command above should print `Exit code: 0` at the very end. 
+
 ## Artifact Instructions
+
+> [!IMPORTANT]
+> Before proceeding any further, please recompile the Rust code with compiler optimizations enabled, as some of the following artifact instructions involve performance measurements. To do so, run:
+> 
+> ```sh 
+> $ cargo build --release
+> ```
+
 
 ### Measure Lines of Code (LoC) for Paso protocols for various hardware designs (Reproduce Tables 1 and 3)
 (This should take 5-10 minutes.)
@@ -160,6 +172,7 @@ $ cat tables/table3_loc.txt
 ### Measure Reconstructor Wall-Clock Time on Wishbone Benchmarks (Reproduce Table 2)
 
 (This takes an estimated 2-3 hours, as we need to run the reconstructor 10 times on each Wishbone benchmark and average wall-clock time measurements.)  
+
 
 Run the following script from the root of the repository, which reproduces table 2 end-to-end:
 
@@ -258,7 +271,7 @@ The key difference is that Figure 8 in the paper omits line numbers and represen
 (This should take around 10-15 minutes.)
 
 Figure 9 depicts the reconstructor output on the waveforms produced by buggy and fixed 
-versions of the same exmaple AXI-Stream implementation, taken from Ma et al.'s ASPLOS 2022 artifact (called `axi-stream-s2` in their artifact`). Here, we provide the instructions to reproduce Figure 9.
+versions of the same exmaple AXI-Stream implementation, taken from Ma et al.'s ASPLOS 2022 artifact (called `axi-stream-s2` in their artifact). Here, we provide the instructions to reproduce Figure 9.
 
 
 **Inspecting the Verilog files**:
