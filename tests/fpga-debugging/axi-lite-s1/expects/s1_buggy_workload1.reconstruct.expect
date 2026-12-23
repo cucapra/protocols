@@ -4,16 +4,16 @@ trace {
     write_stalled(64, 2147483648, 1);  // [time: 12.5ns -> 87.5ns]
 }
 error: [write@40!] executing step 1 of the transaction: 1 != 0
-   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:58:5
+   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:59:5
    │
-58 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
+59 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write@40!] executing step 1 of the transaction: 1 != 0
 
 
 error: [write_stalled@40!] executing step 1 of the transaction: 1 != 0
-    ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:112:5
+    ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:113:5
     │
-112 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
+113 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
     │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write_stalled@40!] executing step 1 of the transaction: 1 != 0
 
 // trace 2
@@ -22,9 +22,9 @@ trace {
 }
 
 error: [write@11?1!1?] executing step 4 of the transaction: 1 != 0
-   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:81:9
+   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:82:9
    │
-81 │         assert_eq(DUT.S_AXI_AWREADY, 1'b0);
+82 │         assert_eq(DUT.S_AXI_AWREADY, 1'b0);
    │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write@11?1!1?] executing step 4 of the transaction: 1 != 0
 
 // trace 3
@@ -34,9 +34,9 @@ trace {
 }
 
 error: [write@20!1?] executing step 3 of the transaction: 1 != 0
-   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:81:9
+   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:82:9
    │
-81 │         assert_eq(DUT.S_AXI_AWREADY, 1'b0);
+82 │         assert_eq(DUT.S_AXI_AWREADY, 1'b0);
    │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write@20!1?] executing step 3 of the transaction: 1 != 0
 
 // trace 4
@@ -47,16 +47,16 @@ trace {
 }
 
 error: [write@40!] executing step 1 of the transaction: 1 != 0
-   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:58:5
+   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:59:5
    │
-58 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
+59 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write@40!] executing step 1 of the transaction: 1 != 0
 
 
 error: [write_stalled@40!] executing step 1 of the transaction: 1 != 0
-    ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:112:5
+    ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:113:5
     │
-112 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
+113 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
     │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write_stalled@40!] executing step 1 of the transaction: 1 != 0
 
 // trace 0

@@ -378,17 +378,13 @@ TX_CASES = {
     },
     "tests/fpga-debugging/axi-lite-s1/s1_write.tx": {
         "protocol": "tests/fpga-debugging/axi-lite-s1/s1_write.prot",
-        "verilog": (
-            "tests/fpga-debugging/axi-lite-s1/s1_fixed.v",
-        ),
+        "verilog": ("tests/fpga-debugging/axi-lite-s1/s1_fixed.v",),
         "top": "xlnxdemo",
         "expect": "pass",
     },
     "tests/fpga-debugging/axi-lite-s1/s1_read.tx": {
         "protocol": "tests/fpga-debugging/axi-lite-s1/s1_read.prot",
-        "verilog": (
-            "tests/fpga-debugging/axi-lite-s1/s1_fixed.v",
-        ),
+        "verilog": ("tests/fpga-debugging/axi-lite-s1/s1_fixed.v",),
         "top": "xlnxdemo",
         "expect": "pass",
     },
