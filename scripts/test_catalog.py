@@ -29,6 +29,12 @@ TX_CASES = {
         "top": "ch_apb_dut",
         "expect": "assertion_mismatch",
     },
+    "examples/axis-frame-fifo/axis_fifo.tx": {
+        "protocol": "examples/axis-frame-fifo/axis_fifo.prot",
+        "verilog": ("examples/axis-frame-fifo/axis_fifo.v",),
+        "top": "axis_frame_fifo",
+        "expect": "pass",
+    },
     "examples/picorv32/unsigned_mul.tx": {
         "protocol": "examples/picorv32/pcpi_mul.prot",
         "verilog": ("examples/picorv32/picorv32.v",),
@@ -678,6 +684,13 @@ BI_CASES = {
         "instances": (":APB",),
         "expect": "pass",
         "extra_args": ("--show-steps", "--include-idle", "--display-hex"),
+    },
+    "examples.axis-frame-fifo.axis_fifo": {
+        "protocol": "examples/axis-frame-fifo/axis_fifo.prot",
+        "wave": "examples/axis-frame-fifo/axis_fifo_0.fst",
+        "instances": ("dut:AxisFifo",),
+        "expect": "pass",
+        "extra_args": ("--show-steps",),
     },
     "tests.adders.add_d1": {
         "protocol": "tests/adders/add_d1.prot",

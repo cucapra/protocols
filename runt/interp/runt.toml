@@ -28,6 +28,15 @@ expect_name = "ip_apb.interp.expect"
 cmd = "cd ../.. && target/debug/protocols-interp --color never --transactions examples/apb/ip_apb.tx --verilog examples/apb/rtl/ip_apb_slave.sv examples/apb/rtl/ip_apb_dut.v --protocol examples/apb/apb.prot --module ip_apb_dut 2>&1"
 
 [[tests]]
+name = "interp.examples_axis_frame_fifo_axis_fifo.axis_fifo_interp"
+paths = [
+  "../../examples/axis-frame-fifo/axis_fifo.tx",
+]
+expect_dir = "../../examples/axis-frame-fifo/expects"
+expect_name = "axis_fifo.interp.expect"
+cmd = "cd ../.. && target/debug/protocols-interp --color never --transactions examples/axis-frame-fifo/axis_fifo.tx --verilog examples/axis-frame-fifo/axis_fifo.v --protocol examples/axis-frame-fifo/axis_fifo.prot --module axis_frame_fifo 2>&1"
+
+[[tests]]
 name = "interp.examples_axis_packetize_bytestream.packetize_bytestream_interp"
 paths = [
   "../../examples/axis/packetize_bytestream.tx",

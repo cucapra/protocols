@@ -64,6 +64,15 @@ expect_name = "ip_apb_0.reconstruct.expect"
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol examples/apb/apb.prot --wave examples/apb/ip_apb_0.fst --instances dut:APB --show-steps 2>&1"
 
 [[tests]]
+name = "reconstruct.examples_axis_frame_fifo_axis_fifo.axis_fifo_reconstruct"
+paths = [
+  "../../examples/axis-frame-fifo/axis_fifo.prot",
+]
+expect_dir = "../../examples/axis-frame-fifo/expects"
+expect_name = "axis_fifo.reconstruct.expect"
+cmd = "cd ../.. && target/debug/reconstruct --color never --protocol examples/axis-frame-fifo/axis_fifo.prot --wave examples/axis-frame-fifo/axis_fifo_0.fst --instances dut:AxisFifo --show-steps 2>&1"
+
+[[tests]]
 name = "reconstruct.examples_axis_axis_packetize_bytestream.axis_packetize_bytestream_reconstruct"
 paths = [
   "../../examples/axis/axis_packetize_bytestream.prot",

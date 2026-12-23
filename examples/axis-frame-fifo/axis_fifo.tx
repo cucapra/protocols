@@ -1,0 +1,7 @@
+trace {
+    reset();
+    push(1, 0, 0);
+    push(2, 1, 0);
+    pop(1);
+    pop(2);
+}

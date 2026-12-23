@@ -1,0 +1,76 @@
+// AXI-Stream FIFO 
+struct AxisFifo {
+    in rst: u1,                   // Active-high reset signal
+
+    in input_axis_tdata: u8,      
+    in input_axis_tvalid: u1,     
+    in input_axis_tlast: u1,      // End of frame/packet signal
+    in input_axis_tuser: u1,      // User-defined metadata
+
+    in output_axis_tready: u1,    
+    out input_axis_tready: u1,    
+    out output_axis_tvalid: u1,   
+    out output_axis_tlast: u1,    // End of frame/packet signal
+    out output_axis_tdata: u8,    // User-defined metadata
+}
+
+// No handshakes are completing
+#[idle]
+prot idle<DUT: AxisFifo>() {
+    DUT.rst := 1'b0;
+
+    // Check that no push handshake completes
+    assert_eq(DUT.input_axis_tready, 1'b0);
+
+    // Check that no pop handshake completes
+    assert_eq(DUT.output_axis_tvalid, 1'b0);
+
+    step();
+}
+
+prot reset<DUT: AxisFifo>() {
+    // Active-high reset
+    DUT.rst := 1'b1;
+    step();
+}
+
+prot push<DUT: AxisFifo>(data: u8, last: u1, user: u1) {
+    DUT.rst := 1'b0;
+
+    // Output is not ready yet
+    DUT.output_axis_tready := 1'b0;
+
+    // Drive inputs
+    DUT.input_axis_tdata := data;
+    DUT.input_axis_tvalid := 1'b1;
+    DUT.input_axis_tlast := last;
+    DUT.input_axis_tuser := user;
+
+    // Wait for FIFO to be ready to accept data
+    while (!(DUT.input_axis_tready == 1'b1)) {
+        step();
+    }
+
+    // One cycle for the transfer to complete
+    step();
+}
+
+prot pop<DUT: AxisFifo>(data: u8) {
+    DUT.rst := 1'b0;
+
+    // When we pop, we do not allow for new inputs 
+    DUT.input_axis_tvalid := 1'b0;    
+
+    DUT.output_axis_tready := 1'b1;
+
+    // Wait for FIFO to have valid data available
+    while (!(DUT.output_axis_tvalid == 1'b1)) {
+        step();
+    }
+
+    assert_eq(DUT.output_axis_tdata, data);
+
+    step();
+}
+
+

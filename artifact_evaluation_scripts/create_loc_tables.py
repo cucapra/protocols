@@ -46,8 +46,8 @@ table1_rows = [
     TableRow("APB SRAM Subordinate", ["examples/apb/apb.prot"]),
     TableRow("AXI-Stream Adapter", ["tests/fpga-debugging/axis-adapter-s3/s3.prot"]),
     TableRow(
-        "AXI-Stream Asynchronous FIFO",
-        ["tests/fpga-debugging/axis-fifo-d11/d11_fixed.prot"],
+        "AXI-Stream Frame FIFO",
+        ["examples/axis-frame-fifo/axis_fifo.prot"],
     ),
     TableRow("AXI-Stream Manager", ["tests/fpga-debugging/axi-stream-s2/s2.prot"]),
     TableRow("BaseJump STL FIFO", ["tests/fifo/fifo.prot"]),
