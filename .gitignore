@@ -44,3 +44,7 @@ scripts/__pycache__/
 
 # Include .dockerignore
 !.dockerignore
+
+# Ignore temporary files created during AE 
+artifact_evaluation_scripts/__pycache__/
+tables/
