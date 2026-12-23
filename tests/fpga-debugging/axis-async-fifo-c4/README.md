@@ -1,7 +1,5 @@
 # C4 - Signal Asynchrony - AXI Stream FIFO
 
-This README was taken from: https://github.com/efeslab/hardware-bugbase/blob/bugs/c4-signal-asynchrony-axi-stream-fifo/README.md
-
 **Source:** Verilog-axis(Verilog AXI Stream Components): https://github.com/alexforencich/verilog-axis/commit/382226ad5966198862fb676c7a5810067c2c6a19
 
 Bug type: Reset-Data Asynchrony
