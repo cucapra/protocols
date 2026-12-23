@@ -7,6 +7,7 @@ OS="$(uname -s)"
 
 # Check whether a package manager is installed (Homebrew for macOs, apt-get for Linux)
 # Error and exit immediately if no package manager is found 
+# (We do this to avoid installing a package manager globally on the user's machine)
 if [[ "$OS" == "Darwin" ]]; then
     if ! command -v brew &>/dev/null; then
         echo "ERROR: Homebrew not found, please install Homebrew first." >&2
@@ -46,14 +47,11 @@ if git rev-parse --is-inside-work-tree &>/dev/null; then
     git lfs pull
 fi
 
-# Install Rust via Rustup
+# Error & exit immediately if Rust is not found 
+# (We do this to avoid installing Rustup globally on the user's machine)
 if ! command -v cargo &>/dev/null; then
-    echo "Installing Rust via rustup..."
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-    # shellcheck source=/dev/null
-    source "$HOME/.cargo/env"
-    # Check that Cargo is installed
-    command -v cargo
+    echo "ERROR: Rust not found, please first install it from https://rustup.rs" >&2
+    exit 1
 else
     echo "Cargo already installed: $(cargo --version)"
 fi

@@ -18,7 +18,7 @@ To quickly test that the artifact works on your machine, we recommend going thro
 
 We provide three ways to install all dependencies required for this artifact. 
 Feel free to pick your preferred installation method and navigate to the appropriate section of the instructions:
-- [Automatic installation](#automatic-installation) using a provided shell script 
+- [Installation via shell script](#installation-via-shell-script)
 - [Installation via Docker](#installation-via-docker)
 - [Manual installation](#manual-installation) 
 
@@ -32,11 +32,14 @@ We have tested this artifact with the following versions of these dependencies:
 - Hyperfine 1.20.0
 - Bash (pre-installed on macOS and most major Linux distributions)
 
-### Automatic Installation 
+### Installation via shell script
 To automatically install all required dependencies, run the [`./install.sh`](./install.sh) Bash script from the root of this repository. 
-We have tested this script on macOS and CentOS Linux. This script also creates a Python virtual environment using `uv`. 
 
-(Note: this assumes your operating system has Bash pre-installed. If not, install Bash using `apt-get install bash` or another package manager.)
+Some notes about this script:
+- This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew/apt-get is not already installed. 
+- This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to avoid the script automatically installing Rust globally on artifact reviewers' machines).
+- This script creates a Python virtual environment using `uv`. 
+- The script assumes your operating system has Bash pre-installed. 
 
 ### Installation via Docker 
 **TODO**:  publish an image and tell people to `docker run -i -t --rm ghcr.io/cucapra/paso-artifact` 
