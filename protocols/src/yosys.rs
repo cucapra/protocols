@@ -240,7 +240,7 @@ mod tests {
     #[test]
     fn test_run_yosys_fail() {
         // run_yosys should signal a failure when yosys fails
-        let cmds = ["read_verilog inputs/does_not_exist.v"];
+        let cmds = ["nonexistent_command"];
         let res = run_yosys(&YosysEnv::default(), &cmds);
         assert!(res.is_err());
     }
