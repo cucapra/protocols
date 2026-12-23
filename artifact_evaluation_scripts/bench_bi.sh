@@ -46,7 +46,7 @@ echo "Capturing output in $OUTDIR ..."
 for i in "${!names[@]}"; do
   name="${names[$i]}"
   cmd="${commands[$i]}"
-  echo " -> $name"
+  echo " -> Running $name benchmark..."
   if ! bash -c "$cmd" > "$OUTDIR/${name}.log" 2> "$OUTDIR/${name}.err.log"; then
     echo "    FAILED (see $OUTDIR/${name}.err.log)"
   fi

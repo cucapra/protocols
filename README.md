@@ -219,10 +219,10 @@ to reproduce Figure 7 specifically, we need to run the reconstructor with the `-
 which causes it to print the elapsed wall-clock time to stdout after it has processed every N cycles in the waveform. 
 To obtain the most accurate wall-clock time measurements, we measure the execution time separately when reproducing Figure 7.)
 
-Run the following script from the root of the repository. This script runs the reconstructor 
+Run the following script from the root of the repository. This script runs the reconstructor on each of the Wishbone benchmarks 
+10 times, averaging the wall-clock time measurements across these runs:
 
 ```sh
-# Obtain 
 $ ./artifact_evaluation_scripts/bench_timing_runs.sh 
 ```
 
