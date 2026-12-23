@@ -10,7 +10,7 @@ This repository contains the artifact for our ASPLOS 2027 paper. The artifact in
 ## Kick the Tyres
 To quickly test that the artifact works on your machine, we recommend going through the following steps:
 - [Installation](#installation) (estimated 30 minutes)
-- [Obtaining Waveform Files](#obtaining-waveform-files) (estimated 5 minutes)
+- [Obtaining the waveform for our largest Wishbone benchmark](#obtaining-the-waveform-for-our-largest-wishbone-benchmark) (estimated 5 minutes)
 - [Artifact Setup](#artifact-setup) (estimated 5 minutes)
 
 ## Installation
@@ -42,7 +42,9 @@ Some notes about this script:
 
 ### Installation via Docker 
 
-We have prepared a Docker container where all required dependencies come pre-installed. 
+We have prepared a Docker image where all required dependencies come pre-installed. 
+This image also includes the large Wishbone benchmark waveform described in [Obtaining the waveform for our largest Wishbone benchmark](#obtaining-the-waveform-for-our-largest-wishbone-benchmark) for convenience.
+
 To get started, run the following command from the root of the repository (this assumes you already have Docker installed):
 
 ```sh
@@ -51,6 +53,22 @@ $ docker run -i -t --rm --pull always ngernest2/paso-artifact
 ```
 
 You will now have an interactive terminal open in the container! 
+
+To check that the large Wishbone benchmark waveform is included in Docker image, run the following in the interactive terminal
+from the root of the repository:
+
+```sh
+$ wc -c examples/wishbone/ethmac.fst
+```
+
+You should see something like the following:
+
+```
+114651196 examples/wishbone/ethmac.fst
+```
+
+This message indicates that the `ethmac.fst` waveform file is approximately 115 MB, which is as expected! 
+
 You can now proceed directly to the [Artifact Setup](#artifact-setup) section of the instructions.
 
 **Note**: Running the benchmarks inside Docker Desktop may affect performance: 
@@ -162,6 +180,19 @@ $ just test; echo "Exit code: $?"
 (Note: `just test` runs `cargo test` under the hood: `cargo test` recompiles the Rust code in "test" mode, as it also needs to compile extra testing harness code in addition to the Rust library code. As a heads-up, later on in the artifact instructions, we will need to recompile the Rust code again with compiler optimizations enabled (via `cargo build --release`) prior to conducting performance measurements.)
 
 If everything works, the output from the testing harness should indicate all tests pass, and the `just test; echo "Exit code: $?"` command above should print `Exit code: 0` at the very end. 
+
+Finally, as an extra sanity check, run the following two commands to make sure the interpreter and reconstructor executables work properly:
+
+```sh
+$ cargo interp --help
+$ cargo reconstruct --help
+```
+
+These two commands print out documentation for the CLI arguments for the interpreter and reconstructor respectively. If both `--help` commands above print out a usage message to stdout, this means both the interpreter & reconstructor work, and the artifact is working properly 
+in your environment! 
+
+You can now proceed to the [Artifact Instructions](#artifact-instructions) section below, which discusses how to reproduce various figures from the paper and how you can try out the 
+artifact.
 
 ## Artifact Instructions
 
