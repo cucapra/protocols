@@ -43,7 +43,7 @@ Some notes about this script:
 ### Installation via Docker 
 
 We have prepared a Docker container where all required dependencies come pre-installed. 
-To get started, run the following command from the root of the repository:
+To get started, run the following command from the root of the repository (this assumes you already have Docker installed):
 
 ```sh
 # Remove --rm if you want the container to persist on exit
