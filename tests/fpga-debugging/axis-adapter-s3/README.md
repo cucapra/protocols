@@ -1,35 +1,29 @@
 # S3 - Incomplete Implementation - AXI-Stream Adapter
 
-This README was taken from https://github.com/efeslab/hardware-bugbase/blob/bugs/s3-incomplete-implementation-axis-adapter/README.md
+The DUT is an [AXI-Stream adapter](https://github.com/alexforencich/verilog-axis/commit/9cca78bc7c082b1bff9dd4168fac4841dd47b03b) which converts 64-bit input data into 8-bit output chunks over multiple cycles. The input data stream alternates between two byte patterns, namely `0xAB` and `0xCD`.
 
-**Source:** Verilog-axis(Verilog AXI Stream Components): https://github.com/alexforencich/verilog-axis/commit/9cca78bc7c082b1bff9dd4168fac4841dd47b03b
+All Verilog files in this folder are taken from Ma et al.'s artifact, and all `.fst` waveform files were obtained using the build system in their artifact.
 
-TKEEP is the byte qualifier that indicates whether the content
-of the associated byte of TDATA is processed as part of the data
-stream.
+- `s3_buggy.v`: Buggy AXI-Stream Verilog implementation 
+- `s3_fixed.v`: Fixed AXI-Stream Verilog implementation 
+- `s3_buggy.fst`, `s3_fixed.fst`: Waveforms corresponding to the buggy/fixed implementations 
 
-When adapting signals with different lengths, the tlast signal should be considered carefully, so we need to count when is the last cycle for tranfering data.
+For more details, see the documentation about this bug in Ma et al.'s artifact: 
+https://github.com/efeslab/hardware-bugbase/blob/bugs/s3-incomplete-implementation-axis-adapter/README.md
 
-This bug failed to consider the third case, only considering the first two.
+## Background for bug
+AXI-Stream has a `TKEEP` signal, which is a byte-valid signal indicating which bytes in `TDATA` contain meaningful data. `TKEEP` is useful in a streaming setting, since we need to know which bytes are for the actual payload vs are just padding.
 
-The code here shows the correct version:
-### Synthetic Code
-```verilog
-if (input_axis_tready & input_axis_tvalid) begin
-    // word transfer in - store it in data register
-    cycle_count_next = 0;
+## Bug Description
 
-    // is this the last cycle?
-    if (CYCLE_COUNT == 1) begin
-        // Case 1: last cycle by counter value
-        last_cycle = 1;
-    end else if (input_axis_tkeep[CYCLE_KEEP_WIDTH-1:0] != {CYCLE_KEEP_WIDTH{1'b1}}) begin
-        // Case 2: last cycle by tkeep fall in current cycle
-        last_cycle = 1;
-    end else if (input_axis_tkeep[(CYCLE_KEEP_WIDTH*2)-1:CYCLE_KEEP_WIDTH] == {CYCLE_KEEP_WIDTH{1'b0}}) begin
-        // Case 3(missing): last cycle by tkeep fall at end of current cycle
-        last_cycle = 1;
-    end else begin
-        last_cycle = 0;
-    end
-```
+The module fails to properly determine the final cycle of the data transfer when `TKEEP` changes at a cycle boundary (e.g. `TKEEP = 1` in the current cycle but becomes 0 at the next cycle). This causes the `TLAST` signal (which is 1 if the current byte in the data transfer is the final byte) to be asserted for one cycle to many, causing a spurious byte transfer. 
+
+In the fixed waveform, at 200ns, `tkeep` remains stable at 1, and `tlast` changes from 0 to 1, i.e. the module correctly recognizes that the data being sent is the last valid byte. However, in the buggy waveform, at 200ns, `tlast` remains 0 and doesn't become 1 until 225ns (one cycle too late), causing one spurious byte (`171 = 0xCD`) to be sent from 225ns onwards. 
+
+**Buggy waveform**:
+
+<img width="1353" height="147" alt="Screenshot 2026-01-28 at 2 03 16 PM" src="https://github.com/user-attachments/assets/66da0088-9fa1-43e0-97a0-9d858783529c" />
+
+**Fixed waveform**:
+
+<img width="1447" height="169" alt="Screenshot 2026-01-28 at 2 03 45 PM" src="https://github.com/user-attachments/assets/5b4acf88-617a-44e8-9717-037896ff80a6" />
