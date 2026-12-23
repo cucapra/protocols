@@ -215,7 +215,7 @@ def main():
     )
     write_to_file(working_dir / "table3_loc.txt", render_table(table3))
 
-    print(f"Wrote to tables in {working_dir}")
+    print(f"Wrote to .txt files in the directory `{working_dir}`")
 
 
 if __name__ == "__main__":

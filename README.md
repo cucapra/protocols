@@ -183,8 +183,15 @@ Run the following script from the root of the repository:
 ```sh
 $ uv run artifact_evaluation_scripts/create_loc_tables.py --working-dir=tables
 ```
+
 This script reproduces tables 1 & 3 from the paper, storing them as `.txt` files in the `tables` directory. Concretely, this script measures the lines of code for Paso protocols using `cloc` and 
 counts the no. of protocols for each of the example hardware designs. 
+
+When this script finishes, you should see in stdout the following message:
+
+```
+Wrote to .txt files in the directory `tables`
+```
 
 Then, compare the tables with Tables 1 & 3 from the paper by running the following commands. 
 The values in the `LoC` and `no. of protocols` columns for these two tables should match 
