@@ -625,9 +625,12 @@ to access the Surfer web UI, click `File -> Open File`, and upload the file
 `tests/adders/add_d1.fst` from this repository.
 
 Next, click on the `add_d1` scope on top left hand side of the Surfer UI (underneath `Scope`), 
-then click on the signals `a`, `b`, and `s` underneath `Variables` on the bottom left hand side of the Surfer UI. The Surfer UI should look like this:
+then click on the signals `a`, `b`, and `s` underneath `Variables` on the bottom left hand side of the Surfer UI. 
+The Surfer UI should look something like this:
 
 <img src="surfer_add_d1_waveform_screenshot.png" alt="Screenshot from Surfer showing the first cycle of a waveform" width="700">
+
+(Note: to get your Surfer UI to match the screenshot above exactly, you may need to use your cursor to click on the part of the UI where the red line appears.)
 
 Inspecting the waveform,
 we see that the signal `b` is 2 during the first cycle, but the protocol specification says `DUT.b` is 0, contradicting the waveform data.
@@ -638,17 +641,18 @@ In this repository, we also include extensions (TextMate Bundles) for the VS Cod
 for the `.prot` and `.tx` files used in the Paso language (the `.tx` file format is used to supply a list of transactions to be executed for the interpreter).
 
 **VS Code Installation**:
-Add a link to the Protocols VS Code extension directory to your VS Code extensions directory as follows:
+Run the following commands to add the Paso syntax highlighting extension to your local VS Code environment 
+(note: we have only tested the following commands on MacOS):
 
 ```bash
 $ cd $HOME/.vscode/extensions
-$ ln -s <path to protocols root directory>/tools/protocols-textmate protocols.protocols-0.0.1
+$ ln -s <path to Paso artifact root directory>/tools/protocols-textmate protocols.protocols-0.0.1
 ```
 
 Then, restart VS Code.
 
 **RustRover Installation:**
-Go to `Settings` -> `Editor` -> `TextMate Bundles`. Click the `+` and navigate to `<path to protocols root directory>/tools/protocols-textmate` in your file explorer. 
+Go to `Settings` -> `Editor` -> `TextMate Bundles`. Click the `+` and navigate to `<path to Paso artifact root directory>/tools/protocols-textmate` in your file explorer. 
 
 One confirmed, `protocols` should appear as an entry in the `TextMate Bundles` table.
 
