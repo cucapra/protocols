@@ -41,7 +41,8 @@ Some notes about this script:
 - The script assumes your operating system has Bash pre-installed. 
 
 ### Installation via Docker 
-**TODO**:  publish an image and tell people to `docker run -i -t --rm ghcr.io/cucapra/paso-artifact` 
+
+**TODO**: publish a Docker image and tell people to `docker run -i -t --rm ghcr.io/cucapra/paso-artifact` 
 
 ### Manual Installation
 Note: the instructions below assume a macOS environment with the Homebrew package manager installed. 
@@ -108,7 +109,7 @@ Runt compares the output of our tools to expected outputs stored in dedicated `.
 ## Obtaining the waveform for our largest Wishbone benchmark
 
 Our largest Wishbone benchmark (`examples/wishbone/ethmac.fst`, 115 MB) is a waveform containing over 31 million clock cycles
-which can only be obtained via [Git Large File Storage (LFS)](https://git-lfs.com), unless you are using the provided Docker container (see the note below). 
+which can only be obtained via [Git Large File Storage (LFS)](https://git-lfs.com), unless you are using Docker container provided (see the note below). 
 
 > [!NOTE]
 > If you installed dependencies following the [Installation via Docker](#installation-via-docker) option above,
@@ -214,10 +215,19 @@ $ cat tables/table2.txt
 ```
 
 **Note**: We expect there to be variation in wall-clock time measurements across different machines, so 
-the values for "Mean Runtime" will not match what is presented in the paper. However, all other measurements 
-should match exactly what is in Table 2 in the paper.
+the values for "Mean Runtime" will not match what is presented in the paper. However, we expect the following trends to be visible:
+- The "Ethernet" benchmark should have the highest runtime and an order of magnitude larger than the other benchmarks. 
+  This is because the Ethernet waveform contains over 31 million clock cycles (as indicated in the "Total Cycles" row), whereas
+  the other waveforms contain an order of magnitude fewer clock cycles. 
+- If we order the benchmarks from highest mean runtime to lowest, we should see the following:
 
-**TODO**: explain what trends in wall-clock time we still expect to see
+```
+Ethernet > Wishbone Stream Reader Control > Wishbone Stream Reader Data > Wishbone Stream Writer Control > Wishbone Stream Writer Data
+```
+
+(The two Wishbone Stream Reader waveforms contain more clock cycles than the two Wishbone Stream Writer waveforms.)
+
+All other measurements should exactly match their corrresponding values in Table 2 in the paper.
 
 ### Create Reconstructor Wall-Clock Time vs Waveform Clock Cycles Line Plot (Reproduce Figure 7)
 
