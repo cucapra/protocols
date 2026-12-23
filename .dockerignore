@@ -1,0 +1,8 @@
+# Exclude dot-files, but include .cargo & .python-version 
+.*
+!.cargo
+!.python-version
+**/target
+**/.DS_Store
+**/__pycache__
+
