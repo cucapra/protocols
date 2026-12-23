@@ -54,7 +54,7 @@ $ docker run -i -t --rm --pull always ngernest2/paso-artifact
 
 You will now have an interactive terminal open in the container! 
 
-To check that the large Wishbone benchmark waveform is included in Docker image, run the following in the interactive terminal
+To check that the large Wishbone benchmark waveform is included in the Docker image, run the following in the interactive terminal
 from the root of the repository:
 
 ```sh
@@ -139,7 +139,7 @@ Runt compares the output of our tools to expected outputs stored in dedicated `.
 
 ## Obtaining the waveform for our largest Wishbone benchmark
 
-Our largest Wishbone benchmark (`examples/wishbone/ethmac.fst`, 115 MB) is a waveform containing over 31 million clock cycles
+Our largest Wishbone benchmark (`examples/wishbone/ethmac.fst`, 115 MB) is a `.fst` waveform file containing over 31 million clock cycles
 which can only be obtained via [Git Large File Storage (LFS)](https://git-lfs.com), unless you are using Docker container provided (see the note below). 
 
 > [!NOTE]
@@ -159,6 +159,21 @@ To obtain the waveform file for this Wishbone benchmark, follow these instructio
 $ git lfs install
 $ git lfs pull  # This downloads the actual waveform file
 ```
+
+To double check that the waveform file was successfully pulled, run the following command from the repository root:
+
+```sh
+$ wc -c examples/wishbone/ethmac.fst
+```
+
+You should see something like the following:
+
+```
+114651196 examples/wishbone/ethmac.fst
+```
+
+This message indicates that `ethmac.fst` is approximately 115 MB, which is as expected! The waveform file is now available in your local environment.
+
 
 ## Artifact Setup
 
