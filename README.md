@@ -16,16 +16,17 @@ To quickly test that the artifact works on your machine, we recommend going thro
 
 ## Installation
 
-We provide two ways to install all dependencies required for this artifact. 
+We provide three ways to install all dependencies required for this artifact. 
 Feel free to pick your preferred installation method and navigate to the appropriate section of the instructions:
-- [Automatic Installation](#automatic-installation) using a provided shell script 
+- [Automatic installation](#automatic-installation) using a provided shell script 
+- [Installation via Docker](#installation-via-docker)
 - [Manual installation](#manual-installation) 
 
 We have tested this artifact with the following versions of these dependencies:
 - Rust 1.97.0
 - Python 3.12
 - uv 0.11.21
-- Yosys 0.66
+- Yosys 0.52
 - Just 1.55.1
 - Runt 0.4.1
 - Hyperfine 1.20.0
@@ -36,6 +37,9 @@ To automatically install all required dependencies, run the [`./install.sh`](./i
 We have tested this script on macOS and CentOS Linux. This script also creates a Python virtual environment using `uv`. 
 
 (Note: this assumes your operating system has Bash pre-installed. If not, install Bash using `apt-get install bash` or another package manager.)
+
+### Installation via Docker 
+**TODO**:  publish an image and tell people to `docker run -i -t --rm ghcr.io/cucapra/paso-artifact` 
 
 ### Manual Installation
 Note: the instructions below assume a macOS environment with the Homebrew package manager installed. 
