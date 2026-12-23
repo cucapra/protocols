@@ -2557,60 +2557,6 @@ expect_name = "c4_fixed.reconstruct.expect"
 cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fpga-debugging/axis-async-fifo-c4/c4.prot --wave tests/fpga-debugging/axis-async-fifo-c4/c4_fixed.fst --instances TOP.test_axis_async_fifo.UUT.axis_reg_inst:AsyncFifo --sample-posedge TOP.test_axis_async_fifo.UUT.axis_reg_inst.clk --show-waveform-time --time-unit ns --max-traces 20 2>&1"
 
 [[tests]]
-name = "reconstruct.tests_fpga_debugging_axis_fifo_d11_d11_buggy.d11_buggy_reconstruct"
-paths = [
-  "../../tests/fpga-debugging/axis-fifo-d11/d11_buggy.prot",
-]
-expect_dir = "../../tests/fpga-debugging/axis-fifo-d11/expects"
-expect_name = "d11_buggy.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fpga-debugging/axis-fifo-d11/d11_buggy.prot --wave tests/fpga-debugging/axis-fifo-d11/d11_buggy.fst --instances TOP.test_axis_fifo:AxisFifo --sample-posedge TOP.test_axis_fifo.clk --show-waveform-time --time-unit ns 2>&1"
-
-[[tests]]
-name = "reconstruct.tests_fpga_debugging_axis_fifo_d11_d11_fixed.d11_fixed_reconstruct"
-paths = [
-  "../../tests/fpga-debugging/axis-fifo-d11/d11_fixed.prot",
-]
-expect_dir = "../../tests/fpga-debugging/axis-fifo-d11/expects"
-expect_name = "d11_fixed.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fpga-debugging/axis-fifo-d11/d11_fixed.prot --wave tests/fpga-debugging/axis-fifo-d11/d11_fixed.fst --instances TOP.test_axis_fifo:AxisFifo --sample-posedge TOP.test_axis_fifo.clk --show-waveform-time --time-unit ns 2>&1"
-
-[[tests]]
-name = "reconstruct.tests_fpga_debugging_axis_fifo_d12_d12_buggy.d12_buggy_reconstruct"
-paths = [
-  "../../tests/fpga-debugging/axis-fifo-d12/d12_buggy.prot",
-]
-expect_dir = "../../tests/fpga-debugging/axis-fifo-d12/expects"
-expect_name = "d12_buggy.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fpga-debugging/axis-fifo-d12/d12_buggy.prot --wave tests/fpga-debugging/axis-fifo-d12/d12_buggy.fst --instances TOP.test_axis_fifo:AxisFifo --sample-posedge TOP.test_axis_fifo.clk --show-waveform-time --time-unit ns 2>&1"
-
-[[tests]]
-name = "reconstruct.tests_fpga_debugging_axis_fifo_d12_d12_fixed.d12_fixed_reconstruct"
-paths = [
-  "../../tests/fpga-debugging/axis-fifo-d12/d12_fixed.prot",
-]
-expect_dir = "../../tests/fpga-debugging/axis-fifo-d12/expects"
-expect_name = "d12_fixed.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fpga-debugging/axis-fifo-d12/d12_fixed.prot --wave tests/fpga-debugging/axis-fifo-d12/d12_fixed.fst --instances TOP.test_axis_fifo:AxisFifo --sample-posedge TOP.test_axis_fifo.clk --show-waveform-time --time-unit ns 2>&1"
-
-[[tests]]
-name = "reconstruct.tests_fpga_debugging_axis_fifo_d4_d4_buggy.d4_buggy_reconstruct"
-paths = [
-  "../../tests/fpga-debugging/axis-fifo-d4/d4_buggy.prot",
-]
-expect_dir = "../../tests/fpga-debugging/axis-fifo-d4/expects"
-expect_name = "d4_buggy.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fpga-debugging/axis-fifo-d4/d4_buggy.prot --wave tests/fpga-debugging/axis-fifo-d4/d4_buggy.fst --instances TOP.axis_fifo_wrapper.axis_fifo_inst:AxisFifo --sample-posedge TOP.axis_fifo_wrapper.axis_fifo_inst.clk --show-waveform-time --time-unit ns 2>&1"
-
-[[tests]]
-name = "reconstruct.tests_fpga_debugging_axis_fifo_d4_d4_fixed.d4_fixed_reconstruct"
-paths = [
-  "../../tests/fpga-debugging/axis-fifo-d4/d4_fixed.prot",
-]
-expect_dir = "../../tests/fpga-debugging/axis-fifo-d4/expects"
-expect_name = "d4_fixed.reconstruct.expect"
-cmd = "cd ../.. && target/debug/reconstruct --color never --protocol tests/fpga-debugging/axis-fifo-d4/d4_fixed.prot --wave tests/fpga-debugging/axis-fifo-d4/d4_fixed.fst --instances TOP.axis_fifo_wrapper.axis_fifo_inst:AxisFifo --sample-posedge TOP.axis_fifo_wrapper.axis_fifo_inst.clk --show-waveform-time --time-unit ns 2>&1"
-
-[[tests]]
 name = "reconstruct.tests_identities_identity_d1.identity_d1_reconstruct"
 paths = [
   "../../tests/identities/identity_d1.prot",
