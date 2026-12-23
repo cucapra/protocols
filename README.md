@@ -42,7 +42,20 @@ Some notes about this script:
 
 ### Installation via Docker 
 
-**TODO**: publish a Docker image and tell people to `docker run -i -t --rm ghcr.io/cucapra/paso-artifact` 
+We have prepared a Docker container where all required dependencies come pre-installed. 
+To get started, run the following command from the root of the repository:
+
+```sh
+# Remove --rm if you want the container to persist on exit
+$ docker run -i -t --rm ghcr.io/ngernest2/paso-artifact
+```
+
+You will now have an interactive terminal open in the container! 
+You can now proceed directly to the [Artifact Setup](#artifact-setup) section of the instructions.
+
+**Note**: Running the benchmarks inside Docker Desktop may affect performance: 
+in particular, on large benchmarks, the reconstructor may take longer than running locally on your machine, 
+which may influence any wall-clock time measurements.
 
 ### Manual Installation
 Note: the instructions below assume a macOS environment with the Homebrew package manager installed. 
