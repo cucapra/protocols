@@ -2,7 +2,7 @@
 
 This repository contains the artifact for our ASPLOS 2027 paper. The artifact includes:
 - The Rust implementation of the Paso language ([`protocols`](./protocols/)), along with the interpreter ([`interp`](./interp/)) and reconstructor ([`reconstruct`](./reconstruct/)) tools described in the paper 
-- Waveform (signal trace) files correpsonding to fixed/buggy AXI-Stream Verilog implementations, obtained from the [artifact for "Debugging in the Brave New World of Reconfigurable Hardware" (Ma et al. ASPLOS 2022)](https://github.com/efeslab/hardware-bugbase/tree/7702e478f4ffdca477273d5a395992ecf006d70f), along with their corresponding Paso protocols ([`tests/fpga_debugging`](./tests/fpga-debugging/), see the READMEs in each individual sub-folder for further details)
+- Waveform (signal trace) files corresponding to fixed/buggy AXI-Stream Verilog implementations, obtained from the [artifact for "Debugging in the Brave New World of Reconfigurable Hardware" (Ma et al. ASPLOS 2022)](https://github.com/efeslab/hardware-bugbase/tree/7702e478f4ffdca477273d5a395992ecf006d70f), along with their corresponding Paso protocols ([`tests/fpga_debugging`](./tests/fpga-debugging/), see the READMEs in each individual sub-folder for further details)
 - Waveform files corresponding to open-source Wishbone implementations on GitHub, along with their corresponding Paso protocols ([`examples/wishbone`](./examples/wishbone/))
 - Other Paso protocols for various hardware designs, along with their corresponding Verilog implementations ([`examples`](./examples/))
 - Benchmarking scripts in Bash and Python for artifact evaluation purposes ([`artifact_evaluation_scripts`](./artifact_evaluation_scripts/))
@@ -125,7 +125,7 @@ To obtain the waveform file for this Wishbone benchmark, follow these instructio
 
 ```sh
 $ git lfs install
-$ git lfs pull  # This downloads the actual waveform files
+$ git lfs pull  # This downloads the actual waveform file
 ```
 
 ## Artifact Setup
@@ -174,7 +174,7 @@ counts the no. of protocols for each of the example hardware designs.
 
 Then, compare the tables with Tables 1 & 3 from the paper by running the following commands. 
 The values in the `LoC` and `no. of protocols` columns for these two tables should match 
-the corresopnding versions in the paper:
+the corresponding versions in the paper:
 
 ```sh
 $ cat tables/table1_loc.txt
@@ -246,7 +246,7 @@ $ uv run artifact_evaluation_scripts/plot_timing.py
 **Interpreting the line plot**:
 We expect specific wall-clock time measurements to vary on different machines. However, we expect the following trends to be visible from the line plot. 
 
-Firstly, as we increase the number of protocol definitions in the input Paso files provided to the reconstuctor, it takes more time for the reconstructor to process the same portion of the waveform. Visually, this means that:
+Firstly, as we increase the number of protocol definitions in the input Paso files provided to the reconstructor, it takes more time for the reconstructor to process the same portion of the waveform. Visually, this means that:
 - For **Wishbone Stream** (top line plot), each of the blue lines (representing the runs with all 17 Wishbone protocols supplied to the reocnstructor) should have steeper gradients than each of the corresponding green lines (representing the runs where only the 3 or 4 protocols that actually appear in the waveform are supplied)
   + Note that the "Write Data" and "Write Control" waveforms are shorter (91,000 clock cycles) than the "Reader Control" and "Reader Data" waveforms (31 million clock cycles), so the "Write Data/Control" lines finish sooner than the "Reader Data/Control" ones.
 - For **OpenCores Ethernet** (bottom line plot), the line labelled "All 17 Wishbone Protocols" should have a steeper gradient than the line labelled "5 protocols".
@@ -277,7 +277,7 @@ error: [read_burst_increment_wrap_8@41] executing step 9 of the transaction: 040
 
 Compare this error message with Figure 8 in the paper: they should look relatively similar. Crucially, in both error messages, the reconstructor fails at the same line in the protocol definition with the same signal values (04000000 vs 04000008).
 
-The key difference is that Figure 8 in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), whereas the artifact error message reports it using a more compact notation (`04000008 != 04000000`). Additionally, Figure 8 in the paper represents the timestamp in the waveform at which the reconstructor failed ("500ns"), whereas the artifact's error message represents the clock cycle within the transaction during which the error occured ("step 9"). 
+The key difference is that Figure 8 in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), whereas the artifact error message reports it using a more compact notation (`04000008 != 04000000`). Additionally, Figure 8 in the paper represents the timestamp in the waveform at which the reconstructor failed ("500ns"), whereas the artifact's error message represents the clock cycle within the transaction during which the error occurred ("step 9"). 
 
 
 ### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Reproduce Figure 9)
@@ -285,7 +285,7 @@ The key difference is that Figure 8 in the paper omits line numbers and represen
 (This should take around 10-15 minutes.)
 
 Figure 9 depicts the reconstructor output on the waveforms produced by buggy and fixed 
-versions of the same exmaple AXI-Stream implementation, taken from Ma et al.'s ASPLOS 2022 artifact (called `axi-stream-s2` in their artifact). Here, we provide the instructions to reproduce Figure 9.
+versions of the same example AXI-Stream implementation, taken from Ma et al.'s ASPLOS 2022 artifact (called `axi-stream-s2` in their artifact). Here, we provide the instructions to reproduce Figure 9.
 
 
 **Inspecting the Verilog files**:
@@ -329,7 +329,7 @@ error: [recv@411?] executing step 1 of the transaction: 1 != 0
 Compare this error message with Figure 9a in the paper: they should look relatively similar. Crucially, in both error messages, the reconstructor fails at the same line in the protocol definition with the same signal values (1 vs 0).
 
 The key difference is that Figure 9a in the paper omits line numbers, uses simplified variable names, and represents the error using English ("expected DUT.tlast = 0 but got DUT.tlast = 1"), 
-whereas the artifact error message uses a more compact notation ("1 != 0"). Additionally, Figure 9a in the paper represents the timestamp in the waveform at which the reconstructor failed ("1037.5 ns"), whereas the artifact's error message represents the clock cycle within the transaction during which the error occured ("step 1").  
+whereas the artifact error message uses a more compact notation ("1 != 0"). Additionally, Figure 9a in the paper represents the timestamp in the waveform at which the reconstructor failed ("1037.5 ns"), whereas the artifact's error message represents the clock cycle within the transaction during which the error occurred ("step 1").  
 
 
 Then, run the reconstructor on the fixed waveform (also from the repository root):
@@ -355,19 +355,16 @@ trace {
 ```
 
 Thus, we see that the reconstructor reports a protocol violation error on the buggy waveform (corresponding to Figure 9a),
-and succesfully infers a transaction trace from the fixed waveform (corresponding to Figure 9b). 
-
+and successfully infers a transaction trace from the fixed waveform (corresponding to Figure 9b). 
 
 ## (Optional) Example: editing Paso protocols and using the Paso interpreter and reconstructor
-
-
 
 In this section, we will walk through an example Paso protocol, and demonstrate how changing the source Paso program 
 leads to different output from both the interpreter and reconstructor. 
 
 The purpose of this section is to demonstrate how one can reuse the Paso artifact and edit Paso programs. 
 
-As our running exmaple, we will use a Paso protocol for an adder. 
+As our running example, we will use a Paso protocol for an adder. 
 There are two versions of the adder:
 
 | | Adder that produces its output after 1 cycle | Adder that produces its output after 2 cycles |
@@ -377,7 +374,7 @@ There are two versions of the adder:
 
 In addition, the interpreter also takes in a `.tx` file specifying the transactions that it ought 
 to execute on the Design under Test (DUT). For example purposes, we will use the tx file 
-`tests/adders/adder_d1/both_threads_pass.tx`, which contains these two transctions:
+`tests/adders/adder_d1/both_threads_pass.tx`, which contains these two transactions:
 
 ```
 trace {
@@ -385,7 +382,6 @@ trace {
     add(4, 5, 9);
 }
 ```
-
 
 1. First, create a copy of the Paso protocol for the 1-cycle adder that you can edit -- we call this file `my_add.prot`
 
@@ -425,7 +421,7 @@ trace {
 }
 ```
 
-Note that the reconstructor succesfully inferred the same transactions as the ones that were given to the interpreter!
+Note that the reconstructor successfully inferred the same transactions as the ones that were given to the interpreter!
 
 3. Now, run the interpreter on the Verilog implementation for the 2-cycle adder, but still give it the protocol spec 
 for the 1-cycle adder :
