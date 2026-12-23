@@ -9,7 +9,7 @@ For more details about this bug, refer to the following:
 - The ZipCPU blog post from which the Verilog files originate (see Fig 4 - Fig 5 in the blogpost): https://zipcpu.com/formal/2018/12/28/axilite.html
 (At a high-level, the bug is that for both reads and writes, the DUT allows 2 requests, but only acknowledges the 2nd request, so the 1st request is "dropped".)
 
-All Verilog files are taken from Ma et al.'s artifact, and all `.vcd` waveform files were obtained using the build system in their artifact.
+All Verilog files in this folder are taken from Ma et al.'s artifact, and all `.vcd` waveform files were obtained using the build system in their artifact.
 
 - `s1_buggy.v`: Buggy AXI-Lite Verilog implementation 
 - `s1_fixed.v`: Fixed AXI-Lite Verilog implementation 

@@ -1,40 +1,13 @@
 # D11 - Failure-to-Update - Frame FIFO
 
-This README was taken from: https://github.com/ngernest/hardware-bugbase/blob/04250b9f01e5cf40e64a7d3bb271daf69f583107/d11-failure-to-update-frame-fifo/README.md
+The DUT is an AXI-Stream FIFO, and the bug occurs when flags associated with the reset transaction in the Verilog fail to be reset to 0, causing the FIFO to be unable to accept new push-es after a reset.
 
-**Source:** Verilog-axis(Verilog AXI Stream Components): https://github.com/alexforencich/verilog-axis/commit/0b2066abe3d8983a120cb8afe598c2710f2e5be6
+For more details, refer to the documentation in Ma et al.'s artifact about this bug: 
+https://github.com/ngernest/hardware-bugbase/blob/04250b9f01e5cf40e64a7d3bb271daf69f583107/d11-failure-to-update-frame-fifo/README.md
 
-The bug is caused by failing to reset signal drop_frame and wr_ptr_cur. After a reset, these variables will keep the old value, thus causing erreneous behavior.
+All Verilog files in this folder are taken from Ma et al.'s artifact, and all `.fst` waveform files were obtained using the build system in their artifact.
 
-### Synthetic Code
-```verilog
-
-always @(posedge clk or posedge rst) begin
-    if (rst) begin
-        wr_ptr <= 0;
-        // @@@Bug here: should have wr_ptr_cur <= 0;
-        // @@@Bug here: should have drop_frame <= 0;
-    end else if (write) begin
-        if (full | full_cur | drop_frame) begin
-            // buffer full, hold current pointer, drop packet at end
-            drop_frame <= 1;
-            if (input_axis_tlast) begin
-                wr_ptr_cur <= wr_ptr;
-                drop_frame <= 0;
-            end
-        end else begin
-            mem[wr_ptr_cur[ADDR_WIDTH-1:0]] <= data_in;
-            wr_ptr_cur <= wr_ptr_cur + 1;
-            if (input_axis_tlast) begin
-                if (input_axis_tuser) begin
-                    // bad packet, reset write pointer
-                    wr_ptr_cur <= wr_ptr;
-                end else begin
-                    // good packet, push new write pointer
-                    wr_ptr <= wr_ptr_cur + 1;
-                end
-            end
-        end
-    end
-end
-```
+- `d11_buggy.v`: Buggy AXI-Stream Verilog implementation 
+- `d11_fixed.v`: Fixed AXI-Stream Verilog implementation 
+- `d11_buggy.fst`, `d11_fixed.fst`: Waveforms corresponding to the buggy/fixed implementations 
+- `d11_tb.v`: Verilog testbench dependency for the DUT

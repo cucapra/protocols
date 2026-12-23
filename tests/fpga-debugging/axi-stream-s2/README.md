@@ -7,7 +7,7 @@ from which the source files originate: https://zipcpu.com/dsp/2020/04/20/axil2ax
 
 A more detailed description of the bug is at the bottom of this README. 
 
-All Verilog files are taken from Ma et al.'s artifact, and all `.fst` waveform files were obtained using the build system in their artifact.
+All Verilog files in this folder are taken from Ma et al.'s artifact, and all `.fst` waveform files were obtained using the build system in their artifact.
 
 - `s2_buggy.v`: Buggy AXI-Stream Verilog implementation 
 - `s2_fixed.v`: Fixed AXI-Stream Verilog implementation 

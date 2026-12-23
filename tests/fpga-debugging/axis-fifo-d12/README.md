@@ -1,6 +1,6 @@
 # D12 - Failure-to-Update - Frame FIFO
 
-This README was taken from: https://github.com/efeslab/hardware-bugbase/tree/bugs/d12-failure-to-update-frame-fifo
+Note: This README was taken from Ma et al.'s artifact: https://github.com/efeslab/hardware-bugbase/tree/bugs/d12-failure-to-update-frame-fifo
 
 **Source:** Verilog-axis(Verilog AXI Stream Components): https://github.com/alexforencich/verilog-axis/commit/a9c04a465150ae5fc9cd8f32906213d9ba9afb06
 
