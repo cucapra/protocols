@@ -13,7 +13,6 @@ To quickly test that the artifact works on your machine, we recommend going thro
 - [Obtaining Waveform Files](#obtaining-waveform-files) (estimated 5 minutes)
 - [Artifact Setup](#artifact-setup) (estimated 5 minutes)
 
-
 ## Installation
 
 We provide three ways to install all dependencies required for this artifact. 
@@ -106,19 +105,28 @@ $ cargo install --git https://github.com/Nikil-Shyamsunder/runt.git
 
 Runt compares the output of our tools to expected outputs stored in dedicated `.expect` files. 
 
+## Obtaining the waveform for our largest Wishbone benchmark
 
-## Obtaining Waveform Files
+Our largest Wishbone benchmark (`examples/wishbone/ethmac.fst`, 115 MB) is a waveform containing over 31 million clock cycles
+which can only be obtained via [Git Large File Storage (LFS)](https://git-lfs.com), unless you are using the provided Docker container (see the note below). 
 
-To obtain the waveform files required for the artifact, first install Git LFS, then `pull` using `git lfs`. 
-Instructions for doing so are as follows:
+> [!NOTE]
+> If you installed dependencies following the [Installation via Docker](#installation-via-docker) option above,
+> you can skip this section and proceed directly to the next section, [Artifact Setup](#artifact-setup).
+> This is because we have already included the waveform file for the largest Wishbone benchmark directly 
+> in the Docker image. 
+
+To obtain the waveform file for this Wishbone benchmark, follow these instructions:
+
+1. First, install Git LFS following the instructions at this link: https://github.com/git-lfs/git-lfs#installing
+(Follow the instructions that suit your operating system)
+
+2. Then, from the root of this repository, run these commands:
 
 ```sh
-$ brew install git-lfs
 $ git lfs install
 $ git lfs pull  # This downloads the actual waveform files
 ```
-
-**TODO**: figure out how to get these waveform files into the Docker container since its not a Git repo (git lfs doesn't work)
 
 ## Artifact Setup
 
@@ -151,7 +159,6 @@ If everything works, the output from the testing harness should indicate all tes
 > ```
 > 
 > This command should complete successfully with no compilation errors.
-
 
 
 ### Measure Lines of Code (LoC) for Paso protocols for various hardware designs (Reproduce Tables 1 and 3)
@@ -501,7 +508,8 @@ error: [add@0] executing step 0 of the transaction: 00000002 != 00000000
    │   ^^^^^^^^^^^^^^^ [add@0] executing step 0 of the transaction: 00000002 != 00000000
 ```
 
-To understand why this error occurs, it is helpful to inspect the waveform using a waveform viewer like Surfer.
+To understand why this error occurs, it is helpful to inspect the waveform using a waveform viewer. 
+We recommend using [Surfer](https://surfer-project.org), an open source waveform viewer that works in a web browser.
 
 Open [https://app.surfer-project.org](https://app.surfer-project.org) in a web browser 
 to access the Surfer web UI, click `File -> Open File`, and upload the file 
