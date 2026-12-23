@@ -159,7 +159,7 @@ This runs all unit tests and snapshot tests in our codebase, checking that your 
 $ just test; echo "Exit code: $?"
 ```
 
-(Note: `just test` runs `cargo test` under the hood: `cargo test` recompiles the Rust code as it also needs to compile testing code in addition. As a heads-up, later in the artifact instructions, we will need to recompile the Rust code again with compiler optimizations enabled prior to conducting performance measurements.)
+(Note: `just test` runs `cargo test` under the hood: `cargo test` recompiles the Rust code in "test" mode, as it also needs to compile extra testing harness code in addition to the Rust library code. As a heads-up, later on in the artifact instructions, we will need to recompile the Rust code again with compiler optimizations enabled (via `cargo build --release`) prior to conducting performance measurements.)
 
 If everything works, the output from the testing harness should indicate all tests pass, and the `just test; echo "Exit code: $?"` command above should print `Exit code: 0` at the very end. 
 
