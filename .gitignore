@@ -47,4 +47,5 @@ scripts/__pycache__/
 
 # Ignore temporary files created during AE 
 artifact_evaluation_scripts/__pycache__/
+artifact_evaluation_scripts/plots/
 tables/
