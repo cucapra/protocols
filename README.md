@@ -354,23 +354,30 @@ Run the following command from the root of the repository:
 ```sh
 $ ./target/release/reconstruct -p examples/wishbone/wishbone.prot -p examples/wishbone/antmicro_litex.prot \
   --wave tests/antmicro/sram_incrementing/test_sram_incrementing_16_0_2.fst \
-  --instances tb.dut:LitexWishbone --display-hex
+  --instances tb.dut:LitexWishbone --display-hex --show-waveform-time --time-unit ns
 ```
 
-In the reconstructor output (printed to stdout), we should see the following:
+In stdout, you should see the following output from the reconstructor:
 
 ```
+// trace 0
+trace {
+    reset();  // [time: 20ns -> 30ns]
+    reset();  // [time: 30ns -> 40ns]
+    reset();  // [time: 40ns -> 50ns]
+}
 error: [read_burst_increment_wrap_8@41] executing step 9 of the transaction: 04000008 != 04000000
     ┌─ examples/wishbone/wishbone.prot:489:9
     │
 489 │         self.ADR := start_addr[31:5] ## (start_addr[4:2] + iter_count::<u3>()) ## start_addr[1:0];
     │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [read_burst_increment_wrap_8@41] executing step 9 of the transaction: 04000008 != 04000000
 ```
+(Rest of error message omitted for brevity)
 
 Compare this error message with Figure 8 in the paper: they should look relatively similar. Crucially, in both error messages, the reconstructor fails at the same line in the protocol definition with the same signal values (04000000 vs 04000008).
 
-The key difference is that Figure 8 in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), whereas the artifact error message reports it using a more compact notation (`04000008 != 04000000`). Additionally, Figure 8 in the paper represents the timestamp in the waveform at which the reconstructor failed ("500ns"), whereas the artifact's error message represents the clock cycle within the transaction during which the error occurred ("step 9"). 
-
+The key difference is that Figure 8 in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), whereas the artifact error message reports it using a more compact notation (`04000008 != 04000000`). Additionally, Figure 8 in the paper represents the timestamp in the waveform at which the reconstructor failed ("500ns"), whereas whereas the artifact's output displays transactions that were inferred succesfully (along with their timestamps) prior to the erroring transaction,
+followed by the error message.
 
 ### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Reproduce Figure 9)
 
@@ -408,20 +415,32 @@ $ ./target/release/reconstruct -p tests/fpga-debugging/axi-stream-s2/s2.prot --w
   --instances TOP.testbench.UUT:AXISManager --sample-posedge TOP.testbench.UUT.M_AXIS_ACLK --show-waveform-time --time-unit ns
 ```
 
-In the reconstructor output (in stdout), you should see the following error message:
+In stdout, you should see the following output from the reconstructor:
 
 ```
+// trace 0
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+    recv(1, 15, 0, 0);  // [time: 12.5ns -> 887.5ns]
+    recv(2, 15, 0, 0);  // [time: 887.5ns -> 912.5ns]
+    recv(3, 15, 0, 0);  // [time: 912.5ns -> 937.5ns]
+    recv(4, 15, 0, 0);  // [time: 937.5ns -> 962.5ns]
+    recv(5, 15, 0, 0);  // [time: 962.5ns -> 987.5ns]
+    recv(6, 15, 0, 0);  // [time: 987.5ns -> 1012.5ns]
+}
 error: [recv@411?] executing step 1 of the transaction: 1 != 0
    ┌─ tests/fpga-debugging/axi-stream-s2/s2.prot:50:7
    │
 50 │       assert_eq(DUT.M_AXIS_TLAST, is_last);
    │       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [recv@411?] executing step 1 of the transaction: 1 != 0
 ```
+(Rest of error message omitted for brevity)
 
 Compare this error message with Figure 9a in the paper: they should look relatively similar. Crucially, in both error messages, the reconstructor fails at the same line in the protocol definition with the same signal values (1 vs 0).
 
 The key difference is that Figure 9a in the paper omits line numbers, uses simplified variable names, and represents the error using English ("expected DUT.tlast = 0 but got DUT.tlast = 1"), 
-whereas the artifact error message uses a more compact notation ("1 != 0"). Additionally, Figure 9a in the paper represents the timestamp in the waveform at which the reconstructor failed ("1037.5 ns"), whereas the artifact's error message represents the clock cycle within the transaction during which the error occurred ("step 1").  
+whereas the artifact error message uses a more compact notation ("1 != 0"). Additionally, Figure 9a in the paper represents the precise timestamp in the waveform at which the reconstructor failed ("1037.5 ns"), whereas the artifact's output displays transactions that were inferred succesfully (along with their timestamps) prior to the erroring transaction,
+followed by the error message.
 
 
 Then, run the reconstructor on the fixed waveform (also from the repository root):
