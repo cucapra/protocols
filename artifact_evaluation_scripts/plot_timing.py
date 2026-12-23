@@ -33,61 +33,62 @@ WB_READER = "wb_reader_timing_aggregate_data.csv"
 WB_WRITER = "wb_writer_timing_aggregate_data.csv"
 ETHMAC = "ethmac_timing_aggregate_data.csv"
 
+# Matplotlib legends for the two line plots in the figure
 PANELS: list[dict[str, Any]] = [
     {
         "x": "cycles_thousands",
-        "title": "Wishbone Stream Reader/Writer Manager/Subordinate",
+        "title": "Wishbone Stream",
         "xlabel": "Clock cycles processed (thousands)",
         "series": [
-            (WB_READER, "data_full", BLUE, SOLID, "17 protocols, reader manager"),
+            (WB_READER, "data_full", BLUE, SOLID, "17 protocols, Read Data"),
             (
                 WB_READER,
                 "control_full",
                 BLUE,
                 DASHED,
-                "17 protocols, reader subordinate",
+                "17 protocols, Read Control",
             ),
             (
                 WB_WRITER,
                 "data_full",
                 BLUE,
                 DASHDOT,
-                "17 protocols, writer manager",
+                "17 protocols, Write Data",
             ),
             (
                 WB_WRITER,
                 "control_full",
                 BLUE,
                 DOTTED,
-                "17 protocols, writer subordinate",
+                "17 protocols, Write Control",
             ),
             (
                 WB_READER,
                 "data_reduced",
                 GREEN,
                 SOLID,
-                "3 protocols, reader manager",
+                "3 protocols, Read Data",
             ),
             (
                 WB_READER,
                 "control_reduced",
                 GREEN,
                 DASHED,
-                "4 protocols, reader subordinate",
+                "4 protocols, Read Control",
             ),
             (
                 WB_WRITER,
                 "data_reduced",
                 GREEN,
                 DASHDOT,
-                "3 protocols, writer manager",
+                "3 protocols, Write Data",
             ),
             (
                 WB_WRITER,
                 "control_reduced",
                 GREEN,
                 DOTTED,
-                "4 protocols, writer subordinate",
+                "4 protocols, Write Control",
             ),
         ],
         "legend_cols": 2,
@@ -95,7 +96,7 @@ PANELS: list[dict[str, Any]] = [
     },
     {
         "x": "cycles_millions",
-        "title": "OpenCores Ethernet Wishbone Interface",
+        "title": "OpenCores Ethernet",
         "xlabel": "Clock cycles processed (millions)",
         "series": [
             (ETHMAC, "full", BLUE, SOLID, "All 17 Wishbone Protocols"),
@@ -206,10 +207,9 @@ def main():
     fig.tight_layout(pad=0.3, h_pad=1.1)
 
     os.makedirs(IMG_DIR, exist_ok=True)
-    for ext in ("pdf", "svg"):
-        path = f"{IMG_DIR}/{OUTPUT_PLOT_FILESTEM}.{ext}"
-        fig.savefig(path)
-        print(f"Wrote to {path}")
+    path = f"{IMG_DIR}/{OUTPUT_PLOT_FILESTEM}.pdf"
+    fig.savefig(path)
+    print(f"Wrote to {path}")
 
 
 if __name__ == "__main__":
