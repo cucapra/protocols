@@ -42,7 +42,8 @@ commands=(
   "$RECONSTRUCTOR -p $WB/wishbone.prot $ETHMAC_ARGS"
 )
 
-echo "Capturing output in $OUTDIR ..."
+echo "Capturing output in $OUTDIR"
+echo "Inferring transaction traces from the following Wishbone benchmarks:"
 for i in "${!names[@]}"; do
   name="${names[$i]}"
   cmd="${commands[$i]}"
@@ -52,7 +53,7 @@ for i in "${!names[@]}"; do
   fi
 done
 
-echo "Running hyperfine for timing ..."
+echo "Now measuring wall-clock time across 10 runs for each Wishbone benchmark ..."
 hyperfine_args=(--warmup 1 --min-runs 10 --ignore-failure --export-json "$OUTDIR/timings.json" --export-markdown "$OUTDIR/timings.md")
 for name in "${names[@]}"; do
   hyperfine_args+=(-n "$name")
