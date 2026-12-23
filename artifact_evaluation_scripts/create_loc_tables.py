@@ -62,7 +62,13 @@ table1_rows = [
 ]
 
 table3_rows = [
-    TableRow("axi-lite-s1", ["tests/fpga-debugging/axi-lite-s1/s1_fixed.prot"]),
+    TableRow(
+        "axi-lite-s1",
+        [
+            "tests/fpga-debugging/axi-lite-s1/s1_write.prot",
+            "tests/fpga-debugging/axi-lite-s1/s1_read.prot",
+        ],
+    ),
     TableRow("axi-stream-s2", ["tests/fpga-debugging/axi-stream-s2/s2.prot"]),
     TableRow("axis-adapter-s3", ["tests/fpga-debugging/axis-adapter-s3/s3.prot"]),
     TableRow("axi-burst-s4", ["tests/fpga-debugging/axi-burst-s4/s4_fixed.prot"]),

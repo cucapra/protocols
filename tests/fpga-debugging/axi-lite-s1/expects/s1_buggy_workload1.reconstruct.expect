@@ -1,65 +1,82 @@
 // trace 0
 trace {
-    idle();  // [time: 0ns -> 25ns]
-    write_stalled(64, 2147483648, 0);  // [time: 25ns -> 75ns]
-    write_stalled(64, 2147483648, 0);  // [time: 75ns -> 100ns]
+    reset();  // [time: 0ns -> 12.5ns]
+    write_stalled(64, 2147483648, 1);  // [time: 12.5ns -> 87.5ns]
+}
+error: [write@40!] executing step 1 of the transaction: 1 != 0
+   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:58:5
+   │
+58 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write@40!] executing step 1 of the transaction: 1 != 0
+
+
+error: [write_stalled@40!] executing step 1 of the transaction: 1 != 0
+    ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:112:5
+    │
+112 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
+    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write_stalled@40!] executing step 1 of the transaction: 1 != 0
+
+// trace 2
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+}
+
+error: [write@11?1!1?] executing step 4 of the transaction: 1 != 0
+   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:81:9
+   │
+81 │         assert_eq(DUT.S_AXI_AWREADY, 1'b0);
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write@11?1!1?] executing step 4 of the transaction: 1 != 0
+
+// trace 3
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+    idle();  // [time: 12.5ns -> 37.5ns]
+}
+
+error: [write@20!1?] executing step 3 of the transaction: 1 != 0
+   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:81:9
+   │
+81 │         assert_eq(DUT.S_AXI_AWREADY, 1'b0);
+   │         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write@20!1?] executing step 3 of the transaction: 1 != 0
+
+// trace 4
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+    idle();  // [time: 12.5ns -> 37.5ns]
+    write_stalled(64, 2147483648, 0);  // [time: 37.5ns -> 87.5ns]
+}
+
+error: [write@40!] executing step 1 of the transaction: 1 != 0
+   ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:58:5
+   │
+58 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
+   │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write@40!] executing step 1 of the transaction: 1 != 0
+
+
+error: [write_stalled@40!] executing step 1 of the transaction: 1 != 0
+    ┌─ tests/fpga-debugging/axi-lite-s1/s1_write.prot:112:5
+    │
+112 │     assert_eq(DUT.S_AXI_BVALID, 1'b0);
+    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ [write_stalled@40!] executing step 1 of the transaction: 1 != 0
+
+// trace 0
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+    idle();  // [time: 12.5ns -> 37.5ns]
+    read_v1(64, 0);  // [time: 37.5ns -> 112.5ns]
+    idle();  // [time: 112.5ns -> 137.5ns]
+    idle();  // [time: 137.5ns -> 162.5ns]
+    idle();  // [time: 162.5ns -> 162.5ns]
 }
 
 // trace 1
 trace {
-    write_stalled(64, 2147483648, 1);  // [time: 0ns -> 75ns]
-    write_stalled(64, 2147483648, 0);  // [time: 75ns -> 100ns]
+    reset();  // [time: 0ns -> 12.5ns]
+    idle();  // [time: 12.5ns -> 37.5ns]
+    read_v2(64, 0, 0);  // [time: 37.5ns -> 112.5ns]
+    idle();  // [time: 112.5ns -> 137.5ns]
+    idle();  // [time: 137.5ns -> 162.5ns]
+    idle();  // [time: 162.5ns -> 162.5ns]
 }
-// trace 0
-trace {
-    idle();  // [time: 0ns -> 25ns]
-    read_v1(64, 0);  // [time: 25ns -> 100ns]
-}
-error: [read_v2@4] executing step 0 of the transaction: 0 != 1
-    ┌─ tests/fpga-debugging/axi-lite-s1/s1_buggy_workload_1.prot:161:5
-    │
-161 │     DUT.S_AXI_ARVALID := 1'b1;
-    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^ [read_v2@4] executing step 0 of the transaction: 0 != 1
-
-
-error: [read_v1@4] executing step 0 of the transaction: 0 != 1
-    ┌─ tests/fpga-debugging/axi-lite-s1/s1_buggy_workload_1.prot:124:5
-    │
-124 │     DUT.S_AXI_ARVALID := 1'b1;
-    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^ [read_v1@4] executing step 0 of the transaction: 0 != 1
-
-
-error: [idle@4] executing step 0 of the transaction: 1 != 0
-    ┌─ tests/fpga-debugging/axi-lite-s1/s1_buggy_workload_1.prot:108:5
-    │
-108 │     DUT.S_AXI_RREADY  := 1'b0;
-    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^ [idle@4] executing step 0 of the transaction: 1 != 0
-
-// trace 3
-trace {
-    idle();  // [time: 0ns -> 25ns]
-    read_v2(64, 0, 0);  // [time: 25ns -> 100ns]
-}
-
-error: [read_v2@4] executing step 0 of the transaction: 0 != 1
-    ┌─ tests/fpga-debugging/axi-lite-s1/s1_buggy_workload_1.prot:161:5
-    │
-161 │     DUT.S_AXI_ARVALID := 1'b1;
-    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^ [read_v2@4] executing step 0 of the transaction: 0 != 1
-
-
-error: [read_v1@4] executing step 0 of the transaction: 0 != 1
-    ┌─ tests/fpga-debugging/axi-lite-s1/s1_buggy_workload_1.prot:124:5
-    │
-124 │     DUT.S_AXI_ARVALID := 1'b1;
-    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^ [read_v1@4] executing step 0 of the transaction: 0 != 1
-
-
-error: [idle@4] executing step 0 of the transaction: 1 != 0
-    ┌─ tests/fpga-debugging/axi-lite-s1/s1_buggy_workload_1.prot:108:5
-    │
-108 │     DUT.S_AXI_RREADY  := 1'b0;
-    │     ^^^^^^^^^^^^^^^^^^^^^^^^^^ [idle@4] executing step 0 of the transaction: 1 != 0
-
 ---CODE---
 1

@@ -1,12 +1,33 @@
 // trace 0
 trace {
-    idle();  // [time: 0ns -> 25ns]
-    write(64, 2147483648, 0, 0);  // [time: 25ns -> 100ns]
+    reset();  // [time: 0ns -> 12.5ns]
+    write_stalled(64, 2147483648, 1);  // [time: 12.5ns -> 87.5ns]
+}
+
+// trace 1
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+    idle();  // [time: 12.5ns -> 37.5ns]
+    write_stalled(64, 2147483648, 0);  // [time: 37.5ns -> 87.5ns]
+}
+
+// trace 2
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+    idle();  // [time: 12.5ns -> 37.5ns]
+    write(64, 2147483648, 0, 0, 0);  // [time: 37.5ns -> 112.5ns]
+}
+
+// trace 3
+trace {
+    reset();  // [time: 0ns -> 12.5ns]
+    write(64, 2147483648, 0, 1, 0);  // [time: 12.5ns -> 112.5ns]
 }
 // trace 0
 trace {
-    idle();  // [time: 0ns -> 25ns]
-    read_v2(68, 0, 1);  // [time: 25ns -> 125ns]
-    idle();  // [time: 125ns -> 150ns]
-    idle();  // [time: 150ns -> 150ns]
+    reset();  // [time: 0ns -> 12.5ns]
+    idle();  // [time: 12.5ns -> 37.5ns]
+    read_v2(68, 0, 1);  // [time: 37.5ns -> 137.5ns]
+    idle();  // [time: 137.5ns -> 162.5ns]
+    idle();  // [time: 162.5ns -> 162.5ns]
 }

@@ -1,0 +1,118 @@
+struct WriteSubordinate {
+    in  S_AXI_ARESETN: u1,
+    
+    // Write address channel
+    in  S_AXI_AWVALID: u1,
+    in  S_AXI_AWADDR: u7,
+    out S_AXI_AWREADY: u1,
+
+    // Write data channel
+    in  S_AXI_WVALID: u1,
+    in  S_AXI_WDATA: u32,
+    out S_AXI_WREADY: u1,
+
+    // Write response channel
+    in  S_AXI_BREADY: u1,
+    out S_AXI_BVALID: u1,
+    out S_AXI_BRESP: u2,
+}
+
+prot reset<DUT: WriteSubordinate>() {
+    // Active-low reset
+    DUT.S_AXI_ARESETN := 1'b0;
+    step();
+}
+
+#[idle]
+prot idle<DUT: WriteSubordinate>() {
+    DUT.S_AXI_ARESETN := 1'b1;
+    DUT.S_AXI_AWVALID := 1'b0;
+    DUT.S_AXI_AWADDR  := X;
+    DUT.S_AXI_WVALID  := 1'b0;
+    DUT.S_AXI_WDATA   := X;
+    step();
+}
+
+prot write<DUT: WriteSubordinate>(addr: u7, data: u32, resp: u2, n1: uint, n2: uint) {
+    DUT.S_AXI_ARESETN := 1'b1;
+    repeat n1 iterations {
+        DUT.S_AXI_AWVALID := 1'b0;
+        step();
+    }
+    DUT.S_AXI_AWVALID := 1'b1;
+    DUT.S_AXI_AWADDR := addr;
+
+    DUT.S_AXI_WVALID := 1'b1;
+    DUT.S_AXI_WDATA := data;
+
+    // technically this should be `while !AWREADY && !WREADY { step() }`
+    // but our DSL doesn't have `&&`. Without loss of generality,
+    // we wait for AWREADY to become 1
+    while !(DUT.S_AXI_AWREADY == 1'b1) {
+        step();
+    }
+    // Assuming AWREADY & WREADY become 1 together
+    // (this is allowed in the AXI spec and the DUT exhibits this behavior)
+    assert_eq(DUT.S_AXI_WREADY, 1'b1);
+
+    // No valid response yet
+    assert_eq(DUT.S_AXI_BVALID, 1'b0);
+
+    step();
+
+    // Remove constraints on AWVALID and WVALID
+    DUT.S_AXI_AWVALID := X;
+    DUT.S_AXI_WVALID := X;
+    DUT.S_AXI_AWADDR := X;
+    DUT.S_AXI_WDATA := X;
+
+    // Wait for BVALID to become 1
+    while !(DUT.S_AXI_BVALID == 1'b1) {
+        step();
+    }
+    // BVALID is now 1
+    // Wait for some no. of cycles before BREADY becomes 1
+    repeat n2 iterations {
+        step();
+        // BVALID must remain stable after it becomes 1
+        assert_eq(DUT.S_AXI_BVALID, 1'b1);
+
+        // We have to forbid a second write transcation from happening while
+        // we are still waiting for the response for the first transaction
+        assert_eq(DUT.S_AXI_AWREADY, 1'b0);
+    }
+    DUT.S_AXI_BREADY := 1'b1;
+    assert_eq(DUT.S_AXI_BRESP, resp);
+    step();
+}
+
+// A write request where there is no response
+prot write_stalled<DUT: WriteSubordinate>(addr: u7, data: u32, n: uint) {
+    DUT.S_AXI_ARESETN := 1'b1;
+    repeat n iterations {
+        DUT.S_AXI_AWVALID := 1'b0;
+        step();
+    }
+    DUT.S_AXI_AWVALID := 1'b1;
+    DUT.S_AXI_AWADDR := addr;
+
+    DUT.S_AXI_WVALID := 1'b1;
+    DUT.S_AXI_WDATA := data;
+
+    // technically this should be `while !AWREADY && !WREADY { step() }`
+    // but our DSL doesn't have `&&`. Without loss of generality,
+    // we wait for AWREADY to become 1
+    while !(DUT.S_AXI_AWREADY == 1'b1) {
+        step();
+    }
+    // Assuming AWREADY & WREADY become 1 together
+    // (this is allowed in the AXI spec and the DUT exhibits this behavior)
+    assert_eq(DUT.S_AXI_WREADY, 1'b1);
+
+    // There is no valid response, so BVALID is 0
+    assert_eq(DUT.S_AXI_BVALID, 1'b0);
+
+    step();
+}
+
+

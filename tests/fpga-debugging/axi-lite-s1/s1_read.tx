@@ -1,0 +1,5 @@
+trace {
+    reset();
+    read_v1(64, 0);
+    read_v2(68, 0, 1);
+}

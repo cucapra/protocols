@@ -376,6 +376,22 @@ TX_CASES = {
         "expect": "pass",
         "extra_args": ("--allow-branch-on-arg",),
     },
+    "tests/fpga-debugging/axi-lite-s1/s1_write.tx": {
+        "protocol": "tests/fpga-debugging/axi-lite-s1/s1_write.prot",
+        "verilog": (
+            "tests/fpga-debugging/axi-lite-s1/s1_fixed.v",
+        ),
+        "top": "xlnxdemo",
+        "expect": "pass",
+    },
+    "tests/fpga-debugging/axi-lite-s1/s1_read.tx": {
+        "protocol": "tests/fpga-debugging/axi-lite-s1/s1_read.prot",
+        "verilog": (
+            "tests/fpga-debugging/axi-lite-s1/s1_fixed.v",
+        ),
+        "top": "xlnxdemo",
+        "expect": "pass",
+    },
     "tests/fpga-debugging/axi-stream-s2/s2_fixed.tx": {
         "protocol": "tests/fpga-debugging/axi-stream-s2/s2.prot",
         "verilog": ("tests/fpga-debugging/axi-stream-s2/s2_fixed.v",),
@@ -790,7 +806,10 @@ BI_CASES = {
         ),
     },
     "tests.fpga-debugging.axi-lite-s1.s1_buggy": {
-        "protocol": "tests/fpga-debugging/axi-lite-s1/s1_buggy.prot",
+        "protocols": [
+            "tests/fpga-debugging/axi-lite-s1/s1_write.prot",
+            "tests/fpga-debugging/axi-lite-s1/s1_read.prot",
+        ],
         "wave": "tests/fpga-debugging/axi-lite-s1/s1_buggy_workload2.vcd",
         "instances": (
             "TOP.testbench.UUT:WriteSubordinate",
@@ -807,7 +826,10 @@ BI_CASES = {
         ),
     },
     "tests.fpga-debugging.axi-lite-s1.s1_buggy_workload_1": {
-        "protocol": "tests/fpga-debugging/axi-lite-s1/s1_buggy_workload_1.prot",
+        "protocols": [
+            "tests/fpga-debugging/axi-lite-s1/s1_write.prot",
+            "tests/fpga-debugging/axi-lite-s1/s1_read.prot",
+        ],
         "wave": "tests/fpga-debugging/axi-lite-s1/s1_buggy_workload1.vcd",
         "instances": (
             "TOP.testbench.UUT:WriteSubordinate",
@@ -824,7 +846,10 @@ BI_CASES = {
         ),
     },
     "tests.fpga-debugging.axi-lite-s1.s1_fixed": {
-        "protocol": "tests/fpga-debugging/axi-lite-s1/s1_fixed.prot",
+        "protocols": [
+            "tests/fpga-debugging/axi-lite-s1/s1_write.prot",
+            "tests/fpga-debugging/axi-lite-s1/s1_read.prot",
+        ],
         "wave": "tests/fpga-debugging/axi-lite-s1/s1_fixed_workload2.vcd",
         "instances": (
             "TOP.testbench.UUT:WriteSubordinate",
@@ -841,7 +866,10 @@ BI_CASES = {
         ),
     },
     "tests.fpga-debugging.axi-lite-s1.s1_fixed_workload_1": {
-        "protocol": "tests/fpga-debugging/axi-lite-s1/s1_fixed_workload_1.prot",
+        "protocols": [
+            "tests/fpga-debugging/axi-lite-s1/s1_write.prot",
+            "tests/fpga-debugging/axi-lite-s1/s1_read.prot",
+        ],
         "wave": "tests/fpga-debugging/axi-lite-s1/s1_fixed_workload1.vcd",
         "instances": (
             "TOP.testbench.UUT:WriteSubordinate",

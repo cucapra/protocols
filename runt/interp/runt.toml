@@ -559,6 +559,24 @@ expect_name = "push_pop_identity_ok.interp.expect"
 cmd = "cd ../.. && target/debug/protocols-interp --color never --transactions tests/fifo/push_pop_identity_ok.tx --verilog tests/fifo/bsg_mem_1rw_sync.v tests/fifo/bsg_mem_1rw_sync_synth.v tests/fifo/bsg_circular_ptr.v tests/fifo/bsg_fifo_1rw_large.v tests/fifo/fifo_wrapper.v --protocol tests/fifo/fifo.prot --module fifo_wrapper 2>&1"
 
 [[tests]]
+name = "interp.tests_fpga_debugging_axi_lite_s1_s1_read.s1_read_interp"
+paths = [
+  "../../tests/fpga-debugging/axi-lite-s1/s1_read.tx",
+]
+expect_dir = "../../tests/fpga-debugging/axi-lite-s1/expects"
+expect_name = "s1_read.interp.expect"
+cmd = "cd ../.. && target/debug/protocols-interp --color never --transactions tests/fpga-debugging/axi-lite-s1/s1_read.tx --verilog tests/fpga-debugging/axi-lite-s1/s1_fixed.v --protocol tests/fpga-debugging/axi-lite-s1/s1_read.prot --module xlnxdemo 2>&1"
+
+[[tests]]
+name = "interp.tests_fpga_debugging_axi_lite_s1_s1_write.s1_write_interp"
+paths = [
+  "../../tests/fpga-debugging/axi-lite-s1/s1_write.tx",
+]
+expect_dir = "../../tests/fpga-debugging/axi-lite-s1/expects"
+expect_name = "s1_write.interp.expect"
+cmd = "cd ../.. && target/debug/protocols-interp --color never --transactions tests/fpga-debugging/axi-lite-s1/s1_write.tx --verilog tests/fpga-debugging/axi-lite-s1/s1_fixed.v --protocol tests/fpga-debugging/axi-lite-s1/s1_write.prot --module xlnxdemo 2>&1"
+
+[[tests]]
 name = "interp.tests_fpga_debugging_axi_stream_s2_s2_fixed.s2_fixed_interp"
 paths = [
   "../../tests/fpga-debugging/axi-stream-s2/s2_fixed.tx",
