@@ -39,7 +39,8 @@ This image also includes the large Wishbone benchmark waveform described in [Obt
 > [!IMPORTANT]
 > If you use Docker, you will need to increase the amount of memory the container is allowed to use via the settings. 
 > Based on our experience, around 14 GB of memory should be sufficient: less than that will cause certain benchmarks
-> to be killed before completing. 
+> to be killed before completing.
+>  
 > To increase the memory in the macOS Docker Desktop app, go to `Settings -> Resources`,
 > raise the limit to at least 14 GB, apply the change, then restart Docker.
 > For Docker on other operating systems, consult these instructions on how to increase the memory limit: 
@@ -189,6 +190,21 @@ $ yosys -QT -p 'help write_btor'
 
 If all the commands above succeed, then you have successfully manually installed the appropriate version of Yosys!
 
+#### 7. Git LFS 
+
+[Git Large File Storage (Git LFS)](https://git-lfs.com) 
+is needed to obtain the waveform file for our largest Wishbone benchmark.
+
+Install Git LFS following the instructions at this link: https://github.com/git-lfs/git-lfs#installing
+(Follow the instructions that suit your operating system.)
+
+Run the following command to make sure Git LFS has been installed:
+
+```sh
+# This should print out the version number of your Git LFS installation
+$ git lfs --version
+```
+
 ## Obtaining the waveform for our largest Wishbone benchmark
 
 Our largest Wishbone benchmark (`examples/wishbone/ethmac.fst`, 115 MB) is a `.fst` waveform file containing over 31 million clock cycles
@@ -200,15 +216,9 @@ which can only be obtained via [Git Large File Storage (LFS)](https://git-lfs.co
 > This is because we have already included the waveform file for the largest Wishbone benchmark directly 
 > in the Docker image. 
 
-To obtain the waveform file for this Wishbone benchmark, follow these instructions:
-
-1. First, install Git LFS following the instructions at this link: https://github.com/git-lfs/git-lfs#installing
-(Follow the instructions that suit your operating system)
-
-2. Then, from the root of this repository, run these commands:
+To obtain the waveform file for this Wishbone benchmark, run these commands from the root of this repository:
 
 ```sh
-$ git lfs install
 $ git lfs pull  # This downloads the actual waveform file
 ```
 
