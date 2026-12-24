@@ -28,7 +28,7 @@ We have tested this artifact with the following versions of these dependencies:
 - Yosys 0.52
 - Just 1.55.1
 - Runt 0.4.1
-- Hyperfine 1.20.0
+- Hyperfine 1.19.0
 - Bash (pre-installed on macOS and most major Linux distributions)
 
 ### Installation via Docker 
