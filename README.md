@@ -17,8 +17,8 @@ To quickly test that the artifact works on your machine, we recommend going thro
 
 We provide three ways to install all dependencies required for this artifact. 
 Feel free to pick your preferred installation method and navigate to the appropriate section of the instructions:
-- [Installation via shell script](#installation-via-shell-script)
-- [Installation via Docker](#installation-via-docker)
+- [Installation via Docker](#installation-via-docker) (Recommended, includes all dependencies)
+- [Installation via shell script](#installation-via-shell-script) (Note: manual installation is still required for some dependencies even if the shell script is used)
 - [Manual installation](#manual-installation) 
 
 We have tested this artifact with the following versions of these dependencies:
@@ -30,15 +30,6 @@ We have tested this artifact with the following versions of these dependencies:
 - Runt 0.4.1
 - Hyperfine 1.20.0
 - Bash (pre-installed on macOS and most major Linux distributions)
-
-### Installation via shell script
-To automatically install all required dependencies, run the [`./install.sh`](./install.sh) Bash script from the root of this repository. 
-
-Some notes about this script:
-- This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew / apt-get is not already installed. 
-- This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to avoid the script automatically installing Rust globally on artifact reviewers' machines).
-- This script creates a Python virtual environment using `uv`. 
-- The script assumes your operating system has Bash pre-installed. 
 
 ### Installation via Docker 
 
@@ -84,6 +75,29 @@ You can now proceed directly to the [Artifact Setup](#artifact-setup) section of
 in particular, on large benchmarks, the reconstructor may take longer than running locally on your machine, 
 which may influence any wall-clock time measurements.
 
+### Installation via shell script
+To automatically install most required dependencies, run the [`./install.sh`](./install.sh) Bash script from the root of this repository. 
+(We discuss dependencies which are *not* installed by this shell script below.)
+
+When this script completes, you should see the following message, indicating that most dependencies have been installed successfully:
+
+```sh
+Most dependencies installed. Now, install Yosys manually by following the README instructions.
+```
+
+Some notes about this script:
+- This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew / apt-get is not already installed. 
+- This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to avoid the script automatically installing Rust globally on artifact reviewers' machines).
+- This script creates a Python virtual environment using `uv`. 
+- The script assumes your operating system has Bash pre-installed. 
+
+> [!NOTE] 
+> The shell script does *not* install Yosys, as `apt-get` on some Linux releases installs a version of Yosys that is too old 
+> and does not support all features required by our artifact. 
+> Thus, Yosys needs to be installed manually after using the `./install.sh` shell script. 
+> If you just ran `./install.sh` and the script completed successfully, proceed now to the section on 
+> [manually installing Yosys](#6-yosys) in our instructions.
+
 ### Manual Installation
 Note: the instructions below assume a macOS environment with the Homebrew package manager installed. 
 On other operating systems, please install these dependencies using an appropriate package manager (e.g., `apt-get` for Linux).
@@ -127,11 +141,10 @@ $ uv sync
 Run the following (replace `brew` with another package manager if not on macOS):
 
 ```sh
-$ brew install yosys hyperfine just cloc
+$ brew install hyperfine just cloc
 ```
 
 This command installs: 
-- [Yosys](https://yosyshq.readthedocs.io/projects/yosys/en/latest/)
 - [Hyperfine](https://github.com/sharkdp/hyperfine), a command-line benchmarking tool
 - [Just](https://github.com/casey/just), a command runner
 - [cloc](https://github.com/AlDanial/cloc), for counting lines of code
@@ -145,6 +158,36 @@ $ cargo install --git https://github.com/Nikil-Shyamsunder/runt.git
 ```
 
 Runt compares the output of our tools to expected outputs stored in dedicated `.expect` files. 
+
+#### 6. Yosys 
+
+(Note: Yosys needs to be downloaded manually and not via a package manager. This is because in our experience,
+package managers on some versions of Linux will download versions of Yosys that are too old and 
+do not support all features required by our artifact.) 
+
+We will now install Yosys by obtaining the OSS CAD Suite. 
+Download [OSS CAD Suite version `2025-04-10` from GitHub](https://github.com/YosysHQ/oss-cad-suite-build/releases/tag/2025-04-10),
+selecting the appropriate version based on your machine's platform. 
+
+Then, follow the [OSS CAD Suite's instructions](https://github.com/YosysHQ/oss-cad-suite-build#installation) to put the binaries on your `PATH`.
+
+If you have installed Yosys successfully, you should be able to run the following Yosys commands without any issue:
+
+```sh
+# This should say 0.52+10
+$ yosys -V 
+
+# This should print out a help message 
+$ yosys -QT -p 'help dffunmap'
+
+# In the help message printed, -noopt should be one of the options
+$ yosys -QT -p 'help proc'          
+
+# In the help message printed, -x should be one of the options
+$ yosys -QT -p 'help write_btor'
+```
+
+If all the commands above succeed, then you have successfully manually installed the appropriate version of Yosys!
 
 ## Obtaining the waveform for our largest Wishbone benchmark
 
