@@ -45,7 +45,16 @@ Some notes about this script:
 We have prepared a Docker image where all required dependencies come pre-installed. 
 This image also includes the large Wishbone benchmark waveform described in [Obtaining the waveform for our largest Wishbone benchmark](#obtaining-the-waveform-for-our-largest-wishbone-benchmark) for convenience.
 
-To get started, run the following command from the root of the repository (this assumes you already have Docker installed):
+> [!IMPORTANT]
+> If you use Docker, you will need to increase the amount of memory the container is allowed to use via the settings. 
+> Based on our experience, around 14 GB of memory should be sufficient: less than that will cause certain benchmarks
+> to be killed before completing. 
+> To increase the memory in the macOS Docker Desktop app, go to `Settings -> Resources`,
+> raise the limit to at least 14 GB, apply the change, then restart Docker.
+> For Docker on other operating systems, consult these instructions on how to increase the memory limit: 
+> https://docs.docker.com/desktop/settings-and-maintenance/settings/
+
+Next, run the following command from the root of the repository (this assumes you already have Docker installed):
 
 ```sh
 # Remove --rm if you want the container to persist on exit
