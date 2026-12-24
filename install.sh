@@ -4,7 +4,7 @@
 # This script makes the following assumptions:
 # - We assume that a package manager (Homebrew / apt-get) is installed locally, erroring and exiting if not
 # - We assume that the user has Rust installed, erroring and exiting if not (we do this to avoid installing Rust globally on the user's machine).
-# - Moreover, this script does not install Yosys: Yoys needs to be installed manually for reasons detailed in the README.
+# - Moreover, this script does not install Yosys: Yosys needs to be installed manually for reasons detailed in the README.
 
 # Set exit code to non-zero if any command / any command in a pipeline fails 
 set -euo pipefail

@@ -177,7 +177,7 @@ If you have installed Yosys successfully, you should be able to run the followin
 # This should say 0.52+10
 $ yosys -V 
 
-# This should print out a help message 
+# This should print out a help message, not "No such command or cell type..."
 $ yosys -QT -p 'help dffunmap'
 
 # In the help message printed, -noopt should be one of the options
