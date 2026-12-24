@@ -106,8 +106,14 @@ When this script completes, you should see the following message, indicating tha
 Most dependencies installed. Now, install Yosys manually by following the README instructions.
 ```
 
-Note: if you are on Linux, after the script completes successfully, open a new terminal (this guarantees that `uv` is on your `PATH`) 
-and proceed using the new terminal.
+On Linux, after the script completes successfully, run the following command so that `uv` is on your `PATH`:
+
+```sh
+$ export PATH="$HOME/.local/bin:$PATH"
+```
+
+(On macOS, the command above is not necessary, as our installation script installs `uv` using Homebrew. 
+Tools installed via Homebrew should already be on your `PATH`, assuming Homebrew is set up properly.)
 
 If you have reached this point and the script completed successfully, proceed now to the section on [manually installing Yosys](#6-yosys) in our instructions.
 
