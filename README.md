@@ -77,8 +77,28 @@ in particular, on large benchmarks, the reconstructor may take longer than runni
 which may influence any wall-clock time measurements.
 
 ### Installation via shell script
-To automatically install most required dependencies, run the [`./install.sh`](./install.sh) Bash script from the root of this repository. 
-(We discuss dependencies which are *not* installed by this shell script below.)
+
+We provide a shell script that automatically installs *most* (but not all) dependencies required by our artifact. 
+(We discuss what still needs to be manually installed shortly.)
+
+> ![NOTE]
+> Before using our installation script to install dependencies, you should be aware of some assumptions this script makes and 
+> the installation script's limitations:
+> - This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew / > apt-get is not already installed. 
+> - This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to > avoid the script automatically installing Rust globally on artifact reviewers' machines).
+> - This script creates a Python virtual environment using `uv`. 
+> - The script assumes your operating system has Bash pre-installed. 
+> - This script does *not* install Yosys, as `apt-get` on some Linux releases installs a version of Yosys that is too old 
+>   and does not support all features required by our artifact. Thus, Yosys needs to be installed manually after using the installation script 
+>   (we include instructions on how to do this).
+
+If you wish to use this script to install most of our artifact's dependencies, follow these instructions:
+
+First, from the root of this repository, run the following script:
+
+```sh
+$ ./install.sh
+```
 
 When this script completes, you should see the following message, indicating that most dependencies have been installed successfully:
 
@@ -86,18 +106,10 @@ When this script completes, you should see the following message, indicating tha
 Most dependencies installed. Now, install Yosys manually by following the README instructions.
 ```
 
-Some notes about this script:
-- This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew / apt-get is not already installed. 
-- This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to avoid the script automatically installing Rust globally on artifact reviewers' machines).
-- This script creates a Python virtual environment using `uv`. 
-- The script assumes your operating system has Bash pre-installed. 
+Note: if you are on Linux, after the script completes successfully, open a new terminal (this guarantees that `uv` is on your `PATH`) 
+and proceed using the new terminal.
 
-> [!NOTE] 
-> The shell script does *not* install Yosys, as `apt-get` on some Linux releases installs a version of Yosys that is too old 
-> and does not support all features required by our artifact. 
-> Thus, Yosys needs to be installed manually after using the `./install.sh` shell script. 
-> If you just ran `./install.sh` and the script completed successfully, proceed now to the section on 
-> [manually installing Yosys](#6-yosys) in our instructions.
+If you have reached this point and the script completed successfully, proceed now to the section on [manually installing Yosys](#6-yosys) in our instructions.
 
 ### Manual Installation
 Note: the instructions below assume a macOS environment with the Homebrew package manager installed. 
