@@ -115,7 +115,7 @@ $ export PATH="$HOME/.local/bin:$PATH"
 (On macOS, the command above is not necessary, as our installation script installs `uv` using Homebrew. 
 Tools installed via Homebrew should already be on your `PATH`, assuming Homebrew is set up properly.)
 
-If you have reached this point and the script completed successfully, proceed now to the section on [manually installing Yosys](#6-yosys) in our instructions.
+If you have reached this point and the script completed successfully, proceed now to the section on [manually installing Yosys](#7-yosys) in our instructions.
 
 ### Manual Installation
 Note: the instructions below assume a macOS environment with the Homebrew package manager installed. 
@@ -178,7 +178,22 @@ $ cargo install --git https://github.com/Nikil-Shyamsunder/runt.git
 
 Runt compares the output of our tools to expected outputs stored in dedicated `.expect` files. 
 
-#### 6. Yosys 
+#### 6. Git LFS 
+
+[Git Large File Storage (Git LFS)](https://git-lfs.com) 
+is needed to obtain the waveform file for our largest Wishbone benchmark.
+
+Install Git LFS following the instructions at this link: https://github.com/git-lfs/git-lfs#installing
+(Follow the instructions that suit your operating system.)
+
+Run the following command to make sure Git LFS has been installed:
+
+```sh
+# This should print out the version number of your Git LFS installation
+$ git lfs --version
+```
+
+#### 7. Yosys 
 
 (Note: Yosys needs to be downloaded manually and not via a package manager. This is because in our experience,
 package managers on some versions of Linux will download versions of Yosys that are too old and 
@@ -206,22 +221,9 @@ $ yosys -QT -p 'help proc'
 $ yosys -QT -p 'help write_btor'
 ```
 
-If all the commands above succeed, then you have successfully manually installed the appropriate version of Yosys!
+If all the commands above succeed, then you have successfully manually installed the appropriate version of Yosys! 
 
-#### 7. Git LFS 
-
-[Git Large File Storage (Git LFS)](https://git-lfs.com) 
-is needed to obtain the waveform file for our largest Wishbone benchmark.
-
-Install Git LFS following the instructions at this link: https://github.com/git-lfs/git-lfs#installing
-(Follow the instructions that suit your operating system.)
-
-Run the following command to make sure Git LFS has been installed:
-
-```sh
-# This should print out the version number of your Git LFS installation
-$ git lfs --version
-```
+You can now proceed to the next section of our "kick the tyres" instructions, which includes obtaining the waveform file for our largest benchmark.
 
 ## Obtaining the waveform for our largest Wishbone benchmark
 
