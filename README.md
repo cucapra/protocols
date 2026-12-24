@@ -230,7 +230,8 @@ selecting the appropriate version based on your machine's platform.
 
 Then, follow the [OSS CAD Suite's instructions](https://github.com/YosysHQ/oss-cad-suite-build#installation) to put the binaries on your `PATH`.
 
-If you have installed Yosys successfully, you should be able to run the following Yosys commands without any issue:
+If you have installed Yosys successfully, you should be able to run the following Yosys commands without any issue:                
+(These commands check that all the Yosys features needed for our artifact are present in your Yosys installation.)
 
 ```sh
 # This should say 0.52+10
@@ -239,11 +240,11 @@ $ yosys -V
 # This should print out a help message, not "No such command or cell type..."
 $ yosys -QT -p 'help dffunmap'
 
-# In the help message printed, -noopt should be one of the options
-$ yosys -QT -p 'help proc'          
+# This should print a line containing `-noopt`  
+$ yosys -QT -p 'help proc' | grep -e '-noopt'
 
-# In the help message printed, -x should be one of the options
-$ yosys -QT -p 'help write_btor'
+# This should print a line containing `-x` 
+$ yosys -QT -p 'help write_btor' | grep -e '-x'
 ```
 
 If all the commands above succeed, then you have successfully manually installed the appropriate version of Yosys! 
