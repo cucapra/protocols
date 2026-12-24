@@ -454,7 +454,7 @@ error: [read_burst_increment_wrap_8@41] executing step 9 of the transaction: 040
 
 Compare this error message with Figure 8 in the paper: they should look relatively similar. Crucially, in both error messages, the reconstructor fails at the same line in the protocol definition with the same signal values (04000000 vs 04000008).
 
-The key difference is that Figure 8 in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), whereas the artifact error message reports it using a more compact notation (`04000008 != 04000000`). Additionally, Figure 8 in the paper represents the timestamp in the waveform at which the reconstructor failed ("500ns"), whereas whereas the artifact's output displays transactions that were inferred succesfully (along with their timestamps) prior to the erroring transaction,
+The key difference is that Figure 8 in the paper omits line numbers and represents the error using English ("expected DUT.addr = 0x04000000 but got 0x04000008"), whereas the artifact error message reports it using a more compact notation (`04000008 != 04000000`). Additionally, Figure 8 in the paper represents the timestamp in the waveform at which the reconstructor failed ("500ns"), whereas the artifact's output displays transactions that were inferred succesfully (along with their timestamps) prior to the erroring transaction,
 followed by the error message.
 
 ### Inspect Reconstructor Output for AXI-Stream Bugs from Ma et al.'s artifact (Reproduce Figure 9)
