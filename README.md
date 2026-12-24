@@ -81,9 +81,9 @@ which may influence any wall-clock time measurements.
 We provide a shell script that automatically installs *most* (but not all) dependencies required by our artifact. 
 (We discuss what still needs to be manually installed shortly.)
 
-> ![NOTE]
+> [!NOTE]
 > Before using our installation script to install dependencies, you should be aware of some assumptions this script makes and 
-> the installation script's limitations:
+> the installation script's limitations:             
 > - This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew / > apt-get is not already installed. 
 > - This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to > avoid the script automatically installing Rust globally on artifact reviewers' machines).
 > - This script creates a Python virtual environment using `uv`. 
