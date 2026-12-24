@@ -9,7 +9,7 @@ This repository contains the artifact for our ASPLOS 2027 paper. The artifact in
 
 ## Kick the Tyres
 To quickly test that the artifact works on your machine, we recommend going through the following steps:
-- [Installation](#installation) (estimated 30 minutes)
+- [Installation](#installation) (estimated 30 minutes to 1 hour)
 - [Obtaining the waveform for our largest Wishbone benchmark](#obtaining-the-waveform-for-our-largest-wishbone-benchmark) (estimated 5 minutes)
 - [Artifact Setup](#artifact-setup) (estimated 5 minutes)
 
@@ -34,7 +34,7 @@ We have tested this artifact with the following versions of these dependencies:
 ### Installation via Docker 
 
 We have prepared a Docker image where all required dependencies come pre-installed. 
-This image also includes the large Wishbone benchmark waveform described in [Obtaining the waveform for our largest Wishbone benchmark](#obtaining-the-waveform-for-our-largest-wishbone-benchmark) for convenience.
+This image also includes all waveform files required for our benchmarks.
 
 > [!IMPORTANT]
 > If you use Docker, you will need to increase the amount of memory the container is allowed to use via the settings. 
@@ -84,8 +84,8 @@ We provide a shell script that automatically installs *most* (but not all) depen
 > [!NOTE]
 > Before using our installation script to install dependencies, you should be aware of some assumptions this script makes and 
 > the installation script's limitations:             
-> - This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew / > apt-get is not already installed. 
-> - This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to > avoid the script automatically installing Rust globally on artifact reviewers' machines).
+> - This script only supports macOS (via Homebrew) and Debian-based Linux distros (with apt-get): it errors and exits immediately if Homebrew / apt-get is not already installed. 
+> - This script assumes that Rust is already installed on your system: it errors and exits immediately if Rust is not installed (we do this to avoid the script automatically installing Rust globally on artifact reviewers' machines).
 > - This script creates a Python virtual environment using `uv`. 
 > - The script assumes your operating system has Bash pre-installed. 
 > - This script does *not* install Yosys, as `apt-get` on some Linux releases installs a version of Yosys that is too old 
@@ -100,7 +100,7 @@ First, from the root of this repository, run the following script:
 $ ./install.sh
 ```
 
-When this script completes, you should see the following message, indicating that most dependencies have been installed successfully:
+If this script completes successfully, you should see the following message:
 
 ```sh
 Most dependencies installed. Now, install Yosys manually by following the README instructions.
@@ -115,7 +115,7 @@ $ export PATH="$HOME/.local/bin:$PATH"
 (On macOS, the command above is not necessary, as our installation script installs `uv` using Homebrew. 
 Tools installed via Homebrew should already be on your `PATH`, assuming Homebrew is set up properly.)
 
-If you have reached this point and the script completed successfully, proceed now to the section on [manually installing Yosys](#7-yosys) in our instructions.
+If you have reached this point and the script completed successfully, proceed straight to the section on [manually installing Yosys](#7-yosys) in our instructions.
 
 ### Manual Installation
 Note: the instructions below assume a macOS environment with the Homebrew package manager installed. 
@@ -178,10 +178,11 @@ $ cargo install --git https://github.com/Nikil-Shyamsunder/runt.git
 
 Runt compares the output of our tools to expected outputs stored in dedicated `.expect` files. 
 
-#### 6. Git LFS 
+#### 6. Git LFS and the Waveform File for our Largest Benchmark 
 
-[Git Large File Storage (Git LFS)](https://git-lfs.com) 
-is needed to obtain the waveform file for our largest Wishbone benchmark.
+Our largest Wishbone benchmark (`examples/wishbone/ethmac.fst`, 115 MB) is a `.fst` waveform file containing over 31 million clock cycles
+which can only be obtained via [Git Large File Storage (LFS)](https://git-lfs.com), unless you are using the provided Docker container or 
+ran our installation script from a Git clone of this repository (both of these automatically include this large `.fst` file).
 
 Install Git LFS following the instructions at this link: https://github.com/git-lfs/git-lfs#installing
 (Follow the instructions that suit your operating system.)
@@ -192,6 +193,30 @@ Run the following command to make sure Git LFS has been installed:
 # This should print out the version number of your Git LFS installation
 $ git lfs --version
 ```
+
+Next, to obtain the waveform file for this Wishbone benchmark, run these commands from the root of this repository:
+
+```sh
+# This is a one-time step to tell Git to use Git LFS
+$ git lfs install   
+
+# This command downloads the actual waveform file
+$ git lfs pull  
+```
+
+To double check that the waveform file was successfully pulled, run the following command from the repository root:
+
+```sh
+$ wc -c examples/wishbone/ethmac.fst
+```
+
+You should see something like the following:
+
+```
+114651196 examples/wishbone/ethmac.fst
+```
+
+This message indicates that `ethmac.fst` is approximately 115 MB, which is as expected! The waveform file is now available in your local environment.
 
 #### 7. Yosys 
 
@@ -223,39 +248,7 @@ $ yosys -QT -p 'help write_btor'
 
 If all the commands above succeed, then you have successfully manually installed the appropriate version of Yosys! 
 
-You can now proceed to the next section of our "kick the tyres" instructions, which includes obtaining the waveform file for our largest benchmark.
-
-## Obtaining the waveform for our largest Wishbone benchmark
-
-Our largest Wishbone benchmark (`examples/wishbone/ethmac.fst`, 115 MB) is a `.fst` waveform file containing over 31 million clock cycles
-which can only be obtained via [Git Large File Storage (LFS)](https://git-lfs.com), unless you are using Docker container provided (see the note below). 
-
-> [!NOTE]
-> If you installed dependencies following the [Installation via Docker](#installation-via-docker) option above,
-> you can skip this section and proceed directly to the next section, [Artifact Setup](#artifact-setup).
-> This is because we have already included the waveform file for the largest Wishbone benchmark directly 
-> in the Docker image. 
-
-To obtain the waveform file for this Wishbone benchmark, run these commands from the root of this repository:
-
-```sh
-$ git lfs pull  # This downloads the actual waveform file
-```
-
-To double check that the waveform file was successfully pulled, run the following command from the repository root:
-
-```sh
-$ wc -c examples/wishbone/ethmac.fst
-```
-
-You should see something like the following:
-
-```
-114651196 examples/wishbone/ethmac.fst
-```
-
-This message indicates that `ethmac.fst` is approximately 115 MB, which is as expected! The waveform file is now available in your local environment.
-
+You can now proceed to [Artifact Setup](#artifact-setup).
 
 ## Artifact Setup
 

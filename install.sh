@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# This script install most dependencies required for our artifact.
+# This script installs most dependencies required for our artifact.
 # This script makes the following assumptions:
 # - We assume that a package manager (Homebrew / apt-get) is installed locally, erroring and exiting if not
 # - We assume that the user has Rust installed, erroring and exiting if not (we do this to avoid installing Rust globally on the user's machine).
@@ -31,26 +31,6 @@ elif [[ "$OS" == "Linux" ]]; then
 else
     echo "ERROR: Unsupported OS $OS" >&2
     exit 1
-fi
-
-# Install Git LFS (needed to obtain large .fst waveform files)
-if ! command -v git-lfs &>/dev/null; then
-    echo "Installing Git LFS (needed to obtain large waveform files)..."
-    if [[ "$OS" == "Darwin" ]]; then
-        brew install git-lfs
-    else
-        sudo apt-get install -y git-lfs
-    fi
-else
-    echo "Git LFS already installed: $(git lfs version)"
-fi
-git lfs install
-
-# Only do `git lfs pull` if we are currently inside a git checkout 
-# (Note: this assumes that the large waveform files are available locally otherwise, e.g. if the artifact is distributed as a zip file)
-if git rev-parse --is-inside-work-tree &>/dev/null; then
-    echo "Obtaining .fst waveform files using Git LFS..."
-    git lfs pull
 fi
 
 # Error & exit immediately if Rust is not found 
@@ -131,6 +111,35 @@ fi
 
 echo "Syncing Python dependencies..."
 uv sync
+
+# Install Git LFS (needed to obtain large .fst waveform files)
+if ! command -v git-lfs &>/dev/null; then
+    echo "Installing Git LFS (needed to obtain large waveform files)..."
+    if [[ "$OS" == "Darwin" ]]; then
+        brew install git-lfs
+    else
+        sudo apt-get install -y git-lfs
+    fi
+else
+    echo "Git LFS already installed: $(git lfs version)"
+fi
+
+# Filepath for the waveform file for our largest Wishbone benchmark
+ETHMAC_FST="examples/wishbone/ethmac.fst"
+
+# Only do `git lfs pull` if we are currently inside a git checkout 
+if git rev-parse --is-inside-work-tree &>/dev/null; then
+    echo "Obtaining the large waveform file $ETHMAC_FST using Git LFS..."
+    git lfs install
+    git lfs pull
+elif [[ $(wc -c < "$ETHMAC_FST") -gt 1000000 ]]; then
+    echo "Large .fst waveform file $ETHMAC_FST is present already."
+else 
+    echo "ERROR: $ETHMAC_FST is missing!" >&2
+    echo "To fix this, clone the artifact repo by running 'git clone --branch asplos27-artifact https://github.com/cucapra/protocols.git'," >&2
+    echo "then follow the Git LFS instructions in the README." >&2
+    exit 1
+fi 
 
 echo -e "\nMost dependencies installed. Now, install Yosys manually by following the README instructions."
 
