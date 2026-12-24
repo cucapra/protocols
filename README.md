@@ -33,8 +33,9 @@ We have tested this artifact with the following versions of these dependencies:
 
 ### Installation via Docker 
 
-We have prepared a Docker image where all required dependencies come pre-installed. 
-This image also includes all waveform files required for our benchmarks.
+We have prepared a Docker image where all required dependencies come pre-installed. This image also includes all waveform files required for our benchmarks.
+
+The Docker image is available for both `linux/amd64` and `linux/arm64` platforms: Docker will automatically pick the right version for your machine. 
 
 > [!IMPORTANT]
 > If you use Docker, you will need to increase the amount of memory the container is allowed to use via the settings. 
@@ -52,6 +53,7 @@ Next, run the following command from the root of the repository (this assumes yo
 # Remove --rm if you want the container to persist on exit
 $ docker run -i -t --rm --pull always ngernest2/paso-artifact
 ```
+
 
 You will now have an interactive terminal open in the container! 
 
