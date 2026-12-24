@@ -24,7 +24,7 @@ Feel free to pick your preferred installation method and navigate to the appropr
 We have tested this artifact with the following versions of these dependencies:
 - Rust 1.97.0
 - Python 3.12
-- uv 0.11.21
+- uv 0.14.0
 - Yosys 0.52
 - Just 1.55.1
 - Runt 0.4.1
