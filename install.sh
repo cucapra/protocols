@@ -1,5 +1,11 @@
 #!/usr/bin/env bash
 
+# This script install most dependencies required for our artifact.
+# This script makes the following assumptions:
+# - We assume that a package manager (Homebrew / apt-get) is installed locally, erroring and exiting if not
+# - We assume that the user has Rust installed, erroring and exiting if not (we do this to avoid installing Rust globally on the user's machine).
+# - Moreover, this script does not install Yosys: Yoys needs to be installed manually for reasons detailed in the README.
+
 # Set exit code to non-zero if any command / any command in a pipeline fails 
 set -euo pipefail
 
@@ -91,18 +97,6 @@ else
     echo "Just already installed: $(just --version)"
 fi
 
-# Install Yosys (for interpreter)
-if ! command -v yosys &>/dev/null; then
-    echo "Installing yosys..."
-    if [[ "$OS" == "Darwin" ]]; then
-        brew install yosys
-    else
-        sudo apt-get install -y yosys
-    fi
-else
-    echo "Yosys already installed: $(yosys --version 2>&1 | head -1)"
-fi
-
 # Install custom fork of Runt (a snapshot testing tool)
 if ! command -v runt &>/dev/null; then
     echo "Installing our fork of runt..."
@@ -138,4 +132,5 @@ fi
 echo "Syncing Python dependencies..."
 uv sync
 
-echo -e "\nAll dependencies installed. Run 'just test' to check tests pass."
+echo -e "\nMost dependencies installed. Now, install Yosys manually by following the README instructions."
+
