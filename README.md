@@ -544,10 +544,10 @@ trace {
 }
 ```
 
-Note: for presentation purposes, Figure 9b in the paper omits the two last arguments to the `recv` transaction, and includes the names of the 
-first two arguments for clarity. Our artifact does not print the names of transaction arguments. However, all transaction argument *values* 
-and transaction timestamps should match what appears in Figure 9b in the paper.
-(If you are curious, you can navigate to [tests/fpga-debugging/axi-stream-s2/s2.prot](./tests/fpga-debugging/axi-stream-s2/s2.prot) to see the full protocol definition.)
+Note: for presentation purposes, Figure 9b in the paper only includes the first and third arguments (`data` and `is_last`) to the `recv` transcation. Figure 9b in the apepr omits second and fourth arguments to the `recv` transaction, which respectively represent the `strb` bitmask (part of the AXI-Stream spec) and the no. of cycles of backpressure.
+(If you are curious, you can navigate to [tests/fpga-debugging/axi-stream-s2/s2.prot](./tests/fpga-debugging/axi-stream-s2/s2.prot) to see the full protocol definition.) Moreover, Figure 9b in the paper includes the names of the transaction arguments for clarity. 
+Our artifact does not print the names of transaction arguments. However, all transaction argument *values* 
+and transaction timestamps should match Figure 9b in the paper.
 
 Thus, we see that the reconstructor reports a protocol violation error on the buggy waveform (corresponding to Figure 9a),
 and successfully infers a transaction trace from the fixed waveform (corresponding to Figure 9b). 
