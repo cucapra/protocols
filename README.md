@@ -528,7 +528,8 @@ $ ./target/release/reconstruct -p tests/fpga-debugging/axi-stream-s2/s2.prot --w
   --instances TOP.testbench.UUT:AXISManager --sample-posedge TOP.testbench.UUT.M_AXIS_ACLK --show-waveform-time --time-unit ns
 ```
 
-In the reconstructor output (in stdout), you should see a transaction trace being successfully inferred, matching Figure 9b in the paper:
+In the reconstructor output (in stdout), you should see a transaction trace being successfully inferred, matching Figure 9b in the paper.
+You should see the following in stdout:
 
 ```
 // trace 0
@@ -542,6 +543,11 @@ trace {
     recv(6, 15, 0, 0);  // [time: 987.5ns -> 1012.5ns]
 }
 ```
+
+Note: for presentation purposes, Figure 9b in the paper omits the two last arguments to the `recv` transaction, and includes the names of the 
+first two arguments for clarity. Our artifact does not print the names of transaction arguments. However, all transaction argument *values* 
+and transaction timestamps should match what appears in Figure 9b in the paper.
+(If you are curious, you can navigate to [tests/fpga-debugging/axi-stream-s2/s2.prot](./tests/fpga-debugging/axi-stream-s2/s2.prot) to see the full protocol definition.)
 
 Thus, we see that the reconstructor reports a protocol violation error on the buggy waveform (corresponding to Figure 9a),
 and successfully infers a transaction trace from the fixed waveform (corresponding to Figure 9b). 
